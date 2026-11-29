@@ -18895,11 +18895,8 @@ body.lite #rxp{background:#122238}
 #rxp .rxc.o svg{transform:rotate(90deg)}
 #rxp .rxr .rxh:empty{display:none}
 #rxp .rxr.alarm .rxi{color:var(--red)}
-/* the open page: a tab cut out of the menu edge */
-#rxp .rxr.on{background:var(--blue);color:#fff;right:-1px;border-radius:19px 0 0 19px;box-shadow:0 6px 18px rgba(59,140,255,.35)}
-#rxp .rxr.on::before,#rxp .rxr.on::after{content:'';position:absolute;right:0;width:18px;height:18px;pointer-events:none}
-#rxp .rxr.on::before{top:-18px;background:radial-gradient(circle at 0 0,transparent 17.5px,var(--blue) 18px)}
-#rxp .rxr.on::after{bottom:-18px;background:radial-gradient(circle at 0 100%,transparent 17.5px,var(--blue) 18px)}
+/* the open page: a blue pill, like the icon bar */
+#rxp .rxr.on{background:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(59,140,255,.35)}
 #rxp .rxr.on .rxh,#rxp .rxr.on .rxh b,#rxp .rxr.on .rxc{color:#fff}
 #rxp .rxr.on .rxh{opacity:.9}
 /* sub-items */
@@ -18927,7 +18924,7 @@ body.lite #rxp .rxr *,body.noan-pages #rxp .rxr *,body.lite #rxp .rxs,body.noan-
    - hover the icon bar a moment → it widens over the page (it never pushes the page, so nothing has to be drawn again)
    - every page shows a short live hint: who is on board, the next crew change, alerts, water, weather …
    - Water levels and Settings have sub-items (chevron)
-   - the open page is a "tab" cut into the menu edge
+   - the open page is a blue pill, like on the icon bar
    - every segmented switch (Today / Week …) slides its blue pill to the new choice
    Settings → Appearance → Pages → Side menu: "Opens on hover" or "Icons only" (the old behaviour). */
 (function(){
