@@ -1,13 +1,14 @@
 /* AmaVerde Crew — service worker (published copy only).
    - keeps the app (index.html, icons, manifest) so it starts offline
-   - looks for a newer index.html only when the page asks ("check"); a newer one is stored at once and the
-     page shows "A new version of the app is ready → Reload". Ignored: the next start uses the new version anyway.
+   - looks for a newer version only when the page asks ("check"): first the tiny version.json; only when it changed is
+     index.html downloaded (5 MB), stored at once, and the page shows "A new version of the app is ready → Reload".
    - crew data are never here: they stay in the browser's own storage on each device.
    - other addresses (weather, water levels, maps, relays) are not touched. */
-const SW_VERSION = 'sw-2026-11-16a';
+const SW_VERSION = 'sw-2026-12-10a';
 const CACHE = 'av-app';
 const SCOPE = self.registration.scope;
 const INDEX = new URL('index.html', SCOPE).href;
+const VER = new URL('version.json', SCOPE).href;
 const ASSETS = ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'].map(u => new URL(u, SCOPE).href);
 
 self.addEventListener('install', e => {
@@ -15,6 +16,7 @@ self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
     try { if (!(await c.match(INDEX))) { const r = await fetch(INDEX, { cache: 'no-cache' }); if (r.ok) await c.put(INDEX, r); } } catch (x) {}
+    try { if (!(await c.match(VER))) { const r = await fetch(VER, { cache: 'no-cache' }); if (r.ok) await c.put(VER, r); } } catch (x) {}
     await Promise.all(ASSETS.map(async u => { try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) await c.put(u, r); } catch (x) {} }));
   })());
 });
@@ -43,10 +45,29 @@ self.addEventListener('fetch', e => {
   }
 });
 
-/* compare the stored index.html with the one on the server; store a newer one and tell every open window */
+/* 1) version.json (a few bytes) — same as the stored one → nothing to do; 2) otherwise download index.html, store it, tell the windows.
+   Without a version.json on the server: the old way (download index.html and compare). */
 let checking = null;
 async function check() {
   const c = await caches.open(CACHE);
+  let vr = null;
+  try { vr = await fetch(VER, { cache: 'no-cache' }); } catch (x) { vr = null; }
+  if (vr && vr.ok) {
+    const nv = await vr.clone().text();
+    const ov = await c.match(VER);
+    const old = ov ? await ov.text() : null;
+    const haveIndex = !!(await c.match(INDEX));
+    if (old === nv && haveIndex) return 'same';
+    const r = await fetch(INDEX, { cache: 'no-cache' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    await c.put(INDEX, r);
+    await c.put(VER, vr);
+    ASSETS.forEach(u => fetch(u, { cache: 'no-cache' }).then(x => { if (x.ok) c.put(u, x); }).catch(() => {}));
+    if (old == null && !haveIndex) return 'same';
+    (await self.clients.matchAll({ type: 'window' })).forEach(w => w.postMessage({ type: 'av-update' }));
+    return 'new';
+  }
+  if (vr && vr.status !== 404) throw new Error('HTTP ' + vr.status);
   const r = await fetch(INDEX, { cache: 'no-cache' });
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const fresh = await r.clone().text();
@@ -54,7 +75,6 @@ async function check() {
   const oldText = old ? await old.text() : null;
   if (oldText === fresh) return 'same';
   await c.put(INDEX, r);
-  ASSETS.forEach(u => fetch(u, { cache: 'no-cache' }).then(x => { if (x.ok) c.put(u, x); }).catch(() => {}));
   if (oldText == null) return 'same';
   (await self.clients.matchAll({ type: 'window' })).forEach(w => w.postMessage({ type: 'av-update' }));
   return 'new';
