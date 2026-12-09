@@ -22522,13 +22522,13 @@ body.sxon .cl,body.sxon .cb,body.sxon .jl-shadow,body.sxon .hslot,body.sxon .hfi
 <script id=lightjs>
 /* ===== LIGHT — lighter openings (9.12.2026)
    1) Windows that read like a list or a table open in the side panel on the right, like "Shallows" and "Week":
-      Season · 7 months (#szb), the wave board (#wvb), the big graph of one gauge (#rvbig). The window's own element is moved into
+      Season · 7 months (#szb), the wave board (#wvb). The window's own element is moved into
       the side panel, so its buttons keep working; when the window closes itself, the side panel closes too. Narrow screens: as before.
    2) "Zoom map" / the weather map: the river panel grows over the whole page (one transform, the glass stops blurring while it moves),
       the other panels go away at once instead of fading and jumping in one by one; back: it shrinks into its place and the panels
       simply appear. Animations off → as before (instant). ===== */
 (function(){
- const DOCK={szb:820,wvb:600,rvbig:660};
+ const DOCK={szb:820,wvb:600}; /* #rvbig (berths of a port, a map) stays a big window */
  function dock(root){try{if(!window.avSide||!root||root.closest('#avside'))return;if((S.W||innerWidth)<1100||!M.ok)return;const W=DOCK[root.id];
    avSide.open('',W);const s=avSide.el();if(!s)return;s.innerHTML='';s.appendChild(root);root.classList.add('avdock');
    const mo=new MutationObserver(()=>{if(s.contains(root))return;mo.disconnect();if(!s.children.length)try{avSide.close()}catch(e){}});mo.observe(s,{childList:true})}catch(e){console.warn('dock',e)}}
@@ -22560,8 +22560,8 @@ body.sxon .cl,body.sxon .cb,body.sxon .jl-shadow,body.sxon .hslot,body.sxon .hfi
   }catch(e){console.warn('flip',e);S.flip=0;try{flyOff()}catch(x){}try{goView(into?(kind==='w'?'wmap':'map'):'dash')}catch(x){}}};
  }catch(e){console.warn('light flip',e)}
  window.LIGHT={dock};
- try{const T={en:['Lighter openings','Tables such as Week, Shallows, Season · 7 months, the wave board and the big graph of a gauge open in the panel on the right, so the dashboard stays in view. “Zoom map” grows the river panel over the whole page; the other panels step aside at once and come back the same way — light even on a slow computer.'],
-   bg:['По-леко отваряне','Таблиците — Седмица, Плитчини, Сезон · 7 месеца, таблото на вълната и големият график на пегел — се отварят в панела вдясно и таблото остава пред очите. „Zoom map“ разгъва панела с реката върху цялата страница; другите панели се махат веднага и се връщат по същия начин — леко дори на бавен компютър.']};
+ try{const T={en:['Lighter openings','Tables such as Week, Shallows, Season · 7 months and the wave board open in the panel on the right, so the dashboard stays in view. “Zoom map” grows the river panel over the whole page; the other panels step aside at once and come back the same way — light even on a slow computer.'],
+   bg:['По-леко отваряне','Таблиците — Седмица, Плитчини, Сезон · 7 месеца и таблото на вълната — се отварят в панела вдясно и таблото остава пред очите. „Zoom map“ разгъва панела с реката върху цялата страница; другите панели се махат веднага и се връщат по същия начин — леко дори на бавен компютър.']};
   const t=k=>{let l='en';try{l=LG.cur()}catch(e){}return (T[l]||T.en)[k]};
   const x={v:'dash',s:'#p-dash .zbtn[data-flip=in]',pre:()=>{}};Object.defineProperty(x,'t',{get:()=>t(0),enumerable:true});Object.defineProperty(x,'d',{get:()=>t(1),enumerable:true});
   const A=TOUR.all(),at=A.findIndex(z=>z.end);A.splice(at>=0?at:A.length,0,x)}catch(e){}
