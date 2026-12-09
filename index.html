@@ -21871,6 +21871,29 @@ canvas.fxg,#fxr,#wipe,#wipe2,#wfilm,#wiparm,#wlin{transition:opacity .45s ease-i
 #wkb .wkship{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);width:22px;height:5px;border-radius:3px;background:#2dd4bf}
 #wkb .wkleg{margin:10px 0 0;font-size:11.5px;color:var(--mut)}
 #wkb .wknd{font-size:13px;color:var(--mut)}
+/* sticky header row (dates) and gauge column: only the table scrolls, the title and the dates stay (9.12.2026) */
+#wkb .wkbox{display:flex;flex-direction:column;overflow:hidden!important}
+#wkb .wkh,#wkb .wkleg{flex:none}
+#wkb .wkt{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+#wkb table{border-collapse:separate;border-spacing:0}
+#wkb thead th{position:sticky;top:0;z-index:2;background:#10213a;box-shadow:inset 0 -1px 0 var(--line)}
+#wkb tbody td.l:first-child{position:sticky;left:0;z-index:1;background:#10213a}
+#wkb thead th.l:first-child{left:0;z-index:3}
+[data-theme=light] #wkb thead th,[data-theme=light] #wkb tbody td.l:first-child{background:#f4f8fd}
+
+/* side-panel mode (9.12.2026): same place and header as "Shallows" */
+#avside #wkb.wks{position:static;inset:auto;z-index:auto;background:none;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;height:100%;color:var(--tx);font-size:13px}
+#avside #wkb .wks-h{display:flex;align-items:center;justify-content:space-between;margin:0;gap:10px}
+#avside #wkb .wks-h b{font-size:18px}
+#avside #wkb .wks-h b{flex:1;text-align:left;display:block}
+#avside #wkb .wks-h .btn{width:34px!important;height:34px!important;border-radius:17px!important;font-size:16px;padding:0!important;display:flex;align-items:center;justify-content:center;flex:none}
+#avside #wkb .wksub{margin:0;font-size:12px;color:var(--mut);line-height:1.45}
+#avside #wkb .wkt{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#avside #wkb .wkleg{margin:0;font-size:11px}
+#avside #wkb table{font-size:12px}
+#avside #wkb th{padding:6px 4px}#avside #wkb td{padding:5px 4px}
+#avside #wkb thead th{background:rgba(16,33,58,.94)}#avside #wkb tbody td.l:first-child{background:rgba(16,33,58,.94)}
+[data-theme=light] #avside #wkb thead th,[data-theme=light] #avside #wkb tbody td.l:first-child{background:rgba(244,248,253,.96)}
 </style>
 <script id=wkjs>
 /* ===== WEEK — the week ahead at the gauges on our route (9.12.2026)
@@ -21937,11 +21960,19 @@ canvas.fxg,#fxr,#wipe,#wipe2,#wfilm,#wiparm,#wlin{transition:opacity .45s ease-i
     h+=`<td>${inner}${ps===t?`<i class=wkship title="${E(shipName())}"></i>`:''}</td>`});
    h+=`<td class="l src">${E([...srcs].join(' · ')||'—')}</td></tr>`});
   return h+`</tbody></table></div><p class=wkleg>${E(w('leg'))}</p>`}
- function open(){close();const el=document.createElement('div');el.id='wkb';el.innerHTML=`<div class="wkbox glass">${board()}</div>`;document.body.appendChild(el);
+ /* opens in the side panel on the right, like "Shallows" (DanubeAlert); the same button again closes it. Without the side panel: the old window. */
+ const inSide=()=>{try{const s=window.avSide&&avSide.isOpen()&&avSide.el();return s&&s.style.display!=='none'&&s.querySelector('#wkb')?s:null}catch(e){return null}};
+ function side(){const t=document.createElement('div');t.innerHTML=board();const h=t.querySelector('.wkh'),sub=h&&h.querySelector('p');
+  if(h){h.className='wkh wks-h';h.innerHTML=`<b>📅 ${E(w('title'))}</b><button class="btn wkx" aria-label="×" title="Esc">×</button>`;if(sub){sub.className='wksub';h.after(sub)}}
+  return `<div id=wkb class=wks>${t.innerHTML}</div>`}
+ function open(){if(inSide()){close();return}
+  if(window.avSide){try{const W=Math.max(640,Math.min(820,Math.round((S.W||1600)*.46)));avSide.open(side(),W);return}catch(e){console.warn(e)}}
+  close();const el=document.createElement('div');el.id='wkb';el.innerHTML=`<div class="wkbox glass">${board()}</div>`;document.body.appendChild(el);
   el.addEventListener('click',e=>{if(e.target===el||e.target.closest('.wkx'))close()});
   try{if(!document.body.classList.contains('lite'))el.firstChild.animate([{opacity:0,transform:'translateY(10px) scale(.98)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.3,1.2,.5,1)'})}catch(e){}}
- function close(){const el=document.getElementById('wkb');if(el)el.remove()}
- addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('wkb'))close()});
+ function close(){if(inSide()){try{avSide.close()}catch(e){}return}const el=document.getElementById('wkb');if(el)el.remove()}
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#avside #wkb .wkx');if(b){e.preventDefault();close()}},true);
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('wkb')&&!inSide())close()});
  try{const a0=act;act=function(a){if(a==='wkopen'){open();return}return a0.apply(this,arguments)}}catch(e){}
  function btn(){return `<span class=wkgrp><button class="flybtn wkbtn" data-act=wkopen title="${E(w('title'))}" aria-label="${E(w('title'))}"><svg viewBox="0 0 24 24" width=14 height=14 fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round><rect x=3 y=5 width=18 height=16 rx=2 /><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-nolang>${E(w('btn'))}</span></button><button class="flybtn dalshbtn" data-act=dalsh title="${E(w('shT'))}" aria-label="${E(w('shT'))}"><svg viewBox="0 0 24 24" width=14 height=14 fill=none stroke=currentColor stroke-width=2.2 stroke-linecap=round stroke-linejoin=round><path d="M3 16c2.5-2 5-2 7.5 0s5 2 7.5 0 2.5-1 3-1"/><path d="M12 4v7M9 8l3 3 3-3"/></svg><span data-nolang>${E(w('sh'))}</span></button></span>`}
  function tool(){const {R,G}=rows();return {route_km:R?[Math.round(R[0]),Math.round(R[1])]:null,gauges:G.map(g=>({gauge:g.n,km:Math.round(g.km),today_cm:g.cur,
