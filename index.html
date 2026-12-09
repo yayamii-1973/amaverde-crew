@@ -18787,6 +18787,7 @@ window.OUTL=(function(){
   return big?`<span class="olwk ${c}" title="${t}"><span data-nolang>${a}</span><small data-nolang>${m}/50</small></span>`:`<i class="olar ${c}" title="${t}" data-nolang>${a}</i>`}
  function gauge(n){try{const L=wlItems().filter(g=>g.rv==='danube');const ks=GAU[n]||[];for(const k of ks){const g=L.find(x=>nz(x.n).indexOf(k)>=0);if(g)return g}const s=SEG.find(x=>x[0]===n);const c=L.filter(g=>g.km!=null&&g.km<=s[1]&&g.km>s[2]).sort((a,b)=>Math.abs(a.km-RKM[n])-Math.abs(b.km-RKM[n]));return c[0]||null}catch(e){return null}}
 
+ let olOpen=true;
  function table(){
   if(!O)return '';const t=O.p[PTS[0]].ti;
   const wh=[0,1,2,3].map(w=>`<th class=c><span>Wk #</span>`.replace('#',w+1)+`<em data-nolang>${ds(addD(t,1+7*w))} – ${ds(addD(t,7+7*w))}</em></th>`).join('');
@@ -18794,7 +18795,7 @@ window.OUTL=(function(){
    return `<tr class="olrow${n===sel?' on':''}" data-ol=pt data-v="${n}"><td><b data-nolang>${nm(n)}</b>${SUBN[n]?` <small data-nolang>(${SUBN[n]})</small>`:''}<div class=olsub><span>km</span> <span data-nolang>${RKM[n]}</span></div></td>
    <td><div class=olpc><div class=olbar><i style="width:${Math.min(100,(p||0)/2)}%;background:${pcol(p)}"></i><s></s></div><b data-nolang style="color:${pcol(p)}">${p==null?'–':p+'%'}</b></div><div class=olsub data-nolang>${nf(o.q)} / ${nf(c[1])} m³/s</div></td>
    <td>${g?`<b data-nolang style="color:${g.c||'inherit'}">${g.cm} cm</b> <small data-nolang class="${g.d<0?'olm':g.d>0?'olp':''}">${g.d==null?'':(g.d>0?'+':'')+g.d}</small><div class=olsub data-nolang>${esc2(g.n)}</div>`:'<span class=olsub>–</span>'}</td>
-   ${o.weeks.map(w=>`<td class=c>${arrow(w,1)}</td>`).join('')}</tr>`}).join('')}</tbody></table>`}
+   ${o.weeks.map(w=>`<td class=c>${arrow(w,1)}</td>`).join('')}</tr>${n===sel&&olOpen?`<tr class=olgr><td colspan=${3+o.weeks.length}><div class=olinl><div class=olh><span>Season graph</span><em data-nolang>${nm(n)} · km ${RKM[n]}</em></div>${chart()}</div></td></tr>`:''}`}).join('')}</tbody></table>`}
 
  function chart(){
   const o=O&&O.p[sel];if(!o)return '';
@@ -18837,14 +18838,14 @@ window.OUTL=(function(){
    `<div class=olgrid><div class="olcard olwide"><div class=olh><span>Direction of the river · 4 weeks</span><em>downstream ↓</em></div>${table()}
     <div class=olleg><span><b style="color:#17c3b2" data-nolang>↑</b> more water</span><span><b style="color:#ff9a4d" data-nolang>↓</b> less water</span><span><b data-nolang>→</b> no change</span><span><b data-nolang>≈</b> model undecided</span><span><b data-nolang>39/50</b> <span>= runs that agree</span></span></div>
     <div class=olnote>“Flow vs normal” = today's flow against the median for this date over 31 years (1995–2025); the mark in the middle is 100%. The arrows show only the direction, not the level in centimetres — the gauge next to them shows the real level and the change since yesterday.</div></div>
-    <div class=olcard><div class=olh><span>Season graph</span><em data-nolang>${nm(sel)} · km ${RKM[sel]}</em></div>${chart()}<div class=olnote>Tap a row in the table to see that place.</div></div>
-    <div class=olcard><div class=olh><span>Rain over the catchment · 14 days</span></div>${rain()}</div></div>`;
+    
+    <div class="olcard olwide"><div class=olh><span>Rain over the catchment · 14 days</span></div>${rain()}</div></div>`;
   return `<div class="wlp olp"><div class=wlh><div><h3>◈ WATER LEVELS <em>outlook · 4 weeks</em></h3>${DNB.tabs('out')}</div><div class=wmchips>${O?`<span class=olsub><span>Updated</span> <span data-nolang>${age<1?'<1':age} h</span></span>`:''}${window.SEASON?SEASON.chip():''}<b class=wmchip data-ol=reload>↻ Refresh</b></div></div>
    <div class=olbody>${body}</div>
    <div class=wlf><span>Sources: Copernicus GloFAS (river flow, 50 runs; history 1995–2025) and Open-Meteo (rain). The model shows the flow, not the depth: it does not replace the gauges and the shallow sections.</span></div></div>`}
  function mount(el){}
  document.addEventListener('click',e=>{const n=e.target.closest&&e.target.closest('[data-ol]');if(!n||!n.closest('#p-wl'))return;
-  if(n.dataset.ol==='pt'){sel=n.dataset.v;renderWl()}else if(n.dataset.ol==='reload'){ensure(true);renderWl()}});
+  if(n.dataset.ol==='pt'){if(sel===n.dataset.v)olOpen=!olOpen;else{sel=n.dataset.v;olOpen=true}renderWl();setTimeout(()=>{const r=document.querySelector('#p-wl .olgr');if(!r)return;let sc=r.parentElement;while(sc&&!(/(auto|scroll)/.test(getComputedStyle(sc).overflowY)&&sc.scrollHeight>sc.clientHeight+2))sc=sc.parentElement;if(!sc)return;const a=r.getBoundingClientRect(),b=sc.getBoundingClientRect(),k=sc.clientHeight/Math.max(1,b.height);if(a.bottom>b.bottom-8)sc.scrollBy({top:Math.min(a.bottom-b.bottom+16,a.top-b.top-60)*k,behavior:'smooth'})},260)}else if(n.dataset.ol==='reload'){ensure(true);renderWl()}});
  /* a small "% of normal" next to Danube gauges */
  function chip(g){if(!O||!g||g.rv!=='danube')return '';const n=segOf(g.km);const p=n?pct(n):null;if(p==null)return '';return ` <span class=olgc style="color:${pcol(p)}" title="Flow vs normal for the date"><b data-nolang>${p}%</b> <span>of normal</span></span>`}
  /* one line on the dashboard water panel */
@@ -22232,6 +22233,47 @@ body.sxon .cl,body.sxon .cb,body.sxon .jl-shadow,body.sxon .hslot,body.sxon .hfi
 })();
 </script>
 <script>/* SLIM: the loading screen leaves when everything above has run */(function(){var s=document.getElementById('avsplash');if(!s)return;s.style.transition='opacity .25s';s.style.opacity='0';setTimeout(function(){s.remove()},300)})()</script>
+<style id=olinlcss>
+/* OLINL: the season graph under its row */
+.oltb tr.olgr>td{padding:4px 0 12px!important;border-bottom:1px solid var(--line)}
+.oltb tr.olgr:hover>td{background:none}
+.olinl{max-width:820px;background:rgba(255,255,255,.035);border-radius:14px;padding:10px 14px}
+:root[data-theme=light] .olinl{background:rgba(20,40,80,.04)}
+.oltb tr.olrow{cursor:pointer}
+.oltb tr.olrow.on>td{background:rgba(47,224,200,.08)}
+</style>
+<style id=marqcss>
+/* MARQ — long dashboard chips slide inside their panel */
+#p-dash .chip{max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden}
+#p-dash .chip .mqw{display:block;overflow:hidden;max-width:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 14px),transparent 100%)}
+#p-dash .chip .mqi{display:inline-block;white-space:nowrap;padding:0 8px 0 4px;will-change:transform}
+#p-dash .chip.mqon .mqi{animation:mqslide var(--mqt,10s) ease-in-out infinite}
+#p-dash .chip.mqon:hover .mqi{animation-play-state:paused}
+#p-dash .chip.mqcut .mqw{-webkit-mask-image:none;mask-image:none;text-overflow:ellipsis}
+#p-dash .chip.mqcut .mqi{display:inline}
+@keyframes mqslide{0%,14%{transform:translateX(0)}46%,62%{transform:translateX(var(--mqd,0))}94%,100%{transform:translateX(0)}}
+body.sxon #p-dash .chip.mqon .mqi,body.av-busy #p-dash .chip.mqon .mqi{animation-play-state:paused}
+</style>
+<script id=marqjs>
+/* ===== MARQ (10.12.2026) — long chips in the dashboard (e.g. "↻ Next change … ▲ names ▼ names") stay inside their panel:
+   the chip is as wide as the panel allows, and when its text is longer it slides slowly to the end, waits, and slides back.
+   Hover stops it. Animations off / lite / reduced motion → the text is cut with "…" instead. Only a transform moves. ===== */
+(function(){
+ const still=()=>{try{return document.body.classList.contains('lite')||matchMedia('(prefers-reduced-motion: reduce)').matches||(window.AN&&AN.on&&AN.on('pages')===false)}catch(e){return false}};
+ function fit(c){if(c.dataset.mq==='1'){const i=c.querySelector('.mqi');if(!i)return;c.classList.remove('mqon');c.style.removeProperty('--mqd');}
+  else{if(c.scrollWidth<=c.clientWidth+1)return;c.dataset.mq='1';c.innerHTML=`<span class=mqw><span class=mqi>${c.innerHTML}</span></span>`}
+  const w=c.querySelector('.mqw'),i=c.querySelector('.mqi');if(!w||!i)return;const d=i.scrollWidth-w.clientWidth;
+  if(d<=2){c.classList.remove('mqon','mqcut');return}
+  if(still()){c.classList.add('mqcut');c.classList.remove('mqon');return}
+  c.classList.remove('mqcut');c.style.setProperty('--mqd',(-d-6)+'px');c.style.setProperty('--mqt',Math.max(6,Math.min(26,4+d/28)).toFixed(1)+'s');c.classList.add('mqon')}
+ let q=0;function scan(){q=0;document.querySelectorAll('#p-dash .chip').forEach(c=>{try{fit(c)}catch(e){}})}
+ const go=()=>{if(!q)q=requestAnimationFrame(scan)};
+ const st=document.getElementById('st')||document.body;
+ new MutationObserver(R=>{for(const r of R){if(r.target.closest&&r.target.closest('.mqw'))continue;go();return}}).observe(st,{childList:true,subtree:true});
+ addEventListener('resize',()=>{document.querySelectorAll('#p-dash .chip[data-mq="1"]').forEach(c=>{c.classList.remove('mqon')});go()});
+ setTimeout(go,800);
+})();
+</script>
 <script id=webpub>/* published copy: no route flight (viadonau data) */
 try{const a=TOUR.all();for(let k=a.length-1;k>=0;k--){const x=a[k];if(/rflbtn/.test(x.s||'')||/^Route flight/.test(x.t||''))a.splice(k,1)}}catch(e){}
 </script>
