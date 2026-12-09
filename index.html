@@ -22512,6 +22512,61 @@ body.sxon .cl,body.sxon .cb,body.sxon .jl-shadow,body.sxon .hslot,body.sxon .hfi
  try{const x={v:'wl',s:'#p-wl .bychipnts',pre:()=>{try{DNB.hide(0);const W=wlpS();W.tab='nts';renderWl()}catch(e){}}};Object.defineProperty(x,'t',{get:()=>w('tt'),enumerable:true});Object.defineProperty(x,'d',{get:()=>w('td'),enumerable:true});const A=TOUR.all(),at=A.findIndex(z=>z.end);A.splice(at>=0?at:A.length,0,x)}catch(e){}
 })();
 </script>
+<style id=lightcss>
+/* LIGHT — windows docked into the side panel */
+#avside>.avdock{position:static!important;inset:auto!important;z-index:auto!important;background:none!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;height:100%;min-height:0;padding:0!important}
+#avside>.avdock>*:first-child{position:static!important;width:auto!important;max-width:none!important;max-height:none!important;height:100%!important;margin:0!important;padding:0 2px 0 0!important;border-radius:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow:auto!important;transform:none!important;scrollbar-width:thin}
+#avside #szb .szgrid{grid-template-columns:1fr!important}
+#avside #szb .szh{flex-wrap:nowrap}#avside #szb .szh h3{font-size:16px}
+</style>
+<script id=lightjs>
+/* ===== LIGHT — lighter openings (9.12.2026)
+   1) Windows that read like a list or a table open in the side panel on the right, like "Shallows" and "Week":
+      Season · 7 months (#szb), the wave board (#wvb), the big graph of one gauge (#rvbig). The window's own element is moved into
+      the side panel, so its buttons keep working; when the window closes itself, the side panel closes too. Narrow screens: as before.
+   2) "Zoom map" / the weather map: the river panel grows over the whole page (one transform, the glass stops blurring while it moves),
+      the other panels go away at once instead of fading and jumping in one by one; back: it shrinks into its place and the panels
+      simply appear. Animations off → as before (instant). ===== */
+(function(){
+ const DOCK={szb:820,wvb:600,rvbig:660};
+ function dock(root){try{if(!window.avSide||!root||root.closest('#avside'))return;if((S.W||innerWidth)<1100||!M.ok)return;const W=DOCK[root.id];
+   avSide.open('',W);const s=avSide.el();if(!s)return;s.innerHTML='';s.appendChild(root);root.classList.add('avdock');
+   const mo=new MutationObserver(()=>{if(s.contains(root))return;mo.disconnect();if(!s.children.length)try{avSide.close()}catch(e){}});mo.observe(s,{childList:true})}catch(e){console.warn('dock',e)}}
+ new MutationObserver(R=>{for(const r of R)for(const n of r.addedNodes){if(n.nodeType===1&&n.parentNode===document.body&&DOCK[n.id])dock(n)}}).observe(document.body,{childList:true});
+ /* ---- the river grows / shrinks ---- */
+ try{const F0=flipMap;
+  flipMap=function(into,kind){try{
+   const wk=kind==='w',MP=wk?'wmap':'map';if(S.flip||!M.ok)return;if(!AN.on('pages'))return F0.apply(this,arguments);
+   const from=into?'dash':MP,to=into?MP:'dash';if(S.view!==from)return;const pf=$('#p-'+from),pfP=pf&&pf.querySelector('.panel');if(!pfP){goView(to);return}
+   const pick=p=>{const z=wk?p.querySelector('.tcard'):p.querySelector('.zbtn[data-flip=in]');return z&&z.closest('.panel')};
+   const src=into?pick(pf):null;if(into&&!src)return F0.apply(this,arguments);
+   S.flip=1;try{avBusy(1200)}catch(e){}try{hvHide&&hvHide()}catch(e){}try{flyOn()}catch(e){}
+   const sr=src?src.getBoundingClientRect():null;
+   S.view=to;render();const pt=$('#p-'+to);pf.classList.add('on');
+   const SC=S.SC||1,place=(el,rect)=>{const b=el.getBoundingClientRect(),w=rect.width/b.width,h=rect.height/b.height;return `translate(${(rect.left-b.left)/SC}px,${(rect.top-b.top)/SC}px) scale(${w},${h})`};
+   const end=()=>{S.flip=0;try{flyOff()}catch(e){}};
+   if(into){const mp=pt&&pt.querySelector('.panel');if(!mp){pf.classList.remove('on');end();return}
+    [...pf.querySelectorAll(':scope>*')].forEach(p=>p.style.visibility='hidden');
+    pt.style.zIndex=5;mp.style.transformOrigin='0 0';mp.classList.add('lite');
+    const a=mp.animate([{transform:place(mp,sr),opacity:.7},{transform:'none',opacity:1}],{duration:wk?380:400,easing:'cubic-bezier(.2,.9,.25,1)'});
+    a.onfinish=a.oncancel=()=>{pf.classList.remove('on');[...pf.querySelectorAll(':scope>*')].forEach(p=>p.style.visibility='');pt.style.zIndex='';mp.style.transformOrigin='';
+     if(!wk){try{dmReveal(mp)}catch(e){}}setTimeout(end,wk?250:900)}}
+   else{const tgt=pt&&pick(pt);if(!tgt){pf.classList.remove('on');end();return}const mp=pfP,tr=tgt.getBoundingClientRect(),ps=[...pt.querySelectorAll(':scope>*')];
+    ps.forEach(p=>p.style.visibility='hidden');pf.style.zIndex=5;mp.style.transformOrigin='0 0';
+    [...mp.children].forEach(c=>c.animate&&c.animate([{opacity:1},{opacity:0}],{duration:140,fill:'forwards'}));
+    setTimeout(()=>{const a=mp.animate([{transform:'none',opacity:1},{transform:place(mp,tr),opacity:.75}],{duration:340,easing:'cubic-bezier(.4,0,.25,1)',fill:'forwards'});
+     a.onfinish=a.oncancel=()=>{tgt.style.visibility='';a.cancel();mp.style.transformOrigin='';pf.classList.remove('on');pf.style.zIndex='';
+      ps.filter(p=>p!==tgt).forEach(p=>{p.style.visibility='';try{p.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'})}catch(e){}});setTimeout(end,260)}},140)}
+  }catch(e){console.warn('flip',e);S.flip=0;try{flyOff()}catch(x){}try{goView(into?(kind==='w'?'wmap':'map'):'dash')}catch(x){}}};
+ }catch(e){console.warn('light flip',e)}
+ window.LIGHT={dock};
+ try{const T={en:['Lighter openings','Tables such as Week, Shallows, Season · 7 months, the wave board and the big graph of a gauge open in the panel on the right, so the dashboard stays in view. “Zoom map” grows the river panel over the whole page; the other panels step aside at once and come back the same way — light even on a slow computer.'],
+   bg:['По-леко отваряне','Таблиците — Седмица, Плитчини, Сезон · 7 месеца, таблото на вълната и големият график на пегел — се отварят в панела вдясно и таблото остава пред очите. „Zoom map“ разгъва панела с реката върху цялата страница; другите панели се махат веднага и се връщат по същия начин — леко дори на бавен компютър.']};
+  const t=k=>{let l='en';try{l=LG.cur()}catch(e){}return (T[l]||T.en)[k]};
+  const x={v:'dash',s:'#p-dash .zbtn[data-flip=in]',pre:()=>{}};Object.defineProperty(x,'t',{get:()=>t(0),enumerable:true});Object.defineProperty(x,'d',{get:()=>t(1),enumerable:true});
+  const A=TOUR.all(),at=A.findIndex(z=>z.end);A.splice(at>=0?at:A.length,0,x)}catch(e){}
+})();
+</script>
 <script id=webpub>/* published copy: no route flight (viadonau data) */
 try{const a=TOUR.all();for(let k=a.length-1;k>=0;k--){const x=a[k];if(/rflbtn/.test(x.s||'')||/^Route flight/.test(x.t||''))a.splice(k,1)}}catch(e){}
 </script>
