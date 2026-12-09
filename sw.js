@@ -4,7 +4,7 @@
      index.html downloaded (5 MB), stored at once, and the page shows "A new version of the app is ready → Reload".
    - crew data are never here: they stay in the browser's own storage on each device.
    - other addresses (weather, water levels, maps, relays) are not touched. */
-const SW_VERSION = 'sw-2026-12-10a';
+const SW_VERSION = 'sw-2026-12-10b';
 const CACHE = 'av-app';
 const SCOPE = self.registration.scope;
 const INDEX = new URL('index.html', SCOPE).href;
@@ -84,6 +84,7 @@ self.addEventListener('message', e => {
   if (d.type === 'check') {
     const port = e.ports && e.ports[0];
     checking = checking || check().finally(() => { checking = null; });
+    e.waitUntil(checking.catch(() => {}));                    /* keep the worker alive until the download ends, even on a slow network */
     checking.then(res => port && port.postMessage({ res, sw: SW_VERSION }), err => port && port.postMessage({ res: 'offline', err: String(err && err.message || err), sw: SW_VERSION }));
   }
 });
