@@ -20822,7 +20822,7 @@ body.lite .cax,body.lite .cax .cxph,body.lite .caxr,body.noan-pages .cax,body.no
   const pi=+b.dataset.cax,row=b.classList.contains('on')?'on':'rs',from=stR(b);
   if(SEL&&SEL.row!==row){const old=SEL;SEL=null;closeNow(()=>open(pi,row,from));return}
   open(pi,row,from)},true);
- function open(pi,row,from){SEL={pi,row};try{openPerson(pi)}catch(x){console.warn('cacc',x);SEL=null;return}
+ function open(pi,row,from){SEL={pi,row};try{S.cardMax=false;openPerson(pi)}catch(x){console.warn('cacc',x);SEL=null;return}
   try{render()}catch(x){}const to=place(row);const pop=document.querySelector('#ov .pop.ccard');if(pop&&to){pop.classList.toggle('rs',row==='rs');flyIn(pop,from,to)}}
  let going=false;
  function back(done){const pop=document.querySelector('#ov.dock.acc .pop.ccard');if(!SEL||!pop||calm()){SEL=null;done();return}
