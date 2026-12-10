@@ -22274,6 +22274,94 @@ body.sxon #p-dash .chip.mqon .mqi,body.av-busy #p-dash .chip.mqon .mqi{animation
  setTimeout(go,800);
 })();
 </script>
+<style id=boardcss>
+/* BOARD — departure board in the top bar */
+#top .tbdw{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);z-index:3;pointer-events:none}
+#top .tbd{pointer-events:auto;display:flex;align-items:center;gap:10px;height:var(--ctl-h,40px);padding:0 5px 0 14px;border-radius:var(--ctl-r,999px);cursor:pointer;white-space:nowrap;box-sizing:border-box;
+ background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--tx);font-size:12.5px;font-weight:600;transition:border-color .15s}
+#top .tbd:hover{border-color:var(--blue)}
+#top .tbd .tbk{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:800}
+#top .tbd.arr .tbk{color:var(--tealtx,#2fe0c8)}#top .tbd.dep .tbk{color:var(--blue)}
+#top .tbd .tbp{font-weight:800;font-size:13.5px}
+#top .tbd .tbt em{font-style:normal;color:var(--mut);font-weight:600}#top .tbd .tbt b{font-variant-numeric:tabular-nums;font-weight:800}
+#top .tbd .tbl{color:var(--mut);font-weight:600}
+#top .tbd .tbn{color:var(--mut);font-weight:500;padding-left:10px;border-left:1px solid var(--line)}
+#top .tbd .tbclk{display:flex;align-items:center;gap:1px;margin-left:2px;height:calc(var(--ctl-h,40px) - 10px);padding:0 9px;border-radius:var(--ctl-r,999px);background:var(--glass2);border:1px solid var(--line)}
+#top .tbd .tbdd{display:inline-block;width:9px;height:18px;overflow:hidden;position:relative}
+#top .tbd .tbdc{display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
+#top .tbd .tbdc i{font-style:normal;height:18px;text-align:center;font:800 13.5px/18px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--tx)}
+#top .tbd .tbds{font-weight:800;color:var(--mut);width:5px;text-align:center;font-size:13px}
+#top .tbd.c1 .tbn{display:none}#top .tbd.c2 .tbl{display:none}#top .tbd.c3 .tbt em,#top .tbd.c3 .tbk b{display:none}
+body.lite #top .tbd .tbdc{transition:none}
+@media (prefers-reduced-motion:reduce){#top .tbd .tbdc{transition:none}}
+/* the arrival chip is now in the top bar */
+#p-dash .chip.blue[data-day]{display:none!important}
+</style>
+<script id=boardjs>
+/* ===== BOARD (10.12.2026) — a small departure board in the middle of the top bar, on every page:
+   the next Arrival / Departure of the ship (port, day, time, "in 3 h 20 min") and the ship's clock with drum digits.
+   Ship time: the time zone of the stretch the ship is on (below Danube km 845 — Bulgaria / Romania — EET, above it CET),
+   the times in the schedule are local port times. Click → the day in the calendar. The "Arrival …" chip leaves the Crew panel. ===== */
+(function(){
+ const I8={en:0,bg:1,ro:2,hu:3,sk:4,nl:5,de:6,fr:7},LC={en:'en-GB',bg:'bg-BG',ro:'ro-RO',hu:'hu-HU',sk:'sk-SK',nl:'nl-NL',de:'de-DE',fr:'fr-FR'};
+ const lg=()=>{try{return LG.cur()}catch(e){return 'en'}};
+ const TX={Arrival:['Arrival','Пристигане','Sosire','Érkezés','Príchod','Aankomst','Ankunft','Arrivée'],Departure:['Departure','Заминаване','Plecare','Indulás','Odchod','Vertrek','Abfahrt','Départ'],
+  in:['in','след','peste','','o','over','in','dans'],h:['h','ч','h','ó','h','u','Std','h'],m:['min','мин','min','p','min','min','Min','min'],now:['now','сега','acum','most','teraz','nu','jetzt','maintenant'],
+  st:['ship time','време на кораба','ora navei','hajóidő','čas lode','scheepstijd','Schiffszeit','heure du bord'],then:['then','после','apoi','utána','potom','daarna','danach','puis']};
+ const w=k=>{const r=TX[k];return r?(r[I8[lg()]]||r[0]):k};
+ const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+ const tzOf=rkm=>rkm!=null&&+rkm>0&&+rkm<845?'Europe/Bucharest':'Europe/Vienna';
+ function offMin(tz,ms){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(ms)),g=t=>+p.find(x=>x.type===t).value;
+   return (Date.UTC(g('year'),g('month')-1,g('day'),g('hour')%24,g('minute'))-Math.floor(ms/6e4)*6e4)/6e4}catch(e){return -new Date(ms).getTimezoneOffset()}}
+ function abs(d,t,tz){const [Y,Mo,D]=d.split('-').map(Number),[h,mi]=String(t||'0:0').split(':').map(Number),g=Date.UTC(Y,Mo-1,D,h,mi);return g-offMin(tz,g)*6e4}
+ function hhmm(tz){try{return new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}catch(e){const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')}}
+ /* the next two events from now */
+ function next(){try{if(!M.ok)return null;const t0=todayIdx(),now=Date.now(),out=[];
+   for(let i=Math.max(0,t0-1);i<Math.min(M.days.length,t0+21)&&out.length<2;i++){const d=M.days[i];(d.ev||[]).forEach(e=>{if(out.length>=2||!/^(Arrival|Departure)$/i.test(e.type||''))return;const tz=tzOf(e.rkm),at=abs(e.d||d.d,e.t,tz);if(at>now-60e3)out.push({e,i,tz,at})})}
+   return out.length?out:null}catch(e){return null}}
+ const dayL=(d,tz)=>{try{return new Date(d+'T12:00:00Z').toLocaleDateString(LC[lg()]||'en-GB',{weekday:'short',day:'numeric',month:'short'})}catch(e){return d}};
+ const left=ms=>{const m=Math.max(0,Math.round(ms/6e4));if(m<1)return w('now');const d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
+  if(d>0)return `${w('in')} ${d} d ${h} ${w('h')}`.trim();return `${w('in')} ${h?h+' '+w('h')+' ':''}${mi} ${w('m')}`.trim()};
+ /* drum digits: each digit is a column 0–9 moved by one transform */
+ const drum=s=>[...s].map(c=>/\d/.test(c)?`<span class=tbdd><span class=tbdc style="transform:translateY(-${+c}0%)">${'0123456789'.split('').map(n=>`<i>${n}</i>`).join('')}</span></span>`:`<span class=tbds>${c}</span>`).join('');
+ let el=null,lastSig='';
+ function html(){const N=next();if(!N)return '';const a=N[0],e=a.e,arr=/arr/i.test(e.type),tz=N[0].tz,b=N[1];
+  return `<div class="tbd ${arr?'arr':'dep'}" data-tbday="${a.i}" title="${E(e.port)} · ${E(e.type)} ${E(e.t)}${e.note?' · '+E(e.note):''}">
+   <span class=tbk>${arr?'⚓':'⛴'} <b>${E(w(arr?'Arrival':'Departure'))}</b></span><span class=tbp data-nolang>${E(e.port)}</span>
+   <span class=tbt data-nolang><em>${E(dayL(e.d||M.days[a.i].d))}</em> <b>${E(e.t)}</b></span><span class=tbl data-nolang>${E(left(a.at-Date.now()))}</span>
+   ${b?`<span class=tbn data-nolang>${E(w('then'))} ${E(w(/arr/i.test(b.e.type)?'Arrival':'Departure').toLowerCase())} ${E(b.e.t)}${b.e.port!==e.port?' '+E(b.e.port):''}</span>`:''}
+   <span class=tbclk title="${E(w('st'))} · ${tz.split('/')[1]}" data-tz="${tz}">${drum(hhmm(tz))}</span></div>`}
+ function mount(){const top=document.getElementById('top');if(!top)return;if(!M||!M.ok){if(el)el.remove();el=null;return}
+  if(!el||!el.isConnected){lastSig='';el=document.createElement('div');el.className='tbdw';top.appendChild(el);el.addEventListener('click',ev=>{const d=ev.target.closest('[data-tbday]');if(!d)return;try{S.li=+d.dataset.tbday;S.mm=0;S.my=0;goView('cal')}catch(x){}})}
+  const h=html();if(h!==lastSig){lastSig=h;el.innerHTML=h}fit();setTimeout(fit,250);setTimeout(fit,1200)}
+ /* the clock alone moves every 20 s: only the digit columns change (CSS transition) */
+ function tick(){if(!el||!el.isConnected){mount();return}const c=el.querySelector('.tbclk');if(!c)return mount();const v=hhmm(c.dataset.tz),cols=c.querySelectorAll('.tbdc');let k=0;
+  [...v].forEach(ch=>{if(/\d/.test(ch)){const col=cols[k++];if(col)col.style.transform=`translateY(-${+ch}0%)`}});
+  const l=el.querySelector('.tbl'),N=next();if(l&&N){const t=left(N[0].at-Date.now());if(l.textContent!==t)l.textContent=t}if(N&&+el.querySelector('.tbd').dataset.tbday!==N[0].i)mount()}
+ /* keep it out of the way of the buttons: drop "then …", then the countdown, then the day, when space is short */
+ function fit(){const top=document.getElementById('top'),b=el&&el.querySelector('.tbd');if(!top||!b)return;b.classList.remove('c1','c2','c3');el.style.visibility='';
+  const T=top.getBoundingClientRect(),SC=T.width/Math.max(1,top.offsetWidth),mid=T.left+T.width/2;let L=T.left,R=T.right;
+  [...top.children].forEach(c=>{if(c===el||c.offsetHeight<6||c.offsetWidth<6)return;const q=c.getBoundingClientRect();if((q.left+q.right)/2<mid)L=Math.max(L,q.right);else R=Math.min(R,q.left)});
+  const avail=(R-L)-28*SC;el.style.left=(((L+R)/2-T.left)/SC)+'px';
+  for(const c of ['c1','c2','c3']){if(b.getBoundingClientRect().width<=avail)break;b.classList.add(c)}
+  if(b.getBoundingClientRect().width>avail)el.style.visibility='hidden'}
+ try{const _rt=renderTop;renderTop=function(){const r=_rt.apply(this,arguments);try{mount()}catch(e){console.warn('board',e)}return r}}catch(e){}
+ let fq=0;const refit=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;try{fit()}catch(e){}})};
+ new MutationObserver(R=>{if(R.some(r=>!(el&&el.contains(r.target))))refit()}).observe(document.getElementById('top')||document.body,{childList:true,subtree:true});
+ try{new ResizeObserver(refit).observe(document.getElementById('top'))}catch(e){}
+ setInterval(tick,20000);setInterval(()=>{if(!document.hidden)refit()},1500);addEventListener('resize',()=>{try{fit()}catch(e){}});setTimeout(mount,600);
+ window.BOARD={mount,next,fit:()=>fit()};
+ try{const T={en:['Next port on every page','In the middle of the top bar: the next arrival or departure of the ship — port, day, time and how long until then — and the ship\'s clock with turning drum digits (ship time: EET below Danube km 845, CET above). Click it for that day in the calendar. The Crew panel keeps its space for the crew.'],
+   ro:['Următorul port pe fiecare pagină','În mijlocul barei de sus: următoarea sosire sau plecare a navei — port, zi, oră și cât mai e — și ceasul navei cu cifre pe tambur. Clic: acea zi în calendar.'],
+   hu:['A következő kikötő minden oldalon','A felső sáv közepén: a hajó következő érkezése vagy indulása — kikötő, nap, idő, mennyi van hátra — és a hajó órája forgó számjegyekkel. Kattintás: az a nap a naptárban.'],
+   sk:['Ďalší prístav na každej stránke','V strede hornej lišty: ďalší príchod alebo odchod lode — prístav, deň, čas a koľko zostáva — a hodiny lode s otočnými číslicami. Klik: ten deň v kalendári.'],
+   nl:['Volgende haven op elke pagina','Midden in de bovenbalk: de volgende aankomst of vertrek van het schip — haven, dag, tijd en hoe lang nog — en de scheepsklok met draaiende cijfers. Klik: die dag in de kalender.'],
+   de:['Nächster Hafen auf jeder Seite','In der Mitte der oberen Leiste: die nächste Ankunft oder Abfahrt des Schiffs — Hafen, Tag, Uhrzeit und wie lange noch — und die Schiffsuhr mit Walzenziffern. Klick: dieser Tag im Kalender.'],
+   fr:['Prochain port sur chaque page','Au milieu de la barre du haut : la prochaine arrivée ou départ du bateau — port, jour, heure et le temps restant — et l’horloge du bord à chiffres tournants. Clic : ce jour dans le calendrier.'],
+   bg:['Следващото пристанище на всяка страница','В средата на горната лента: следващото пристигане или заминаване на кораба — пристанище, ден, час и колко остава — и часовникът на кораба с превъртащи се цифри (време на кораба: източноевропейско под км 845 на Дунав, централноевропейско над него). Клик — този ден в календара. Панелът за екипажа остава за екипажа.']};
+  const t=k=>(T[lg()]||T.en)[k];const x={v:'dash',s:'#top .tbd',pre:()=>{}};Object.defineProperty(x,'t',{get:()=>t(0),enumerable:true});Object.defineProperty(x,'d',{get:()=>t(1),enumerable:true});const A=TOUR.all(),at=A.findIndex(z=>z.end);A.splice(at>=0?at:A.length,0,x)}catch(e){}
+})();
+</script>
 <script id=webpub>/* published copy: no route flight (viadonau data) */
 try{const a=TOUR.all();for(let k=a.length-1;k>=0;k--){const x=a[k];if(/rflbtn/.test(x.s||'')||/^Route flight/.test(x.t||''))a.splice(k,1)}}catch(e){}
 </script>
