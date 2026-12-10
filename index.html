@@ -5687,7 +5687,7 @@ const FX=(()=>{
   (o.ln||[]).forEach(q=>{q.x+=q.v*dt/16;if(q.x-q.l>w){q.x=-20;q.y=R(0,h)}c.strokeStyle=LT?'rgba(60,90,140,.32)':'rgba(235,245,255,.13)';c.lineWidth=1.2;c.beginPath();c.moveTo(q.x-q.l,q.y);c.quadraticCurveTo(q.x-q.l*.5,q.y+Math.sin(t/600+q.y)*10,q.x,q.y);c.stroke()});
   o.p.forEach(q=>{q.x+=q.v*dt/16;q.y+=Math.sin(t/520+q.ph)*q.amp+.3;q.a+=q.va*dt/16;if(q.x>w+30){q.x=-30;q.y=R(0,h)}if(q.y>h+20)q.y=-20;
    c.save();c.translate(q.x,q.y);c.rotate(q.a);c.fillStyle=q.col;c.globalAlpha=.85;c.beginPath();c.ellipse(0,0,q.s,q.s*.48,0,0,6.3);c.fill();c.strokeStyle='rgba(60,30,10,.5)';c.lineWidth=.8;c.beginPath();c.moveTo(-q.s,0);c.lineTo(q.s,0);c.stroke();c.restore()})}
- function loop(ts){raf=0;if(window.FXPAUSE||window.FXHOLD||window.FXQ){last=0;raf=requestAnimationFrame(loop);return}if(last&&ts-last<(S.lite?40:31)&&!list.some(o=>o._hy!=null)){raf=requestAnimationFrame(loop);return}const dt=Math.min(50,ts-(last||ts));last=ts;
+ function loop(ts){raf=0;if(window.FXPAUSE||window.FXHOLD||window.FXQ||window.SPHOLD){last=0;raf=requestAnimationFrame(loop);return}if(last&&ts-last<(S.lite?40:31)&&!list.some(o=>o._hy!=null)){raf=requestAnimationFrame(loop);return}const dt=Math.min(50,ts-(last||ts));last=ts;
   for(let i=list.length-1;i>=0;i--){const o=list[i];if(!o.cv.isConnected){list.splice(i,1);try{const a=o.host.__fxo;if(a){a.splice(a.indexOf(o),1);if(!a.length){FXRO&&FXRO.unobserve(o.host);FXIO&&FXIO.unobserve(o.host)}}}catch(e){}continue}if(o.vis===false)continue;if(o.rw!=null&&o.vis!=null){if(!o.rw||!o.rh)continue}else{if(o.host.offsetParent===null&&getComputedStyle(o.host).display==='none')continue;if(!o.host.offsetWidth)continue}if(o.g&&document.body.classList.contains('onmap'))continue;if(!SC[o.sc||'panels'])continue;size(o);draw(o,dt)}
   if(list.length&&on&&!document.hidden)raf=requestAnimationFrame(loop);else last=0}
  function kick(){if(!raf&&on&&list.length)raf=requestAnimationFrame(loop)}
@@ -5776,7 +5776,7 @@ const RN=(()=>{
   rects.forEach(R=>{if(!(R.mx>.12))return;const h=R.h,n=h.length,x0=R.l+22;cx.beginPath();cx.moveTo(x0,R.t+1);for(let i=0;i<n;i++)cx.lineTo(x0+i*BIN+BIN/2,R.t-Math.min(5.5,h[i])*.95);cx.lineTo(x0+n*BIN,R.t+1);cx.closePath();cx.fillStyle=LT?'rgba(60,130,215,.4)':'rgba(150,205,255,.3)';cx.fill();
    cx.beginPath();for(let i=0;i<n;i++){const y=R.t-Math.min(5.5,h[i])*.95;i?cx.lineTo(x0+i*BIN+BIN/2,y):cx.moveTo(x0+BIN/2,y)}cx.strokeStyle=LT?'rgba(255,255,255,.85)':'rgba(235,248,255,.7)';cx.lineWidth=1;cx.stroke()});
   cx.lineWidth=1;rip.forEach(r=>{cx.strokeStyle=LT?`rgba(255,255,255,${r.a})`:`rgba(225,242,255,${r.a})`;cx.beginPath();cx.ellipse(r.x,r.y-1,r.r*2.4,r.r*.6,0,0,6.3);cx.stroke()})}
- function loop(ts){raf=0;if(window.FXHOLD&&!off()&&!document.hidden){last=0;raf=requestAnimationFrame(loop);return}const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;if(off()||document.hidden){if(cv)cv.style.display='none';last=0;return}
+ function loop(ts){raf=0;if((window.FXHOLD||window.SPHOLD)&&!off()&&!document.hidden){last=0;raf=requestAnimationFrame(loop);return}const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;if(off()||document.hidden){if(cv)cv.style.display='none';last=0;return}
   cv.style.display='';ensure();rt-=dt;if(rt<=0){rt=.6;refresh()}const ra=rainy();step(dt,ra);draw();
   const pud=rects.some(R=>R.mx>.12);if(ra||drops.length||sp.length||rip.length||pud)raf=requestAnimationFrame(loop);else{last=0;cx.clearRect(0,0,S.W,S.H)}}
  return {sync(){if(off()){if(cv)cv.style.display='none';return}if(!cv||!cv.isConnected)ensure();refresh();if(!raf){last=0;if(rainy()||rects.some(R=>R.mx>.12))raf=requestAnimationFrame(loop)}},kick(){if(!raf&&!off()&&rainy()){ensure();refresh();raf=requestAnimationFrame(loop)}}}
@@ -6984,7 +6984,7 @@ const FUN=(()=>{
  const layer=()=>{if(!L||!L.isConnected){L=document.createElement('div');L.id='fxz';$('#st').appendChild(L)}return L};
  const wk=()=>{try{return GFX&&GFX.cv.isConnected?GFX.kind:null}catch(e){return null}};
  const rainy=k=>k==='rain'||k==='storm'||k==='drizzle',fine=k=>!k||k==='sun'||k==='cloud';
- const paused=()=>window.FXPAUSE||!!document.getElementById('tour')||document.hidden||!M.ok||document.body.classList.contains('start')||document.body.classList.contains('fly')||(S.ss&&!F.ss)||$('#ov').classList.contains('show');
+ const paused=()=>window.FXPAUSE||window.SPHOLD||!!document.getElementById('tour')||document.hidden||!M.ok||document.body.classList.contains('start')||document.body.classList.contains('fly')||(S.ss&&!F.ss)||$('#ov').classList.contains('show');
  function run(dur,fn,done){let t0=null,last=0,id=0,dead=false;const f=ts=>{if(dead)return;if(t0==null){t0=ts;last=ts}if(window.FXPAUSE||document.hidden){t0+=ts-last;last=ts;id=requestAnimationFrame(f);return}last=ts;const p=(ts-t0)/dur;if(p>=1){fn(1);done&&done();return}fn(p);id=requestAnimationFrame(f)};id=requestAnimationFrame(f);return()=>{dead=true;cancelAnimationFrame(id)}}
  const el=(h,cls,st)=>{const d=document.createElement('div');d.className=cls;if(st)d.style.cssText=st;d.innerHTML=h;layer().appendChild(d);return d};
  const mv=(e,x,y,r,s)=>{e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(r||0).toFixed(1)}deg)${s!=null?` scale(${s})`:''}`};
@@ -9233,7 +9233,7 @@ window.renderMap=function(){const el=$('#p-map');if(!el)return;const D=S.dm||(S.
  const kindOf=c=>c==null?'':c<=1?'sun':c==2?'part':c==3?'cloud':(c==45||c==48)?'fog':(c>=51&&c<=57)?'drizzle':((c>=61&&c<=67)||(c>=80&&c<=82))?'rain':((c>=71&&c<=77)||(c>=85&&c<=86))?'snow':c>=95?'storm':'part';
  const mkP=(R,k)=>{const a=Math.random()*6.283,d=Math.sqrt(Math.random())*R;return {x:Math.cos(a)*d,y:Math.sin(a)*d,s:k=='snow'?.5+Math.random()*.8:4+Math.random()*4,o:Math.random()*6}};
  let last=performance.now();
- function wxLoop(now){if(!cv.isConnected||S.view!='map')return;requestAnimationFrame(wxLoop);const dt=Math.min(.05,(now-last)/1000);last=now;if(document.hidden||window.FXPAUSE)return;
+ function wxLoop(now){if(!cv.isConnected||S.view!='map')return;requestAnimationFrame(wxLoop);const dt=Math.min(.05,(now-last)/1000);last=now;if(document.hidden||window.FXPAUSE||window.SPHOLD)return;
   /* PERF 10.12: the weather over the river map at ~30 fps and at most 1.25× resolution (soft glows, slow drift) — it was every frame at full Retina */
   if(now-(window.dmWl||0)<(S.lite?40:31))return;window.dmWl=now;
   const W_=svg.clientWidth,H_=svg.clientHeight,dpr=Math.min(1.25,window.AVDPR());if(cv.width!=Math.round(W_*dpr)){cv.width=Math.round(W_*dpr);cv.height=Math.round(H_*dpr);cv.style.width=W_+'px';cv.style.height=H_+'px'}
@@ -22868,6 +22868,26 @@ body.lite #p-dash .map .rrsp{display:none}
    if([...r.addedNodes].some(n=>n.nodeType===1&&(n.tagName==='svg'||n.tagName==='SVG'||n.querySelector&&n.querySelector('svg')||(n.closest&&n.closest('svg')&&!n.closest('.flxov'))))||[...r.removedNodes].some(n=>n.nodeType===1)){soon();return}}}).observe(st,{childList:true,subtree:true});
  addEventListener('resize',()=>L.forEach((o,h)=>sync(h)));setTimeout(scan,500);
  window.FLX={scan,sync:()=>L.forEach((o,h)=>sync(h)),count:()=>L.size};
+})();
+</script>
+<style id=sphold>
+/* SPHOLD: the page behind the open side panel stands still */
+body.sphold *:not(#avside,#avside *,#ov,#ov *,.tourcap,.tourcap *,#tour,#tour *){animation-play-state:paused!important}
+</style>
+<script id=spholdjs>
+/* ===== SPHOLD (10.12.2026) — while the side panel on the right is shown, the animations behind it stand still
+   (pulses, clouds, flow dashes, weather and effect canvases), so the Mac draws only the panel. They go on when it closes
+   or when another page (without the panel) is shown. The panel's own animations and pop-ups over it keep moving. ===== */
+(function(){let on=0,held=[];
+ const vis=()=>{const e=document.getElementById('avside');return !!(e&&e.isConnected&&e.style.display!=='none')};
+ const mine=a=>{try{const t=a.effect&&a.effect.target;return !!(t&&t.closest&&t.closest('#avside,#ov,.tourcap,#tour'))}catch(e){return true}};
+ function pause(){try{document.getAnimations().forEach(a=>{try{if(a.playState==='running'&&a.effect&&a.effect.getTiming().iterations===Infinity&&!mine(a)){a.pause();held.push(a)}}catch(e){}})}catch(e){}}
+ function hold(){on=1;window.SPHOLD=1;document.body.classList.add('sphold');pause()}
+ function rel(){on=0;window.SPHOLD=0;document.body.classList.remove('sphold');held.forEach(a=>{try{if(a.playState==='paused')a.play()}catch(e){}});held=[]}
+ function check(){const v=vis();if(v&&!on)hold();else if(!v&&on)rel();else if(v)pause()}
+ /* right after the panel opens or closes (its slide-in runs first), then every second for anything that starts later */
+ try{const o=avSide.open,c=avSide.close;avSide.open=function(){const r=o.apply(this,arguments);setTimeout(check,480);return r};avSide.close=function(){const r=c.apply(this,arguments);setTimeout(check,260);return r}}catch(e){}
+ setInterval(()=>{if(!document.hidden)check()},1000);
 })();
 </script>
 <script id=webpub>/* published copy: no route flight (viadonau data) */
