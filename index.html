@@ -22387,7 +22387,12 @@ body.lite #top .bdx .bdxc{transition:none}
  let LL=null;function ll(p){if(!LL){LL={};try{WM_ST.forEach(r=>{LL[pkey(r[0])]={la:r[2],lo:r[3],dan:r[1]==='danube'}})}catch(e){}try{TW_D.forEach(r=>{LL[pkey(r[0])]=Object.assign(LL[pkey(r[0])]||{},{la:r[2],lo:r[1],rkm:r[3],dan:true})})}catch(e){}}
   const k=pkey(String(p||'').split('/')[0].trim());let o=LL[k];const r=portRkm(p);if(r!=null)o=Object.assign({},o||{},{rkm:r,dan:true});return o||null}
  const hav=(a,b)=>{const R=6371,t=Math.PI/180,dla=(b.la-a.la)*t,dlo=(b.lo-a.lo)*t,x=Math.sin(dla/2)**2+Math.cos(a.la*t)*Math.cos(b.la*t)*Math.sin(dlo/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
- function dist(p,q){const a=ll(p),b=ll(q);if(!a||!b)return null;if(a.rkm!=null&&b.rkm!=null&&a.dan&&b.dan)return Math.abs(a.rkm-b.rkm);if(a.la==null||b.la==null)return null;return hav(a,b)*1.3}
+ /* Danube ↔ Main / canal / Rhine: along the Danube to Kelheim (km 2411, the canal mouth), then on to the port (straight line ×1.3) */
+ const KEL={la:48.917,lo:11.887,rkm:2411};
+ function dist(p,q){const a=ll(p),b=ll(q);if(!a||!b)return null;if(a.rkm!=null&&b.rkm!=null)return Math.abs(a.rkm-b.rkm);
+  const via=(d,o)=>d.rkm!=null&&o.la!=null?Math.abs(KEL.rkm-d.rkm)+hav(KEL,o)*1.3:null;
+  if(a.rkm!=null&&b.rkm==null)return via(a,b);if(b.rkm!=null&&a.rkm==null)return via(b,a);
+  if(a.la==null||b.la==null)return null;return hav(a,b)*1.3}
  const skip=p=>!p||/cruise|excursion|lay-?up|at sea|transit|cruising/i.test(p);
  function bad(s1,s2){if(!s1||!s2)return null;const p=String(s1.port||'').split('/')[0].trim(),q=String(s2.port||'').split('/')[0].trim();if(skip(p)||skip(q)||pkey(p)===pkey(q))return null;
   const km=dist(p,q);if(km==null)return null;const days=Math.max(0,(s2.a-s1.b));const ok=320*Math.max(days,.5)+80;return km>ok?{km:Math.round(km/10)*10,days,p,q,a:s1.b,b:s2.a}:null}
