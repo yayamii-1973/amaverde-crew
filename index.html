@@ -22276,24 +22276,24 @@ body.sxon #p-dash .chip.mqon .mqi,body.av-busy #p-dash .chip.mqon .mqi{animation
 </script>
 <style id=boardcss>
 /* BOARD — departure board in the top bar */
-#top .tbdw{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);z-index:3;pointer-events:none}
-#top .tbd{pointer-events:auto;display:flex;align-items:center;gap:10px;height:var(--ctl-h,40px);padding:0 5px 0 14px;border-radius:var(--ctl-r,999px);cursor:pointer;white-space:nowrap;box-sizing:border-box;
+#top .bdxw{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);z-index:3;pointer-events:none}
+#top .bdx{pointer-events:auto;display:flex;align-items:center;gap:10px;height:var(--ctl-h,40px);padding:0 5px 0 14px;border-radius:var(--ctl-r,999px);cursor:pointer;white-space:nowrap;box-sizing:border-box;
  background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--tx);font-size:12.5px;font-weight:600;transition:border-color .15s}
-#top .tbd:hover{border-color:var(--blue)}
-#top .tbd .tbk{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:800}
-#top .tbd.arr .tbk{color:var(--tealtx,#2fe0c8)}#top .tbd.dep .tbk{color:var(--blue)}
-#top .tbd .tbp{font-weight:800;font-size:13.5px}
-#top .tbd .tbt em{font-style:normal;color:var(--mut);font-weight:600}#top .tbd .tbt b{font-variant-numeric:tabular-nums;font-weight:800}
-#top .tbd .tbl{color:var(--mut);font-weight:600}
-#top .tbd .tbn{color:var(--mut);font-weight:500;padding-left:10px;border-left:1px solid var(--line)}
-#top .tbd .tbclk{display:flex;align-items:center;gap:1px;margin-left:2px;height:calc(var(--ctl-h,40px) - 10px);padding:0 9px;border-radius:var(--ctl-r,999px);background:var(--glass2);border:1px solid var(--line)}
-#top .tbd .tbdd{display:inline-block;width:9px;height:18px;overflow:hidden;position:relative}
-#top .tbd .tbdc{display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
-#top .tbd .tbdc i{font-style:normal;height:18px;text-align:center;font:800 13.5px/18px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--tx)}
-#top .tbd .tbds{font-weight:800;color:var(--mut);width:5px;text-align:center;font-size:13px}
-#top .tbd.c1 .tbn{display:none}#top .tbd.c2 .tbl{display:none}#top .tbd.c3 .tbt em,#top .tbd.c3 .tbk b{display:none}
-body.lite #top .tbd .tbdc{transition:none}
-@media (prefers-reduced-motion:reduce){#top .tbd .tbdc{transition:none}}
+#top .bdx:hover{border-color:var(--blue)}
+#top .bdx .bdxk{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:800}
+#top .bdx.arr .bdxk{color:var(--tealtx,#2fe0c8)}#top .bdx.dep .bdxk{color:var(--blue)}
+#top .bdx .bdxp{font-weight:800;font-size:13.5px}
+#top .bdx .bdxt em{font-style:normal;color:var(--mut);font-weight:600}#top .bdx .bdxt b{font-variant-numeric:tabular-nums;font-weight:800}
+#top .bdx .bdxl{color:var(--mut);font-weight:600}
+#top .bdx .bdxn{color:var(--mut);font-weight:500;padding-left:10px;border-left:1px solid var(--line)}
+#top .bdx .bdxclk{display:flex;align-items:center;gap:1px;margin-left:2px;height:calc(var(--ctl-h,40px) - 10px);padding:0 9px;border-radius:var(--ctl-r,999px);background:var(--glass2);border:1px solid var(--line)}
+#top .bdx .bdxd{display:inline-block;width:9px;height:18px;overflow:hidden;position:relative}
+#top .bdx .bdxc{display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
+#top .bdx .bdxc i{font-style:normal;height:18px;text-align:center;font:800 13.5px/18px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--tx)}
+#top .bdx .bdxs{font-weight:800;color:var(--mut);width:5px;text-align:center;font-size:13px}
+#top .bdx.c1 .bdxn{display:none}#top .bdx.c2 .bdxl{display:none}#top .bdx.c3 .bdxt em,#top .bdx.c3 .bdxk b{display:none}
+body.lite #top .bdx .bdxc{transition:none}
+@media (prefers-reduced-motion:reduce){#top .bdx .bdxc{transition:none}}
 /* the arrival chip is now in the top bar */
 #p-dash .chip.blue[data-day]{display:none!important}
 </style>
@@ -22323,23 +22323,23 @@ body.lite #top .tbd .tbdc{transition:none}
  const left=ms=>{const m=Math.max(0,Math.round(ms/6e4));if(m<1)return w('now');const d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
   if(d>0)return `${w('in')} ${d} d ${h} ${w('h')}`.trim();return `${w('in')} ${h?h+' '+w('h')+' ':''}${mi} ${w('m')}`.trim()};
  /* drum digits: each digit is a column 0–9 moved by one transform */
- const drum=s=>[...s].map(c=>/\d/.test(c)?`<span class=tbdd><span class=tbdc style="transform:translateY(-${+c}0%)">${'0123456789'.split('').map(n=>`<i>${n}</i>`).join('')}</span></span>`:`<span class=tbds>${c}</span>`).join('');
+ const drum=s=>[...s].map(c=>/\d/.test(c)?`<span class=bdxd><span class=bdxc style="transform:translateY(-${+c}0%)">${'0123456789'.split('').map(n=>`<i>${n}</i>`).join('')}</span></span>`:`<span class=bdxs>${c}</span>`).join('');
  let el=null,lastSig='';
  function html(){const N=next();if(!N)return '';const a=N[0],e=a.e,arr=/arr/i.test(e.type),tz=N[0].tz,b=N[1];
-  return `<div class="tbd ${arr?'arr':'dep'}" data-tbday="${a.i}" title="${E(e.port)} · ${E(e.type)} ${E(e.t)}${e.note?' · '+E(e.note):''}">
-   <span class=tbk>${arr?'⚓':'⛴'} <b>${E(w(arr?'Arrival':'Departure'))}</b></span><span class=tbp data-nolang>${E(e.port)}</span>
-   <span class=tbt data-nolang><em>${E(dayL(e.d||M.days[a.i].d))}</em> <b>${E(e.t)}</b></span><span class=tbl data-nolang>${E(left(a.at-Date.now()))}</span>
-   ${b?`<span class=tbn data-nolang>${E(w('then'))} ${E(w(/arr/i.test(b.e.type)?'Arrival':'Departure').toLowerCase())} ${E(b.e.t)}${b.e.port!==e.port?' '+E(b.e.port):''}</span>`:''}
-   <span class=tbclk title="${E(w('st'))} · ${tz.split('/')[1]}" data-tz="${tz}">${drum(hhmm(tz))}</span></div>`}
+  return `<div class="bdx ${arr?'arr':'dep'}" data-tbday="${a.i}" title="${E(e.port)} · ${E(e.type)} ${E(e.t)}${e.note?' · '+E(e.note):''}">
+   <span class=bdxk>${arr?'⚓':'⛴'} <b>${E(w(arr?'Arrival':'Departure'))}</b></span><span class=bdxp data-nolang>${E(e.port)}</span>
+   <span class=bdxt data-nolang><em>${E(dayL(e.d||M.days[a.i].d))}</em> <b>${E(e.t)}</b></span><span class=bdxl data-nolang>${E(left(a.at-Date.now()))}</span>
+   ${b?`<span class=bdxn data-nolang>${E(w('then'))} ${E(w(/arr/i.test(b.e.type)?'Arrival':'Departure').toLowerCase())} ${E(b.e.t)}${b.e.port!==e.port?' '+E(b.e.port):''}</span>`:''}
+   <span class=bdxclk title="${E(w('st'))} · ${tz.split('/')[1]}" data-tz="${tz}">${drum(hhmm(tz))}</span></div>`}
  function mount(){const top=document.getElementById('top');if(!top)return;if(!M||!M.ok){if(el)el.remove();el=null;return}
-  if(!el||!el.isConnected){lastSig='';el=document.createElement('div');el.className='tbdw';top.appendChild(el);el.addEventListener('click',ev=>{const d=ev.target.closest('[data-tbday]');if(!d)return;try{S.li=+d.dataset.tbday;S.mm=0;S.my=0;goView('cal')}catch(x){}})}
+  if(!el||!el.isConnected){lastSig='';el=document.createElement('div');el.className='bdxw';top.appendChild(el);el.addEventListener('click',ev=>{const d=ev.target.closest('[data-tbday]');if(!d)return;try{S.li=+d.dataset.bdxday;S.mm=0;S.my=0;goView('cal')}catch(x){}})}
   const h=html();if(h!==lastSig){lastSig=h;el.innerHTML=h}fit();setTimeout(fit,250);setTimeout(fit,1200)}
  /* the clock alone moves every 20 s: only the digit columns change (CSS transition) */
- function tick(){if(!el||!el.isConnected){mount();return}const c=el.querySelector('.tbclk');if(!c)return mount();const v=hhmm(c.dataset.tz),cols=c.querySelectorAll('.tbdc');let k=0;
+ function tick(){if(!el||!el.isConnected){mount();return}const c=el.querySelector('.bdxclk');if(!c)return mount();const v=hhmm(c.dataset.tz),cols=c.querySelectorAll('.bdxc');let k=0;
   [...v].forEach(ch=>{if(/\d/.test(ch)){const col=cols[k++];if(col)col.style.transform=`translateY(-${+ch}0%)`}});
-  const l=el.querySelector('.tbl'),N=next();if(l&&N){const t=left(N[0].at-Date.now());if(l.textContent!==t)l.textContent=t}if(N&&+el.querySelector('.tbd').dataset.tbday!==N[0].i)mount()}
+  const l=el.querySelector('.bdxl'),N=next();if(l&&N){const t=left(N[0].at-Date.now());if(l.textContent!==t)l.textContent=t}if(N&&+el.querySelector('.bdx').dataset.bdxday!==N[0].i)mount()}
  /* keep it out of the way of the buttons: drop "then …", then the countdown, then the day, when space is short */
- function fit(){const top=document.getElementById('top'),b=el&&el.querySelector('.tbd');if(!top||!b)return;b.classList.remove('c1','c2','c3');el.style.visibility='';
+ function fit(){const top=document.getElementById('top'),b=el&&el.querySelector('.bdx');if(!top||!b)return;b.classList.remove('c1','c2','c3');el.style.visibility='';
   const T=top.getBoundingClientRect(),SC=T.width/Math.max(1,top.offsetWidth),mid=T.left+T.width/2;let L=T.left,R=T.right;
   [...top.children].forEach(c=>{if(c===el||c.offsetHeight<6||c.offsetWidth<6)return;const q=c.getBoundingClientRect();if((q.left+q.right)/2<mid)L=Math.max(L,q.right);else R=Math.min(R,q.left)});
   const avail=(R-L)-28*SC;el.style.left=(((L+R)/2-T.left)/SC)+'px';
@@ -22359,7 +22359,48 @@ body.lite #top .tbd .tbdc{transition:none}
    de:['Nächster Hafen auf jeder Seite','In der Mitte der oberen Leiste: die nächste Ankunft oder Abfahrt des Schiffs — Hafen, Tag, Uhrzeit und wie lange noch — und die Schiffsuhr mit Walzenziffern. Klick: dieser Tag im Kalender.'],
    fr:['Prochain port sur chaque page','Au milieu de la barre du haut : la prochaine arrivée ou départ du bateau — port, jour, heure et le temps restant — et l’horloge du bord à chiffres tournants. Clic : ce jour dans le calendrier.'],
    bg:['Следващото пристанище на всяка страница','В средата на горната лента: следващото пристигане или заминаване на кораба — пристанище, ден, час и колко остава — и часовникът на кораба с превъртащи се цифри (време на кораба: източноевропейско под км 845 на Дунав, централноевропейско над него). Клик — този ден в календара. Панелът за екипажа остава за екипажа.']};
-  const t=k=>(T[lg()]||T.en)[k];const x={v:'dash',s:'#top .tbd',pre:()=>{}};Object.defineProperty(x,'t',{get:()=>t(0),enumerable:true});Object.defineProperty(x,'d',{get:()=>t(1),enumerable:true});const A=TOUR.all(),at=A.findIndex(z=>z.end);A.splice(at>=0?at:A.length,0,x)}catch(e){}
+  const t=k=>(T[lg()]||T.en)[k];const x={v:'dash',s:'#top .bdx',pre:()=>{}};Object.defineProperty(x,'t',{get:()=>t(0),enumerable:true});Object.defineProperty(x,'d',{get:()=>t(1),enumerable:true});const A=TOUR.all(),at=A.findIndex(z=>z.end);A.splice(at>=0?at:A.length,0,x)}catch(e){}
+})();
+</script>
+<style id=jumpcss>
+/* JUMP — note about a jump in the schedule, over the route map */
+#p-dash .map{position:relative}
+#p-dash .map .jmpn{position:absolute;left:10px;right:10px;top:6px;z-index:3;display:flex;gap:6px;align-items:flex-start;padding:5px 11px;border-radius:11px;font-size:11.5px;line-height:1.35;cursor:pointer;
+ background:rgba(255,176,32,.14);border:1px solid rgba(255,176,32,.45);color:#ffcf73;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+:root[data-theme=light] #p-dash .map .jmpn{background:rgba(255,176,32,.16);color:#8a5a00}
+#p-dash .map .jmpn span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+<script id=jumpjs>
+/* ===== JUMP (10.12.2026) — when the sailing schedule was changed only partly, two days in a row can be at places the ship cannot
+   reach in that time (e.g. Giurgiu on 14.12 and Nürnberg on 15.12). The river map on the dashboard then drew a mix of the old and the
+   new plan. Now: between two following ports the river distance is checked against the days in between (about 320 km a day at most);
+   the map shows only the part of the plan that hangs together around today, and an amber note names the first jump in the next 3 weeks
+   (click → that day in the calendar). The schedule itself is not changed. ===== */
+(function(){
+ const I8={en:0,bg:1,ro:2,hu:3,sk:4,nl:5,de:6,fr:7},LC={en:'en-GB',bg:'bg-BG',ro:'ro-RO',hu:'hu-HU',sk:'sk-SK',nl:'nl-NL',de:'de-DE',fr:'fr-FR'};
+ const lg=()=>{try{return LG.cur()}catch(e){return 'en'}};
+ const TX={j:['Schedule jumps: {0} ({1}) → {2} ({3}) — about {4} km in {5}. Probably not updated; the map shows only the part that fits.','Разписанието прескача: {0} ({1}) → {2} ({3}) — около {4} км за {5}. Вероятно не е обновено; картата показва само частта, която се връзва.','Programul sare: {0} ({1}) → {2} ({3}) — cca {4} km în {5}. Probabil neactualizat; harta arată doar partea coerentă.','A menetrend ugrik: {0} ({1}) → {2} ({3}) — kb. {4} km {5} alatt. Valószínűleg nincs frissítve; a térkép csak az összefüggő részt mutatja.','Harmonogram skáče: {0} ({1}) → {2} ({3}) — asi {4} km za {5}. Asi neaktualizovaný; mapa ukazuje len súvislú časť.','Schema springt: {0} ({1}) → {2} ({3}) — ca. {4} km in {5}. Waarschijnlijk niet bijgewerkt; de kaart toont alleen het passende deel.','Fahrplan springt: {0} ({1}) → {2} ({3}) — ca. {4} km in {5}. Wohl nicht aktualisiert; die Karte zeigt nur den passenden Teil.','Le programme saute : {0} ({1}) → {2} ({3}) — env. {4} km en {5}. Sans doute pas mis à jour ; la carte ne montre que la partie cohérente.'],
+  d1:['1 day','1 ден','1 zi','1 nap','1 deň','1 dag','1 Tag','1 jour'],dn:['{0} days','{0} дни','{0} zile','{0} nap','{0} dni','{0} dagen','{0} Tage','{0} jours'],d0:['the same day','същия ден','aceeași zi','ugyanazon a napon','v ten istý deň','dezelfde dag','am selben Tag','le même jour']};
+ const w=(k,...a)=>{const r=TX[k];let s=r?(r[I8[lg()]]||r[0]):k;a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s};
+ const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+ /* coordinates of ports: the weather-map stations and the Danube towns (lat/lon, Danube km) */
+ let LL=null;function ll(p){if(!LL){LL={};try{WM_ST.forEach(r=>{LL[pkey(r[0])]={la:r[2],lo:r[3],dan:r[1]==='danube'}})}catch(e){}try{TW_D.forEach(r=>{LL[pkey(r[0])]=Object.assign(LL[pkey(r[0])]||{},{la:r[2],lo:r[1],rkm:r[3],dan:true})})}catch(e){}}
+  const k=pkey(String(p||'').split('/')[0].trim());let o=LL[k];const r=portRkm(p);if(r!=null)o=Object.assign({},o||{},{rkm:r,dan:true});return o||null}
+ const hav=(a,b)=>{const R=6371,t=Math.PI/180,dla=(b.la-a.la)*t,dlo=(b.lo-a.lo)*t,x=Math.sin(dla/2)**2+Math.cos(a.la*t)*Math.cos(b.la*t)*Math.sin(dlo/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+ function dist(p,q){const a=ll(p),b=ll(q);if(!a||!b)return null;if(a.rkm!=null&&b.rkm!=null&&a.dan&&b.dan)return Math.abs(a.rkm-b.rkm);if(a.la==null||b.la==null)return null;return hav(a,b)*1.3}
+ const skip=p=>!p||/cruise|excursion|lay-?up|at sea|transit|cruising/i.test(p);
+ function bad(s1,s2){if(!s1||!s2)return null;const p=String(s1.port||'').split('/')[0].trim(),q=String(s2.port||'').split('/')[0].trim();if(skip(p)||skip(q)||pkey(p)===pkey(q))return null;
+  const km=dist(p,q);if(km==null)return null;const days=Math.max(0,(s2.a-s1.b));const ok=320*Math.max(days,.5)+80;return km>ok?{km:Math.round(km/10)*10,days,p,q,a:s1.b,b:s2.a}:null}
+ function cut(segs,cur){if(!segs||segs.length<2)return null;let c=cur<0?0:Math.min(cur,segs.length-1),L=c,R=c;while(L>0&&!bad(segs[L-1],segs[L]))L--;while(R<segs.length-1&&!bad(segs[R],segs[R+1]))R++;
+  if(L===0&&R===segs.length-1)return null;return {segs:segs.slice(L,R+1),cur:cur<0?-1:c-L}}
+ /* the first jump from today on, in the next 21 days */
+ function first(){try{const S0=portSegs(),t=todayIdx();for(let k=0;k<S0.length-1;k++){if(S0[k+1].a<t)continue;if(S0[k].b>t+21)break;const j=bad(S0[k],S0[k+1]);if(j)return j}}catch(e){}return null}
+ const dl=i=>{try{return new Date(M.days[i].d+'T12:00:00Z').toLocaleDateString(LC[lg()]||'en-GB',{weekday:'short',day:'numeric',month:'short'})}catch(e){return ''}};
+ function note(){const j=first();if(!j)return '';const dd=j.days===0?w('d0'):j.days===1?w('d1'):w('dn',j.days);
+  return `<div class=jmpn data-jmpday="${j.b}" title="${E(j.p)} → ${E(j.q)}">⚠ <span>${E(w('j',j.p,dl(j.a),j.q,dl(j.b),j.km.toLocaleString(LC[lg()]||'en-GB'),dd))}</span></div>`}
+ try{const _ms=mapSVG;mapSVG=function(segs,cur,W,H){let r=null;try{r=cut(segs,cur)}catch(e){}const svg=_ms.call(this,r?r.segs:segs,r?r.cur:cur,W,H);let n='';try{n=note()}catch(e){}return n+svg}}catch(e){console.warn('jump',e)}
+ document.addEventListener('click',e=>{const n=e.target.closest&&e.target.closest('.jmpn[data-jmpday]');if(!n)return;e.stopPropagation();try{S.li=+n.dataset.jmpday;S.mm=0;S.my=0;goView('cal')}catch(x){}},true);
+ window.JUMP={first,bad,cut,dist};
 })();
 </script>
 <script id=webpub>/* published copy: no route flight (viadonau data) */
