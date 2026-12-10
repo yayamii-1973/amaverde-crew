@@ -21864,12 +21864,20 @@ canvas.fxg,#fxr,#wipe,#wipe2,#wfilm,#wiparm,#wlin{transition:opacity .45s ease-i
 .hdrc .zl,.hdrc .wvbtn span,.hdrc1 .zviews .zl{display:none}
 .hdrc1 .zviews .zbtn{padding-left:9px!important;padding-right:9px!important}
 .hdrc .zbtn{padding-left:9px!important;padding-right:9px!important}
+.hdrm,.hdrm *{transition:none!important}
 </style>
 <script id=hdrjs>
 (function(){/* a header that does not fit shows the icons only (the name stays as the tooltip) */
+ /* PERF 10.12: it used to re-measure every 1.5 s by taking the classes off and on again — with the buttons' transitions that showed as a
+    "pulse" of the buttons. Now: measured with transitions off, classes changed only when the result differs, and only when the header changes. */
  function fit(){document.querySelectorAll('#p-dash .critbtn').forEach(b=>{const h=b.parentElement&&b.parentElement.parentElement;if(!h)return;const sp=b.parentElement;
-  const need=()=>[...sp.children].reduce((a,c)=>a+c.offsetWidth,0)+14*(sp.children.length-1)+260;sp.classList.remove('hdrc','hdrc1');if(need()>h.clientWidth){sp.classList.add('hdrc1');if(need()>h.clientWidth)sp.classList.add('hdrc')}})}
- let t=0;const go=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(fit)};addEventListener('resize',go);setInterval(go,1500);
+  const was=sp.classList.contains('hdrc')?2:sp.classList.contains('hdrc1')?1:0;sp.classList.add('hdrm');
+  const need=()=>[...sp.children].reduce((a,c)=>a+c.offsetWidth,0)+14*(sp.children.length-1)+260;
+  sp.classList.remove('hdrc','hdrc1');let st=0;if(need()>h.clientWidth){sp.classList.add('hdrc1');st=1;if(need()>h.clientWidth){sp.classList.add('hdrc');st=2}}
+  if(st!==was){/* new state stays */}void sp.offsetWidth;requestAnimationFrame(()=>sp.classList.remove('hdrm'))})}
+ let t=0,lastW=0;const go=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(fit)};addEventListener('resize',go);
+ const st0=document.getElementById('st')||document.body;new MutationObserver(R=>{for(const r of R){const x=r.target;if(x.closest&&x.closest('#p-dash')&&!x.closest('.flxov,svg')&&[...r.addedNodes].some(n=>n.nodeType===1&&(n.classList&&n.classList.contains('critbtn')||n.querySelector&&n.querySelector('.critbtn')))){go();return}}}).observe(st0,{childList:true,subtree:true});
+ setTimeout(go,300);setTimeout(go,1500);try{document.fonts&&document.fonts.ready.then(go)}catch(e){}
  try{const a0=act;act=function(a){if(a==='dalsh'){try{DAL.open('sh')}catch(e){}return}return a0.apply(this,arguments)}}catch(e){}})();
 </script>
 <style id=sxcss>
