@@ -20972,7 +20972,11 @@ try{TOUR.all().push({v:'wl',s:null,t:"Romanian gauges from AFDJ",d:"The Romanian
 #wvb .wvx{width:36px!important;height:36px!important;min-width:36px;min-height:0!important;max-height:36px;padding:0!important;align-self:flex-start;border-radius:50%!important;border:1px solid var(--line);background:transparent;color:var(--tx);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
 #wvb .wvr0,#wvb .wvrow{display:grid;grid-template-columns:120px minmax(0,1fr) 170px;gap:10px;align-items:center}
 #wvb .wvrow{height:44px;border-top:1px solid var(--line)}
-#wvb .wvdays{position:relative;height:16px}#wvb .wvdays i{position:absolute;transform:translateX(-50%);font-style:normal;font-size:10.5px;color:var(--mut);white-space:nowrap}#wvb .wvdays i.on{color:var(--tx);font-weight:800}
+#wvb .wvdays{position:relative;height:30px}#wvb .wvdays i{position:absolute;top:0;transform:translateX(-50%);font-style:normal;color:var(--mut);white-space:nowrap;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+#wvb .wvdays i small{font-size:9px;letter-spacing:.02em;text-transform:uppercase;opacity:.85}#wvb .wvdays i b{font-size:11.5px;font-weight:700;min-width:20px;text-align:center;padding:0 3px;border-radius:8px}
+#wvb .wvdays i.on{color:var(--tx)}#wvb .wvdays i.on small{font-weight:800;opacity:1}#wvb .wvdays i.on b{background:#3b8cff;color:#fff;font-weight:800}
+#wvb .wvmon{font-size:11px;font-weight:700;color:var(--mut);align-self:end;padding-bottom:2px;text-transform:capitalize}
+#avside>.avdock .wvr0,#avside>.avdock .wvrow{grid-template-columns:100px minmax(0,1fr) 128px;gap:8px}#avside>.avdock .wvct{font-size:11.5px;line-height:1.25}
 #wvb .wvtop{font-size:11px;color:var(--mut)}
 #wvb .wvn{display:flex;flex-direction:column;line-height:1.15}#wvb .wvn b{font-size:13px}#wvb .wvn small{font-size:10px;color:var(--mut)}
 #wvb .wvc{position:relative;height:40px}#wvb .wvc svg{position:absolute;inset:0;width:100%;height:100%}
@@ -21019,6 +21023,10 @@ try{TOUR.all().push({v:'wl',s:null,t:"Romanian gauges from AFDJ",d:"The Romanian
  const T0=-3,T1=5,THR=12;
  const tday=()=>{try{return M.ok?M.days[M.today].d:new Date().toISOString().slice(0,10)}catch(e){return new Date().toISOString().slice(0,10)}};
  const off=d=>Math.round(toSerial(String(d).slice(0,10))-toSerial(tday()));
+ /* the board's day axis: short weekday over the day number; the month(s) once, on the left */
+ const dOf=t=>new Date(iso(toSerial(tday())+Math.round(t))+'T12:00:00Z');
+ const dayP=t=>{try{const d=dOf(t),L=LC[lg()]||'en-GB';return {wd:d.toLocaleDateString(L,{weekday:'short',timeZone:'UTC'}).replace(/\.$/,''),d:d.getUTCDate()}}catch(e){return {wd:'',d:''}}};
+ const monL=()=>{try{const L=LC[lg()]||'en-GB',f=d=>d.toLocaleDateString(L,{month:'short',timeZone:'UTC'}).replace(/\.$/,''),a=f(dOf(T0)),b=f(dOf(T1));return a===b?a:a+' – '+b}catch(e){return ''}};
  const dayL=t=>{try{return new Date(iso(toSerial(tday())+Math.round(t))+'T12:00:00Z').toLocaleDateString(LC[lg()]||'en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}catch(e){return ''}};
  const shipName=()=>{try{return S.shipName||M.ship||'AmaVerde'}catch(e){return 'AmaVerde'}};
  /* ---- every Danube gauge with its levels by day (T0 … T1) ---- */
@@ -21085,7 +21093,7 @@ try{TOUR.all().push({v:'wl',s:null,t:"Romanian gauges from AFDJ",d:"The Romanian
  function board(){const m=model(),G=m.G;let rows=G;if(G.length>14){const st=(G.length-1)/13;rows=[];for(let i=0;i<14;i++)rows.push(G[Math.round(i*st)])}
   const X=t=>((t-T0)/(T1-T0)*100);let h=`<div class=wvh><div><h3>${E(w('title'))}</h3><p>${E(w('sub'))}</p></div><button type=button class=wvx aria-label="${E(w('close'))}">×</button></div>`;
   if(!rows.length)return h+`<p class=wvnd>${E(w('nodata'))}</p>`;
-  h+=`<div class=wvgrid><div class=wvr0><span></span><div class=wvdays>${Array.from({length:T1-T0+1},(_,i)=>{const t=T0+i;return `<i style="left:${X(t)}%" class="${t===0?'on':''}">${E(t===0?w('today'):dayL(t))}</i>`}).join('')}</div><span class=wvtop>${E(w('top'))}</span></div>`;
+  h+=`<div class=wvgrid><div class=wvr0><span class=wvmon>${E(monL())}</span><div class=wvdays>${Array.from({length:T1-T0+1},(_,i)=>{const t=T0+i,p=dayP(t);return `<i style="left:${X(t)}%" class="${t===0?'on':''}" title="${E((t===0?w('today')+' · ':'')+dayL(t))}"><small>${E(p.wd)}</small><b>${p.d}</b></i>`}).join('')}</div><span class=wvtop>${E(w('top'))}</span></div>`;
   rows.forEach(g=>{const vs=g.ts.map(t=>g.L[t]),lo=Math.min(...vs),hi=Math.max(...vs),sp=Math.max(25,hi-lo),Y=v=>(36-(v-lo)/sp*30);const P=[];for(let t=g.ts[0];t<=g.ts[g.ts.length-1]+1e-6;t+=.25){const v=val(g,t);if(v!=null)P.push(X(t).toFixed(2)+','+Y(v).toFixed(2))}
    const c=g.c;let st=null;for(let t=T0;t<=T1;t+=.05){const s=shipKm(t);if(s!=null&&Math.abs(s-g.km)<4){st=t;break}}
    const ct=c?(c.rising?w('after',dayL(g.ts[g.ts.length-1])):'▲ '+dayL(c.t))+` · +${c.A} cm`:'—';
