@@ -21586,8 +21586,9 @@ svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);tr
   const lt=document.documentElement.dataset.theme==='light';
   el('path',{d,fill:lt?'#b9d3ee':'#0f2a4a','fill-rule':'evenodd',stroke:lt?'#7aa6d6':'#2a5d8f','stroke-width':1.2,'vector-effect':'non-scaling-stroke','stroke-opacity':.7},g);
   el('path',{d:'M'+AX.map(a=>a[1]+' '+a[2]).join('L'),fill:'none',stroke:'#4c78a8','stroke-width':1,'stroke-dasharray':'2 6','vector-effect':'non-scaling-stroke',opacity:.55},q('.ga'))}
- function W2S(x,y){const r=svg.getBoundingClientRect();return [(x-V.x)*V.s+r.width/2,(y-V.y)*V.s+r.height/2]}
- function apply(){if(!root)return;const r=svg.getBoundingClientRect();q('.byw').setAttribute('transform',`translate(${r.width/2},${r.height/2}) scale(${V.s}) translate(${-V.x},${-V.y})`);over()}
+ let RC=null;addEventListener('resize',()=>{RC=null});
+ function W2S(x,y){const r=RC||svg.getBoundingClientRect();return [(x-V.x)*V.s+r.width/2,(y-V.y)*V.s+r.height/2]}
+ function apply(){if(!root)return;RC=null;const r=svg.getBoundingClientRect();q('.byw').setAttribute('transform',`translate(${r.width/2},${r.height/2}) scale(${V.s}) translate(${-V.x},${-V.y})`);over()}
  let flyR=0;function flyTo(T,anim){cancelAnimationFrame(flyR);if(!anim||!motion()){V=T;apply();return}const F={...V},t0=performance.now();
   const st=t=>{if(!root)return;let k=Math.min(1,(t-t0)/850);k=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;V={x:F.x+(T.x-F.x)*k,y:F.y+(T.y-F.y)*k,s:Math.exp(Math.log(F.s)+(Math.log(T.s)-Math.log(F.s))*k)};apply();if(k<1)flyR=requestAnimationFrame(st)};flyR=requestAnimationFrame(st)}
  function fitKm(a,b,anim){const lo=Math.min(a,b),hi=Math.max(a,b),P=[];for(let k=lo;k<=hi+1e-6;k+=.25){const p=kmPt(k);P.push([p.x,p.y])}
@@ -21678,7 +21679,7 @@ svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);tr
   else if(sq){el('rect',{x:-6,y:-6,width:12,height:12,rx:2,fill:C},gg);el('rect',{x:-6,y:-6,width:4,height:12,rx:1.5,fill:'#fff',opacity:.25},gg)}
   else{el('path',{d:'M0 -8L7 5H-7Z',fill:C},gg);el('path',{d:'M0 -8L-2 5H-7Z',fill:'#fff',opacity:.22},gg)}
   if(mode==='new'){const lab=w('NEW',b.f.slice(8,10)+'.'+b.f.slice(5,7)),tw=Math.max(56,lab.length*5.6+10);if(tagFree(sx+10*z,sy-22*z,tw*z,14*z)){const t=el('g',{transform:'translate(10,-14)'},gg);el('rect',{x:0,y:-8,width:tw,height:14,rx:7,fill:'rgba(255,178,61,.92)'},t);el('text',{x:tw/2,y:2.5,'text-anchor':'middle','font-size':9,'font-weight':700,fill:'#2a1600'},t).textContent=lab}}}
- function over(){if(!root)return;TAGS=[];const r=svg.getBoundingClientRect(),gk=q('.gk');gk.innerHTML='';const step=V.s>.06?1:V.s>.025?2:V.s>.008?10:25;
+ function over(){if(!root)return;TAGS=[];const r=RC=svg.getBoundingClientRect(),gk=q('.gk');gk.innerHTML='';const step=V.s>.06?1:V.s>.025?2:V.s>.008?10:25;
   AX.forEach((a,i)=>{const km=a[0];if(Math.abs(km-Math.round(km))>.01||Math.round(km)%step)return;const [x,y]=W2S(a[1],a[2]);if(x<-40||y<-40||x>r.width+40||y>r.height+40)return;
    const k=kmPt(km),nx=k.uy,ny=-k.ux;el('line',{x1:x-nx*4,y1:y-ny*4,x2:x+nx*4,y2:y+ny*4,stroke:'#4c78a8','stroke-width':1.5},gk);el('text',{x:x+nx*16,y:y+ny*16+3,'text-anchor':'middle','font-size':10,fill:'#6f8db5'},gk).textContent=Math.round(km)});
   if((TOG.enc||TOG.chan)&&V.s>.012)for(const k in ENCF.z){const z=ENCF.z[k],m=z.c.length>>2<<1,[x,y]=W2S(z.c[m],z.c[m+1]);if(x<-80||y<-40||x>r.width+80||y>r.height+40)continue;
@@ -21689,7 +21690,7 @@ svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);tr
    const [x1,y1]=W2S(b.x,b.y),[x2,y2]=W2S(n.x,n.y),dd=Math.hypot(x2-x1,y2-y1);if(dd<=14)return;const ux=(x2-x1)/dd,uy=(y2-y1)/dd,a=[x1+ux*9,y1+uy*9],c=[x2-ux*12,y2-uy*12];
    el('line',{x1:a[0],y1:a[1],x2:c[0],y2:c[1],stroke:'#ffb23d','stroke-width':1.6,'stroke-dasharray':'4 3',opacity:.9},ga);el('path',{d:`M${c[0]} ${c[1]}l${-ux*7-uy*4} ${-uy*7+ux*4}l${uy*8} ${-ux*8}Z`,fill:'#ffb23d'},ga)});
   B.filter(b=>alive(b)&&!b.off).sort((a,b)=>isNew(a)-isNew(b)).forEach(b=>sym(b,gb,isNew(b)?'new':''));
-  if(popI!=null)placePop()}
+  if(popI!=null)placePop();RC=null}
  /* popup */
  function name(b){return w((b.c==='y'?'r':b.c)+b.k)}
  function showPop(i){popI=i;const b=model().B[i],C=cfg(),dr=C.dr/100;
@@ -23126,15 +23127,15 @@ body.lite #p-dash .map .rrsp{display:none}
 </script>
 <style id=sphold>
 /* SPHOLD: the page behind the open side panel stands still */
-body.sphold *:not(#avside,#avside *,#ov,#ov *,.tourcap,.tourcap *,#tour,#tour *){animation-play-state:paused!important}
+body.sphold *:not(#avside,#avside *,#ov,#ov *,.tourcap,.tourcap *,#tour,#tour *,#bym,#bym *){animation-play-state:paused!important}
 </style>
 <script id=spholdjs>
 /* ===== SPHOLD (10.12.2026) — while the side panel on the right is shown, the animations behind it stand still
    (pulses, clouds, flow dashes, weather and effect canvases), so the Mac draws only the panel. They go on when it closes
    or when another page (without the panel) is shown. The panel's own animations and pop-ups over it keep moving. ===== */
 (function(){let on=0,held=[];
- const vis=()=>{const e=document.getElementById('avside');return !!(e&&e.isConnected&&e.style.display!=='none')};
- const mine=a=>{try{const t=a.effect&&a.effect.target;return !!(t&&t.closest&&t.closest('#avside,#ov,.tourcap,#tour'))}catch(e){return true}};
+ const vis=()=>{if(document.getElementById('bym'))return true;const e=document.getElementById('avside');return !!(e&&e.isConnected&&e.style.display!=='none')};
+ const mine=a=>{try{const t=a.effect&&a.effect.target;return !!(t&&t.closest&&t.closest('#avside,#ov,.tourcap,#tour,#bym'))}catch(e){return true}};
  function pause(){try{document.getAnimations().forEach(a=>{try{if(a.playState==='running'&&a.effect&&a.effect.getTiming().iterations===Infinity&&!mine(a)){a.pause();held.push(a)}}catch(e){}})}catch(e){}}
  function hold(){on=1;window.SPHOLD=1;document.body.classList.add('sphold');pause()}
  function rel(){on=0;window.SPHOLD=0;document.body.classList.remove('sphold');held.forEach(a=>{try{if(a.playState==='paused')a.play()}catch(e){}});held=[]}
@@ -23147,7 +23148,7 @@ body.sphold *:not(#avside,#avside *,#ov,#ov *,.tourcap,.tourcap *,#tour,#tour *)
 <script id=idlejs>
 /* ===== IDLE (11.12.2026) — after 30 s without mouse, keys or touch the endless pulses and glows stand still
    (the weather effects keep going); the first move brings them back where they stopped. ===== */
-(function(){let t=0,held=[],idle=false;const KEEP='#avside,#ov,#tour,.tourcap,.wvday,.rrmode';
+(function(){let t=0,held=[],idle=false;const KEEP='#avside,#ov,#tour,.tourcap,.wvday,.rrmode,#bym';
  const mine=a=>{try{const e=a.effect&&a.effect.target;return !!(e&&e.closest&&e.closest(KEEP))}catch(x){return true}};
  function sleep(){idle=true;try{document.getAnimations().forEach(a=>{try{if(a.playState==='running'&&a.effect&&a.effect.getTiming().iterations===Infinity&&!mine(a)){a.pause();held.push(a)}}catch(e){}})}catch(e){}}
  function wake(){if(idle){idle=false;held.forEach(a=>{try{if(a.playState==='paused')a.play()}catch(e){}});held=[]}clearTimeout(t);t=setTimeout(sleep,30000)}
