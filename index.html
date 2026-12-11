@@ -19664,10 +19664,22 @@ body.lite #rxp .rxr *,body.noan-pages #rxp .rxr *,body.lite #rxp .rxs,body.noan-
  function items(){const r=document.getElementById('rail');return [...r.querySelectorAll(':scope > button')].map(b=>{const k=b.dataset.go||(b.dataset.act==='lay'?'lay':'');const sv=b.querySelector('svg');
   return {k,go:b.dataset.go||'',act:b.dataset.act||'',on:b.classList.contains('on'),alarm:b.classList.contains('alarm'),y:b.offsetTop,h:b.offsetHeight,svg:sv?sv.outerHTML:'',
    name:NAME[k]||(b.querySelector('.rl')||{}).textContent||b.title||k}})}
- function lay(it){const r=document.getElementById('rail'),mid=r.offsetHeight/2,subH=30;
-  const oi=it.findIndex(x=>x.k===openK&&SUB[x.k]),up=oi>=0&&it[oi].y>mid,subN=oi>=0?sub(it[oi].k).length:0;
-  const ys=it.map((x,n)=>{let y=x.y;if(oi>=0){if(!up&&n>oi&&x.y<mid)y+=subN*subH;if(up&&n<oi&&x.y>mid)y-=subN*subH}return y});
-  const subs=oi<0?[]:sub(it[oi].k).map(([a,t],j)=>({a,t,j,up,y:up?ys[oi]-(subN-j)*subH:ys[oi]+it[oi].h+4+j*subH}));return {ys,subs}}
+ function lay(it){const r=document.getElementById('rail'),RH=r.offsetHeight,mid=RH/2,subH=30,G=4;
+  const oi=it.findIndex(x=>x.k===openK&&SUB[x.k]),up=oi>=0&&it[oi].y>mid,SL=oi>=0?sub(it[oi].k):[];
+  if(oi<0||!SL.length)return {ys:it.map(x=>x.y),subs:[]};
+  /* one column of blocks: the rows, with the sub-list right after (or right before) the open row */
+  const E=it.map((x,n)=>({y:x.y,h:x.h,n,g:G}));const S0=SL.map(([a,t],j)=>({y:0,h:subH,a,t,j,g:0}));
+  const ai=up?oi+S0.length:oi;E.splice(up?oi:oi+1,0,...S0);
+  if(up){S0.forEach((q,j)=>{q.y=it[oi].y-(S0.length-j)*subH})}else{S0.forEach((q,j)=>{q.y=it[oi].y+it[oi].h+G+j*subH})}
+  const gap=(u,v)=>(u.a!==undefined&&v.a!==undefined)?0:G;
+  const down=k0=>{for(let k=k0;k<E.length;k++){const m=E[k-1].y+E[k-1].h+gap(E[k-1],E[k]);if(E[k].y<m)E[k].y=m}};
+  const upw=k0=>{for(let k=k0;k>=0;k--){const m=E[k+1].y-E[k].h-gap(E[k],E[k+1]);if(E[k].y>m)E[k].y=m}};
+  down(ai+1);upw(ai-1);
+  const top=it[0].y,bot=RH-8,L=E[E.length-1];
+  if(L.y+L.h>bot){L.y=bot-L.h;upw(E.length-2)}
+  if(E[0].y<top){E[0].y=top;down(1)}
+  const ys=it.map(x=>x.y);E.forEach(e=>{if(e.n!==undefined)ys[e.n]=e.y});
+  return {ys,subs:S0.map(q=>({a:q.a,t:q.t,j:q.j,up,y:q.y}))}}
  let IT=[];
  function build(){const p=el();if(!p)return;const r=document.getElementById('rail');IT=items();const L0=lay(IT);let h='';
   IT.forEach((x,n)=>{const sub=SUB[x.k];
