@@ -1,4 +1,27 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><script id=avdiag>/* TEMPORARY (30.10.2026): on the Android app only, show errors and a blank-screen check on the screen itself */
+<!doctype html><html lang="en"><head>
+<script id=weblitejs>
+(function(){try{const L=localStorage;
+ if(!L.getItem('av_disp'))L.setItem('av_disp',JSON.stringify({zoom:1,dprc:'1',lite:true}));
+ if(L.getItem('av_an_web')!=='1'){L.setItem('av_glass','none');L.setItem('av_fx','0');let o={};try{o=JSON.parse(L.getItem('av_an')||'{}')||{}}catch(e){}['rain','wiper','leaves','petals','strike','reveal','mapfx','relief'].forEach(k=>o[k]=1);L.setItem('av_an',JSON.stringify(o));L.setItem('av_an_web','1')}
+}catch(e){}})();
+</script>
+<style id=weblitecss>
+body.lite *,body.lite *::before,body.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.lite .glass{background:rgba(14,30,58,.93)}:root[data-theme=light] body.lite .glass{background:rgba(240,245,252,.95)}
+body.lite #cld,body.lite #cldt,body.lite .sky3{display:none!important}
+</style>
+
+<script id=tickjs>
+/* ===== TICK (11.12.2026) — one heartbeat for the many slow checks ("every 0.4–1.5 s ...").
+   setInterval of 300 ms or more joins a shared beat every 500 ms (rounded up to the next 0.5 s);
+   while the window is hidden, the checks shorter than a minute skip. Short timers (animations) are untouched. ===== */
+(function(){const N=window.setInterval.bind(window),C=window.clearInterval.bind(window),J=new Map();let id=7e8,hb=0;
+ function beat(){const now=performance.now(),hid=document.hidden;J.forEach(j=>{if(now<j.due)return;j.due=now+j.ms;if(hid&&j.ms<60000)return;try{typeof j.f==='function'?j.f.apply(window,j.a):(0,eval)(String(j.f))}catch(e){setTimeout(()=>{throw e})}})}
+ window.setInterval=function(f,ms,...a){ms=+ms||0;if(ms<300)return N(f,ms,...a);const q=Math.ceil(ms/500)*500,k=++id;J.set(k,{f,ms:q,a,due:performance.now()+q});if(!hb)hb=N(beat,500);return k};
+ window.clearInterval=function(k){if(J.has(k)){J.delete(k);if(!J.size&&hb){C(hb);hb=0}return}return C(k)};
+})();
+</script>
+<meta charset="utf-8"><script id=avdiag>/* TEMPORARY (30.10.2026): on the Android app only, show errors and a blank-screen check on the screen itself */
 (function(){var tc=false;try{tc=matchMedia('(pointer:coarse)').matches}catch(e){}if(!window.AndroidBridge&&!tc)return;var E=[],box=null,t0=Date.now();
  function show(extra){try{if(!document.body){setTimeout(function(){show(extra)},300);return}
   if(!box){box=document.createElement('div');box.id='avdiagbox';box.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;max-height:55%;overflow:auto;z-index:2147483647;background:#2a0d0d;color:#ffd7d7;border:1px solid #ff6b6b;border-radius:12px;padding:12px;font:12px/1.4 monospace;white-space:pre-wrap;word-break:break-word';
@@ -5694,7 +5717,7 @@ const FX=(()=>{
   (o.ln||[]).forEach(q=>{q.x+=q.v*dt/16;if(q.x-q.l>w){q.x=-20;q.y=R(0,h)}c.strokeStyle=LT?'rgba(60,90,140,.32)':'rgba(235,245,255,.13)';c.lineWidth=1.2;c.beginPath();c.moveTo(q.x-q.l,q.y);c.quadraticCurveTo(q.x-q.l*.5,q.y+Math.sin(t/600+q.y)*10,q.x,q.y);c.stroke()});
   o.p.forEach(q=>{q.x+=q.v*dt/16;q.y+=Math.sin(t/520+q.ph)*q.amp+.3;q.a+=q.va*dt/16;if(q.x>w+30){q.x=-30;q.y=R(0,h)}if(q.y>h+20)q.y=-20;
    c.save();c.translate(q.x,q.y);c.rotate(q.a);c.fillStyle=q.col;c.globalAlpha=.85;c.beginPath();c.ellipse(0,0,q.s,q.s*.48,0,0,6.3);c.fill();c.strokeStyle='rgba(60,30,10,.5)';c.lineWidth=.8;c.beginPath();c.moveTo(-q.s,0);c.lineTo(q.s,0);c.stroke();c.restore()})}
- function loop(ts){raf=0;if(window.FXPAUSE||window.FXHOLD||window.FXQ||window.SPHOLD){last=0;raf=requestAnimationFrame(loop);return}if(last&&ts-last<(S.lite?40:31)&&!list.some(o=>o._hy!=null)){raf=requestAnimationFrame(loop);return}const dt=Math.min(50,ts-(last||ts));last=ts;
+ function loop(ts){raf=0;if(window.FXPAUSE||window.FXHOLD||window.FXQ||window.SPHOLD){last=0;raf=setTimeout(()=>{raf=requestAnimationFrame(loop)},250);return}if(last&&ts-last<(S.lite?40:31)&&!list.some(o=>o._hy!=null)){raf=requestAnimationFrame(loop);return}const dt=Math.min(50,ts-(last||ts));last=ts;
   for(let i=list.length-1;i>=0;i--){const o=list[i];if(!o.cv.isConnected){list.splice(i,1);try{const a=o.host.__fxo;if(a){a.splice(a.indexOf(o),1);if(!a.length){FXRO&&FXRO.unobserve(o.host);FXIO&&FXIO.unobserve(o.host)}}}catch(e){}continue}if(o.vis===false)continue;if(o.rw!=null&&o.vis!=null){if(!o.rw||!o.rh)continue}else{if(o.host.offsetParent===null&&getComputedStyle(o.host).display==='none')continue;if(!o.host.offsetWidth)continue}if(o.g&&document.body.classList.contains('onmap'))continue;if(!SC[o.sc||'panels'])continue;size(o);draw(o,dt)}
   if(list.length&&on&&!document.hidden)raf=requestAnimationFrame(loop);else last=0}
  function kick(){if(!raf&&on&&list.length)raf=requestAnimationFrame(loop)}
@@ -5783,7 +5806,7 @@ const RN=(()=>{
   rects.forEach(R=>{if(!(R.mx>.12))return;const h=R.h,n=h.length,x0=R.l+22;cx.beginPath();cx.moveTo(x0,R.t+1);for(let i=0;i<n;i++)cx.lineTo(x0+i*BIN+BIN/2,R.t-Math.min(5.5,h[i])*.95);cx.lineTo(x0+n*BIN,R.t+1);cx.closePath();cx.fillStyle=LT?'rgba(60,130,215,.4)':'rgba(150,205,255,.3)';cx.fill();
    cx.beginPath();for(let i=0;i<n;i++){const y=R.t-Math.min(5.5,h[i])*.95;i?cx.lineTo(x0+i*BIN+BIN/2,y):cx.moveTo(x0+BIN/2,y)}cx.strokeStyle=LT?'rgba(255,255,255,.85)':'rgba(235,248,255,.7)';cx.lineWidth=1;cx.stroke()});
   cx.lineWidth=1;rip.forEach(r=>{cx.strokeStyle=LT?`rgba(255,255,255,${r.a})`:`rgba(225,242,255,${r.a})`;cx.beginPath();cx.ellipse(r.x,r.y-1,r.r*2.4,r.r*.6,0,0,6.3);cx.stroke()})}
- function loop(ts){raf=0;if((window.FXHOLD||window.SPHOLD)&&!off()&&!document.hidden){last=0;raf=requestAnimationFrame(loop);return}const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;if(off()||document.hidden){if(cv)cv.style.display='none';last=0;return}
+ function loop(ts){raf=0;if((window.FXHOLD||window.SPHOLD)&&!off()&&!document.hidden){last=0;raf=setTimeout(()=>{raf=requestAnimationFrame(loop)},250);return}const dt=Math.min(.05,(ts-(last||ts))/1000);last=ts;if(off()||document.hidden){if(cv)cv.style.display='none';last=0;return}
   cv.style.display='';ensure();rt-=dt;if(rt<=0){rt=.6;refresh()}const ra=rainy();step(dt,ra);draw();
   const pud=rects.some(R=>R.mx>.12);if(ra||drops.length||sp.length||rip.length||pud)raf=requestAnimationFrame(loop);else{last=0;cx.clearRect(0,0,S.W,S.H)}}
  return {sync(){if(off()){if(cv)cv.style.display='none';return}if(!cv||!cv.isConnected)ensure();refresh();if(!raf){last=0;if(rainy()||rects.some(R=>R.mx>.12))raf=requestAnimationFrame(loop)}},kick(){if(!raf&&!off()&&rainy()){ensure();refresh();raf=requestAnimationFrame(loop)}}}
@@ -9240,7 +9263,7 @@ window.renderMap=function(){const el=$('#p-map');if(!el)return;const D=S.dm||(S.
  const kindOf=c=>c==null?'':c<=1?'sun':c==2?'part':c==3?'cloud':(c==45||c==48)?'fog':(c>=51&&c<=57)?'drizzle':((c>=61&&c<=67)||(c>=80&&c<=82))?'rain':((c>=71&&c<=77)||(c>=85&&c<=86))?'snow':c>=95?'storm':'part';
  const mkP=(R,k)=>{const a=Math.random()*6.283,d=Math.sqrt(Math.random())*R;return {x:Math.cos(a)*d,y:Math.sin(a)*d,s:k=='snow'?.5+Math.random()*.8:4+Math.random()*4,o:Math.random()*6}};
  let last=performance.now();
- function wxLoop(now){if(!cv.isConnected||S.view!='map')return;requestAnimationFrame(wxLoop);const dt=Math.min(.05,(now-last)/1000);last=now;if(document.hidden||window.FXPAUSE||window.SPHOLD)return;
+ function wxLoop(now){if(!cv.isConnected||S.view!='map')return;const dt=Math.min(.05,(now-last)/1000);last=now;if(document.hidden||window.FXPAUSE||window.SPHOLD){setTimeout(()=>requestAnimationFrame(wxLoop),250);return}requestAnimationFrame(wxLoop);
   /* PERF 10.12: the weather over the river map at ~30 fps and at most 1.25× resolution (soft glows, slow drift) — it was every frame at full Retina */
   if(now-(window.dmWl||0)<(S.lite?40:31))return;window.dmWl=now;
   const W_=svg.clientWidth,H_=svg.clientHeight,dpr=Math.min(1.25,window.AVDPR());if(cv.width!=Math.round(W_*dpr)){cv.width=Math.round(W_*dpr);cv.height=Math.round(H_*dpr);cv.style.width=W_+'px';cv.style.height=H_+'px'}
@@ -21020,7 +21043,7 @@ svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);tr
 #p-dash .map:has(.wvday) .rroff{display:none}
 #p-dash .wvday{position:absolute;left:10px;bottom:6px;z-index:4;display:flex;align-items:center;gap:8px;padding:4px 10px 4px 5px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.16)}
 #p-dash .wvday>b{cursor:pointer;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#3b8cff;color:#fff;flex:none}
-#p-dash .wvday>b[data-wv=x]{background:transparent;color:var(--mut);font-size:13px}
+#p-dash .wvday>b[data-wvz=x]{background:transparent;color:var(--mut);font-size:13px}
 #p-dash .wvday .wvdl{font-size:11.5px;font-weight:800;min-width:96px;color:var(--tx);white-space:nowrap}
 #p-dash .wvdt{position:relative;width:300px;height:30px;margin:0 10px;cursor:ew-resize;touch-action:none}
 #p-dash .wvdt i{position:absolute;top:0;transform:translateX(-50%);font-style:normal;text-align:center;line-height:1.05;color:var(--mut);cursor:pointer}
@@ -21160,26 +21183,26 @@ svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);tr
    const sk=shipKm(t);if(sk!=null&&sk<=hi&&sk>=lo){const q=GM.f(sk);h+=`<g transform="translate(${fx2(q.x)},${fx2(q.y-15)})" style="pointer-events:none"><path d="M-15 0h30l-5 10h-20z" fill="#f5b942" stroke="#fff" stroke-width="1.4"/><rect x="-8" y="-8" width="16" height="8" rx="2" fill="#fff"/></g>`}}
   return h}
  function syncStrip(){const sEl=document.querySelector('#p-dash .wvday');if(!sEl)return;const t=PT==null?0:PT,c=sEl.querySelector('.wvcur');if(c)c.style.left=((t-T0)/(T1-T0)*100).toFixed(2)+'%';
-  sEl.querySelectorAll('[data-wvd]').forEach(i=>i.classList.toggle('on',Math.round(t)===+i.dataset.wvd));const b=sEl.querySelector('[data-wv=pp]');if(b){b.textContent=PLAY?'❚❚':'▶';b.title=PLAY?w('wpa'):w('play')}
+  sEl.querySelectorAll('[data-wvd]').forEach(i=>i.classList.toggle('on',Math.round(t)===+i.dataset.wvd));const b=sEl.querySelector('[data-wvz=pp]');if(b){b.textContent=PLAY?'❚❚':'▶';b.title=PLAY?w('wpa'):w('play')}
   const l=sEl.querySelector('.wvdl');if(l)l.textContent=Math.abs(t)<.05?w('today'):dayL(t)}
  function halt(){PLAY=false;if(raf){cancelAnimationFrame(raf);clearTimeout(raf);raf=0}}
  function run(from){halt();PT=from;PLAY=true;
   if(calmM()){const tick=()=>{if(!PLAY)return;paintAt(PT,true);if(PT>=T1-1e-6){PLAY=false;raf=0;syncStrip();return}PT=Math.min(T1,Math.floor(PT+1e-6)+1);raf=setTimeout(tick,1200)};tick();return}
   let last=performance.now();const step=now=>{if(!PLAY)return;PT=Math.min(T1,PT+(now-last)/1600);last=now;if(now-lastF>=33||PT>=T1){lastF=now;paintAt(PT,true)}if(PT>=T1){PLAY=false;raf=0;syncStrip();return}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
  function play(){if(!GM||!GM.P)return playOld();
-  if(!WP){WP=true;PT=-2;try{render()}catch(e){}run(-2);return}
+  if(!WP){WP=true;PT=-2;try{window.RRIV&&RRIV.repaint?RRIV.repaint():render()}catch(e){}run(-2);return}
   if(PLAY){halt();syncStrip();return}
   run(PT!=null&&PT<T1-.01?PT:-2)}
- function closeW(){halt();WP=false;PT=null;try{render()}catch(e){}}
+ function closeW(){halt();WP=false;PT=null;try{window.RRIV&&RRIV.repaint?RRIV.repaint():render()}catch(e){}}
  function strip(){if(!WP)return '';let h='';for(let t=T0;t<=T1;t++){const q=dayP(t);h+=`<i data-wvd="${t}" style="left:${((t-T0)/(T1-T0)*100).toFixed(2)}%"><small>${E(q.wd)}</small><b>${q.d}</b></i>`}
-  const t=PT==null?0:PT;return `<div class=wvday><b data-wv=pp title="${E(PLAY?w('wpa'):w('play'))}">${PLAY?'❚❚':'▶'}</b><span class=wvdl>${E(Math.abs(t)<.05?w('today'):dayL(t))}</span><div class=wvdt>${h}<em class=wvcur style="left:${((t-T0)/(T1-T0)*100).toFixed(2)}%"></em></div><b data-wv=x title="${E(w('close'))}">✕</b></div>`}
+  const t=PT==null?0:PT;return `<div class=wvday><b data-wvz=pp title="${E(PLAY?w('wpa'):w('play'))}">${PLAY?'❚❚':'▶'}</b><span class=wvdl>${E(Math.abs(t)<.05?w('today'):dayL(t))}</span><div class=wvdt>${h}<em class=wvcur style="left:${((t-T0)/(T1-T0)*100).toFixed(2)}%"></em></div><b data-wvz=x title="${E(w('close'))}">✕</b></div>`}
  let drag=false,dq=0;
  const setFrom=e=>{const d=document.querySelector('#p-dash .wvdt');if(!d)return;const r=d.getBoundingClientRect();PT=T0+(T1-T0)*Math.max(0,Math.min(1,(e.clientX-r.left)/(r.width||1)));if(!dq)dq=requestAnimationFrame(()=>{dq=0;paintAt(PT,false)})};
  document.addEventListener('pointerdown',e=>{const d=e.target.closest&&e.target.closest('#p-dash .wvdt');if(!d)return;e.preventDefault();halt();drag=true;setFrom(e)},true);
  document.addEventListener('pointermove',e=>{if(drag)setFrom(e)},true);
  document.addEventListener('pointerup',()=>{if(drag){drag=false;syncStrip()}},true);
- window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#p-dash [data-wv],#p-dash [data-wvd]');if(!b)return;e.stopPropagation();
-  if(b.dataset.wvd!=null){halt();PT=+b.dataset.wvd;paintAt(PT,false);return}if(b.dataset.wv==='pp')play();else closeW()},true);
+ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#p-dash [data-wvz],#p-dash [data-wvd]');if(!b)return;e.stopPropagation();
+  if(b.dataset.wvd!=null){halt();PT=+b.dataset.wvd;paintAt(PT,false);return}if(b.dataset.wvz==='pp')play();else closeW()},true);
  addEventListener('keydown',e=>{if(WP&&e.key==='Escape'&&!document.getElementById('wvb')&&!document.querySelector('#ov.show')&&!(window.avSide&&avSide.isOpen()))closeW()});
  /* ---------- the board ---------- */
  function board(){const m=model(),G=m.G;let rows=G;if(G.length>14){const st=(G.length-1)/13;rows=[];for(let i=0;i<14;i++)rows.push(G[Math.round(i*st)])}
@@ -22917,7 +22940,10 @@ body.lite #p-dash .map .rrsp{display:none}
    :`<div class=rrmode>${[['d7','d7'],['cr','cr'],['all','all']].map(([k,t2])=>`<b class="${MODE===k?'on':''}" data-rrm=${k}>${E(w(t2))}</b>`).join('')}<b class=rrzgo data-rrz=go>▶ ${E(w('zgo'))}</b></div>`;
   let wst='';try{wst=window.WAVE&&WAVE.strip?WAVE.strip():''}catch(e){}
   return nt+modes+off+wst+s}
- try{const _ms=mapSVG;mapSVG=function(segs,cur,W,H){try{const r=svgFor(W,H);if(r)return r}catch(e){console.warn('rriv',e)}return _ms.apply(this,arguments)}}catch(e){}
+ let LASTM=null;
+ try{const _ms=mapSVG;mapSVG=function(segs,cur,W,H){LASTM=[segs,cur,W,H];try{const r=svgFor(W,H);if(r)return r}catch(e){console.warn('rriv',e)}return _ms.apply(this,arguments)}}catch(e){}
+ /* PERF3: redraw only the river map (its own buttons: wave, zoom to the ship) — not the whole dashboard */
+ function repaint(){try{const m=document.querySelector('#p-dash .map');if(!m||!LASTM||S.view!=='dash'){render();return}m.innerHTML=(typeof CRIT!=='undefined'&&CRIT.on&&typeof critBar==='function'?critBar():'')+mapSVG(...LASTM)}catch(e){try{render()}catch(x){}}}
  /* ===== RRZ — zoom to the ship: 7 days → 3 days → 1 day → the ship, HOLD on each stage, pause / stop.
     Between stages only the drawn map is enlarged by the graphics card (one transform, nothing redrawn per frame),
     then it is drawn once, sharp, for the new stage. ===== */
@@ -22933,19 +22959,19 @@ body.lite #p-dash .map .rrsp{display:none}
   const [x0,y0,x1,y1]=P.box(v.k1,v.k2),bw=Math.max(x1-x0,20),bh=Math.max(y1-y0,20),sc=Math.min((P.W-2*P.PX)/bw,(P.H-P.PT-P.PB)/bh),
    tx=(P.W-bw*sc)/2-x0*sc,ty=P.PT+((P.H-P.PT-P.PB)-bh*sc)/2-y0*sc;
   RZ.busy=true;try{svg.pauseAnimations()}catch(e){}try{svg.parentElement.style.overflow='hidden'}catch(e){}svg.style.transformOrigin='0 0';svg.style.willChange='transform';
-  const fin=()=>{if(!RZ.on)return;VIEW=v;RZ.i=i;RZ.busy=false;try{render()}catch(e){}const n=zsvg();if(n&&n.animate)n.animate([{opacity:.6},{opacity:1}],{duration:260,easing:'ease-out'});arm()};
+  const fin=()=>{if(!RZ.on)return;VIEW=v;RZ.i=i;RZ.busy=false;repaint();const n=zsvg();if(n&&n.animate)n.animate([{opacity:.6},{opacity:1}],{duration:260,easing:'ease-out'});arm()};
   if(!svg.animate||document.body.classList.contains('lite')){fin();return}
   const an=svg.animate([{transform:'none'},{transform:`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${sc.toFixed(4)})`}],{duration:1700,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
   let ok=0;const end=()=>{if(ok++)return;fin()};an.onfinish=end;an.oncancel=end}
- function zstart(){if(!M.ok)return;MODE='d7';VIEW=null;RZ.on=true;RZ.i=0;RZ.paused=false;try{render()}catch(e){}arm()}
- function zstop(){clearTimeout(RZ.tm);const was=RZ.on;RZ.on=false;RZ.busy=false;VIEW=null;if(was)try{render()}catch(e){}}
+ function zstart(){if(!M.ok)return;MODE='d7';VIEW=null;RZ.on=true;RZ.i=0;RZ.paused=false;repaint();arm()}
+ function zstop(){clearTimeout(RZ.tm);const was=RZ.on;RZ.on=false;RZ.busy=false;VIEW=null;if(was)repaint();}
  function zpause(){RZ.paused=!RZ.paused;if(RZ.paused){clearTimeout(RZ.tm);RZ.left=Math.max(0,RZ.left-(Date.now()-RZ.t0))}else if(!RZ.busy){RZ.t0=Date.now();RZ.tm=setTimeout(next,RZ.left)}
   document.querySelectorAll('#p-dash .rrmode.rrzon').forEach(m=>{m.classList.toggle('rrzpa',RZ.paused);const b=m.querySelector('[data-rrz=pp]');if(b)b.textContent=RZ.paused?'▶':'❚❚'})}
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rrz]');if(!b)return;e.stopPropagation();const k=b.dataset.rrz;if(k==='go')zstart();else if(k==='pp')zpause();else zstop()},true);
  document.addEventListener('keydown',e=>{if(RZ.on&&e.key==='Escape'&&S.view==='dash'&&!document.querySelector('#ov.show')&&!(window.avSide&&avSide.isOpen()))zstop()});
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rrm]');if(!b)return;e.stopPropagation();if(RZ.on){clearTimeout(RZ.tm);RZ.on=false;VIEW=null}MODE=b.dataset.rrm;try{localStorage.setItem('av_rriv',MODE)}catch(x){}try{render()}catch(x){}},true);
  try{TOUR.all().push({v:'dash',s:'#p-dash .wvpbtn',t:'The wave on the river',d:'▶ next to the wave button shows the wave on the river map: the river swells where the wave is and the swell travels down the river day by day; its label gives the height and the nearest gauge. Everything else fades so you see only the river, the wave and the ship moving with the schedule; a dashed ring marks where the ship meets the wave. The day strip under the map plays and pauses, and you can click a day or drag along it. ✕ or Esc closes it.'})}catch(e){}
- window.RRIV={svgFor,stops,zoom:{start:zstart,stop:zstop,pause:zpause,state:()=>({on:RZ.on,i:RZ.i,paused:RZ.paused})}};
+ window.RRIV={svgFor,stops,repaint,zoom:{start:zstart,stop:zstop,pause:zpause,state:()=>({on:RZ.on,i:RZ.i,paused:RZ.paused})}};
  try{TOUR.all().push({v:'dash',s:'#p-dash [data-rrz=go]',t:'Zoom to the ship',d:'“Zoom to the ship” under the river map flies in from the next 7 days to 3 days, then to 1 day and finally to where the ship is now. Each stage stays for 10 seconds; ❚❚ pauses it, ▶ goes on, ✕ (or Esc) goes back to the usual map. Choosing 7 days, This cruise or Whole Danube also stops it.'})}catch(e){}
 })();
 </script>
@@ -23016,6 +23042,18 @@ body.sphold *:not(#avside,#avside *,#ov,#ov *,.tourcap,.tourcap *,#tour,#tour *)
  /* right after the panel opens or closes (its slide-in runs first), then every second for anything that starts later */
  try{const o=avSide.open,c=avSide.close;avSide.open=function(){const r=o.apply(this,arguments);setTimeout(check,480);return r};avSide.close=function(){const r=c.apply(this,arguments);setTimeout(check,260);return r}}catch(e){}
  setInterval(()=>{if(!document.hidden)check()},1000);
+})();
+</script>
+<script id=idlejs>
+/* ===== IDLE (11.12.2026) — after 30 s without mouse, keys or touch the endless pulses and glows stand still
+   (the weather effects keep going); the first move brings them back where they stopped. ===== */
+(function(){let t=0,held=[],idle=false;const KEEP='#avside,#ov,#tour,.tourcap,.wvday,.rrmode';
+ const mine=a=>{try{const e=a.effect&&a.effect.target;return !!(e&&e.closest&&e.closest(KEEP))}catch(x){return true}};
+ function sleep(){idle=true;try{document.getAnimations().forEach(a=>{try{if(a.playState==='running'&&a.effect&&a.effect.getTiming().iterations===Infinity&&!mine(a)){a.pause();held.push(a)}}catch(e){}})}catch(e){}}
+ function wake(){if(idle){idle=false;held.forEach(a=>{try{if(a.playState==='paused')a.play()}catch(e){}});held=[]}clearTimeout(t);t=setTimeout(sleep,30000)}
+ let last=0;const ev=()=>{const n=Date.now();if(!idle&&n-last<1000)return;last=n;wake()};
+ ['pointermove','pointerdown','keydown','wheel','touchstart'].forEach(k=>addEventListener(k,ev,{passive:true,capture:true}));
+ addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});wake();
 })();
 </script>
 <script id=webpub>/* published copy: no route flight (viadonau data) */
