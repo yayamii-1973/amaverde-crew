@@ -5628,7 +5628,7 @@ function nightBy(sr,ss,h){const mm=x=>{const [a,b]=String(x||'').split(':');retu
 const wmoN=c=>c==null?'·':(c==0||c==1)?'🌙':c==2?'☁️\u2060':(c>3&&c<45)?'☁️':((c>=51&&c<=57)||(c>=80&&c<=82))?'🌧️\u2060':wmo(c);/* \u2060 marks the night icons (invisible): moon + cloud, moon + cloud + rain */
 let _nn={t:0,v:false};
 function nightNow(){const n=Date.now();if(n-_nn.t<15000)return _nn.v;_nn.v=nightNow0();_nn.t=n;return _nn.v}
-function nightNow0(){try{const L=(typeof S!=='undefined'&&S.wx&&M.ok)?wxSplit(T()):[],d=new Date(),h=d.getHours()+d.getMinutes()/60,mm=x=>{const [a,b]=String(x||'').split(':');return (+a||0)+(+b||0)/60},a=L[0]&&L[0].sr?mm(L[0].sr):7,b=L[0]&&L[0].ss?mm(L[0].ss):19;return h<a-.3||h>b+.3}catch(e){const h=new Date().getHours();return h>=20||h<6}}
+function nightNow0(){try{const L=(typeof S!=='undefined'&&S.wx&&M.ok)?wxSplit(T()):[],d=new Date(),h=d.getHours()+d.getMinutes()/60,mm=x=>{const [a,b]=String(x||'').split(':');return (+a||0)+(+b||0)/60},dz=(()=>{try{const c=L[0]&&W.cache[pkey(L[0].p)];return c&&c.utc_offset_seconds!=null?(-new Date().getTimezoneOffset()*60-c.utc_offset_seconds)/3600:0}catch(e){return 0}})(),a=(L[0]&&L[0].sr?mm(L[0].sr):7)+dz,b=(L[0]&&L[0].ss?mm(L[0].ss):19)+dz;return h<a-.3||h>b+.3}catch(e){const h=new Date().getHours();return h>=20||h<6}}
 const FX=(()=>{
  let SC={glass:1,panels:1,map:1};try{Object.assign(SC,JSON.parse(localStorage.getItem('av_fxs')||'{}'))}catch(e){}if(window.AVDATA&&AVDATA.pub)SC={glass:0,panels:0,map:0};
  let WP='one',WS='n';try{WP=localStorage.getItem('av_wp')||'one';WS=localStorage.getItem('av_ws')||'n'}catch(e){}
@@ -8191,7 +8191,7 @@ function render0(){
  const pg=$('#p-'+S.view);pg.classList.add('on');
  document.body.classList.toggle('onmap',S.view=='map');document.body.classList.toggle('lay-edit',!!S.layEdit&&S.view=='dash'); if(S.view=='dash')renderDash();else if(S.view=='cal')renderCal();else if(S.view=='crew')renderCrew();else if(S.view=='alerts')renderAlerts();else if(S.view=='sch')renderSch();else if(S.view=='map')renderMap();else if(S.view=='edit')renderEdit();else if(S.view=='fleet')renderFleet();else if(S.view=='cap')renderCap();else if(S.view=='wmap')renderWmap();else if(S.view=='wl')renderWl();else if(S.view=='board')renderBoard();else if(S.view=='plan')renderPlan();else renderSet();gfxSync();try{RN.sync()}catch(e){}}
 function toast(t,ms){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',ms||3200)}
-function sunTheme(){const mm=t=>{const [a,b]=String(t||'').split(':');return a==null||b==null||isNaN(+a)?null:(+a)+(+b)/60};let sr=7,ss=18;try{if(M.ok&&S.wx){const L=wxSplit(T());if(L.length){sr=mm(L[0].sr)??7;ss=mm(L[0].ss)??18}}}catch(e){}const h=nowH();return h>=sr+.5&&h<=ss-.5?'light':'dark'}
+function sunTheme(){const mm=t=>{const [a,b]=String(t||'').split(':');return a==null||b==null||isNaN(+a)?null:(+a)+(+b)/60};let sr=7,ss=18,dz=0;try{if(M.ok&&S.wx){const L=wxSplit(T());if(L.length){sr=mm(L[0].sr)??7;ss=mm(L[0].ss)??18;const c=W.cache[pkey(L[0].p)];if(c&&c.utc_offset_seconds!=null)dz=(-new Date().getTimezoneOffset()*60-c.utc_offset_seconds)/3600}}}catch(e){}const h=nowH();return h>=sr+dz&&h<ss+dz?'light':'dark'}
 function applySkin(){try{document.documentElement.dataset.skin=S.skin==='tiles'?'tiles':'classic'}catch(e){}}
 try{S.skin=localStorage.getItem('av_skin')||'classic'}catch(e){S.skin='classic'}applySkin();
 function applyTheme(){if(S.tmode=='auto')S.theme=sunTheme();document.documentElement.dataset.theme=S.theme;try{localStorage.setItem('av_theme',S.theme);localStorage.setItem('av_tmode',S.tmode)}catch(e){}}
@@ -21169,13 +21169,20 @@ svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);tr
   return `<g transform="translate(${fx2(x)},${fx2(y)})" data-act=wvopen style="cursor:pointer"><rect x="${fx2(-ww/2)}" y="-13" width="${fx2(ww)}" height="25" rx="12.5" fill="${col}" stroke="#fff" stroke-width="1.6"/><text text-anchor="middle" y="4.5" font-size="12" font-weight="800" fill="#fff">${E(txt)}</text></g>`}
  function layer2(t){const P=GM.P;if(!P||P.length<2)return '';const c=crestAt(t),m=model();
   let h=`<defs><linearGradient id=wvsw x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".5" stop-color="#7cc4ff" stop-opacity=".8"/><stop offset="1" stop-color="#3b8cff" stop-opacity=".3"/></linearGradient></defs>`;
-  if(WP)h+=`<use href="#${GM.pid}" fill="none" stroke="#5aa9ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"/>`;
+  if(WP)h+=`<use href="#${GM.pid}" fill="none" stroke="#9cc8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"/>`;
   const kA=P[0][2],kB=P[P.length-1][2],hi=Math.max(kA,kB),lo=Math.min(kA,kB),upE=kA>=kB?P[0]:P[P.length-1],dnE=kA>=kB?P[P.length-1]:P[0];
-  if(c){const sg=Math.max(25,m.v*.45),A=Math.max(4,c.A),hm=Math.min(42,10+A*.55)*(WP?1:.7);const top=[],bot=[];let pk=null,pd=1e9;
-   for(let i=0;i<P.length;i++){const [x,y,k]=P[i],dd=Math.abs(k-c.km);if(dd<pd){pd=dd;pk=i}const d=(k-c.km)/sg,f=Math.exp(-d*d);if(f<.03)continue;const hh=Math.min(hm*f,Math.max(0,y-(GM.PT||0)-4));top.push([x,y-hh]);bot.push([x,y])}
-   const F=a=>a.map(q=>fx2(q[0])+' '+fx2(q[1])).join('L');
-   if(top.length>1)h+=`<path d="M${F(bot)}L${F(top.slice().reverse())}Z" fill="url(#wvsw)" style="pointer-events:none"/><path d="M${F(top)}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" style="pointer-events:none"/>`;
-   if(c.km<=hi+1&&c.km>=lo-1&&pk!=null){const [x,y]=P[pk],g=nearG(c.km);h+=pill(x,y-hm-22,`〰 +${Math.round(c.A)} cm${c.est?' *':''} · ${g?g.n:''} →`,'#3b8cff')}
+  {const G=m.G.slice().sort((x,y)=>y.km-x.km);if(!m.rmax){let r=0;G.forEach(g=>{const v=g.ts.map(q=>g.L[q]);r=Math.max(r,Math.max(...v)-Math.min(...v))});m.rmax=Math.max(20,r)}
+   const rise=g=>{const v=val(g,t);if(v==null)return 0;let lo=Infinity;g.ts.forEach(q=>{lo=Math.min(lo,g.L[q])});return Math.max(0,v-lo)};const RG=G.map(g=>[g.km,rise(g)]);
+   const rAt=k=>{if(!RG.length||k>RG[0][0]||k<RG[RG.length-1][0])return 0;for(let i=0;i<RG.length-1;i++){const a2=RG[i],b2=RG[i+1];if(k<=a2[0]&&k>=b2[0]){const u=a2[0]===b2[0]?0:(a2[0]-k)/(a2[0]-b2[0]);return a2[1]+(b2[1]-a2[1])*u}}return 0};
+   const run=[],stops=[];let runs=[];for(let i=0;i<P.length;i++){const [x,y,k]=P[i],f=Math.min(1,rAt(k)/m.rmax);if(i%3===0)stops.push([x,f]);
+    if(f<.06){if(run.length>1)runs.push(run.splice(0));else run.length=0;continue}
+    const a2=P[Math.max(0,i-3)],b2=P[Math.min(P.length-1,i+3)],dx=b2[0]-a2[0],dy=b2[1]-a2[1],Ln=Math.hypot(dx,dy)||1,nx=dy/Ln,ny=-dx/Ln,hw=3.2+4.2*f;run.push([x+nx*hw,y+ny*hw,x-nx*hw,y-ny*hw])}
+   if(run.length>1)runs.push(run);
+   if(runs.length){stops.sort((p1,p2)=>p1[0]-p2[0]);const W2=GM.W||1;
+    h+=`<defs><linearGradient id=wvtn gradientUnits=userSpaceOnUse x1="0" y1="0" x2="${W2}" y2="0">${stops.map(q=>`<stop offset="${Math.max(0,Math.min(1,q[0]/W2)).toFixed(4)}" stop-color="#1f6fff" stop-opacity="${(q[1]<.06?0:.18+.72*q[1]).toFixed(2)}"/>`).join('')}</linearGradient></defs>`;
+    runs.forEach(r=>{const F=r.map(q=>fx2(q[0])+' '+fx2(q[1])).join('L'),B=r.slice().reverse().map(q=>fx2(q[2])+' '+fx2(q[3])).join('L');h+=`<path d="M${F}L${B}Z" fill="url(#wvtn)" style="pointer-events:none"/>`})}}
+  if(c){let pk=null,pd=1e9;for(let i=0;i<P.length;i++){const dd=Math.abs(P[i][2]-c.km);if(dd<pd){pd=dd;pk=i}}
+   if(c.km<=hi+1&&c.km>=lo-1&&pk!=null){const [x,y]=P[pk],g=nearG(c.km),up=y-46>(GM.PT||0)+14;h+=`<circle cx="${fx2(x)}" cy="${fx2(y)}" r="5" fill="#fff" stroke="#1f6fff" stroke-width="2.4" style="pointer-events:none"/><line x1="${fx2(x)}" y1="${fx2(y+(up?-8:8))}" x2="${fx2(x)}" y2="${fx2(y+(up?-24:24))}" stroke="#1f6fff" stroke-width="1.6" style="pointer-events:none"/>`+pill(x,up?y-36:y+36,`〰 +${Math.round(c.A)} cm${c.est?' *':''} · ${g?g.n:''} →`,'#1f6fff')}
    else if(WP&&c.km>hi+1){let te=null;for(let tt=t;tt<=T1+3;tt+=.1){const q=crestAt(tt);if(q&&q.km<=hi){te=tt;break}}const g=nearG(c.km);h+=pill(upE[0]+70,upE[1]-30,`◀ 〰 +${Math.round(c.A)} cm · ${g?g.n:''}${te!=null?' · '+w('whr',dayL(te)):''}`,'#3b8cff')}
    else if(WP&&c.km<lo-1)h+=pill(dnE[0]-60,dnE[1]-30,`〰 +${Math.round(c.A)} cm · ${w('wps')} ▶`,'#6b7b93')}
   if(WP){if(GM.sm===undefined){try{GM.sm=summary().ship_meets}catch(e){GM.sm=null}}const sm=GM.sm;
@@ -21190,10 +21197,10 @@ svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);tr
   if(calmM()){const tick=()=>{if(!PLAY)return;paintAt(PT,true);if(PT>=T1-1e-6){PLAY=false;raf=0;syncStrip();return}PT=Math.min(T1,Math.floor(PT+1e-6)+1);raf=setTimeout(tick,1200)};tick();return}
   let last=performance.now();const step=now=>{if(!PLAY)return;PT=Math.min(T1,PT+(now-last)/1600);last=now;if(now-lastF>=33||PT>=T1){lastF=now;paintAt(PT,true)}if(PT>=T1){PLAY=false;raf=0;syncStrip();return}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
  function play(){if(!GM||!GM.P)return playOld();
-  if(!WP){WP=true;PT=-2;try{window.RRIV&&RRIV.repaint?RRIV.repaint():render()}catch(e){}run(-2);return}
+  if(!WP){WP=true;PT=-2;try{window.RRIV&&RRIV.zoom&&RRIV.zoom.reset&&RRIV.zoom.reset()}catch(e){}try{window.RRIV&&RRIV.repaint?RRIV.repaint():render()}catch(e){}run(-2);return}
   if(PLAY){halt();syncStrip();return}
   run(PT!=null&&PT<T1-.01?PT:-2)}
- function closeW(){halt();WP=false;PT=null;try{window.RRIV&&RRIV.repaint?RRIV.repaint():render()}catch(e){}}
+ function closeW(){halt();WP=false;PT=null;try{window.RRIV&&RRIV.repaint?RRIV.repaint():render()}catch(e){}try{window.RRIV&&RRIV.zoom&&RRIV.zoom.resume&&RRIV.zoom.resume()}catch(e){}}
  function strip(){if(!WP)return '';let h='';for(let t=T0;t<=T1;t++){const q=dayP(t);h+=`<i data-wvd="${t}" style="left:${((t-T0)/(T1-T0)*100).toFixed(2)}%"><small>${E(q.wd)}</small><b>${q.d}</b></i>`}
   const t=PT==null?0:PT;return `<div class=wvday><b data-wvz=pp title="${E(PLAY?w('wpa'):w('play'))}">${PLAY?'❚❚':'▶'}</b><span class=wvdl>${E(Math.abs(t)<.05?w('today'):dayL(t))}</span><div class=wvdt>${h}<em class=wvcur style="left:${((t-T0)/(T1-T0)*100).toFixed(2)}%"></em></div><b data-wvz=x title="${E(w('close'))}">✕</b></div>`}
  let drag=false,dq=0;
@@ -21224,7 +21231,7 @@ svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);tr
  /* the language follows the app */
  function hdrBtn(){try{if(!on())return '';const s=summary();const h=s.crest_now?s.crest_now.height_cm:s.arrivals&&s.arrivals.length?s.arrivals[0].height_cm:null;
   return `<button class="zbtn wvpbtn" data-act=wvplay title="${E(w('play'))}"><svg viewBox="0 0 16 16"><path d="M5 3.5l8 4.5-8 4.5z"/></svg></button><button class="zbtn wvbtn" data-act=wvopen title="${E(w('open'))}"><svg viewBox="0 0 16 16"><path d="M1.5 10c2-3 3.5-3 5 0s3 3 5 0 2.5-3 3 -1"/></svg><span data-nolang>${h!=null?E(w('bt'))+' +'+h+' '+E(w('cm')):E(w('bn'))}</span></button>`}catch(e){return ''}}
- window.WAVE={rlayer:g=>{try{if(!on())return '';GM=g;return `<g id=wvg class="${WP?'on':''}">${g.P?layer2(PT==null?0:PT):layer(PT==null?0:PT,PT!=null)}</g>`}catch(e){console.warn('wave rriv',e);return ''}},strip:()=>{try{return on()?strip():''}catch(e){return ''}},span:()=>{try{if(!WP||!on())return null;const k=[];for(let t=T0;t<=T1;t+=.25){const c=crestAt(t);if(c)k.push(c.km)}return k.length?[Math.max(...k),Math.min(...k)]:null}catch(e){return null}},close:()=>closeW(),btn:hdrBtn,summary,model:()=>model(),crestAt,open:openBoard,play,tool:()=>summary(),_src:f=>{SRC=f||gaugesLive;CACHE=null}};
+ window.WAVE={isOpen:()=>WP,rlayer:g=>{try{if(!on())return '';GM=g;return `<g id=wvg class="${WP?'on':''}">${g.P?layer2(PT==null?0:PT):layer(PT==null?0:PT,PT!=null)}</g>`}catch(e){console.warn('wave rriv',e);return ''}},strip:()=>{try{return on()?strip():''}catch(e){return ''}},span:()=>{try{if(!WP||!on())return null;const k=[];for(let t=T0;t<=T1;t+=.25){const c=crestAt(t);if(c)k.push(c.km)}return k.length?[Math.max(...k),Math.min(...k)]:null}catch(e){return null}},close:()=>closeW(),btn:hdrBtn,summary,model:()=>model(),crestAt,open:openBoard,play,tool:()=>summary(),_src:f=>{SRC=f||gaugesLive;CACHE=null}};
  try{const x={v:'dash',s:'#p-dash .wvbtn',pre:()=>{}};Object.defineProperty(x,'t',{get:()=>w('tt'),enumerable:true});Object.defineProperty(x,'d',{get:()=>w('td'),enumerable:true});const A=TOUR.all(),at=A.findIndex(z=>z.end);A.splice(at>=0?at:A.length,0,x)}catch(e){}
 })();
 </script>
@@ -22848,8 +22855,8 @@ body.lite #p-dash .map .rrsp{display:none}
   off:['then {0} ({1}) — off this stretch','после {0} ({1}) — извън този участък','apoi {0} ({1}) — în afara porțiunii','utána {0} ({1}) — a szakaszon kívül','potom {0} ({1}) — mimo úseku','daarna {0} ({1}) — buiten dit stuk','danach {0} ({1}) — außerhalb','puis {0} ({1}) — hors du tronçon']};
  const w=(k,...a)=>{const r=TX[k];let s=r?(r[I8[lg()]]||r[0]):k;a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s};
  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
- let MODE='d7';try{MODE=localStorage.getItem('av_rriv')||'d7'}catch(e){}
- let VIEW=null,LAST=null;const RZ={on:false,i:0,paused:false,left:0,t0:0,tm:0,busy:false},HOLD=10000;
+ let MODE='d7';
+ let VIEW=null,LAST=null;const RZ={on:false,i:0,paused:false,left:0,t0:0,tm:0,busy:false,auto:0},HOLD=10000;let LOOP=true;try{LOOP=localStorage.getItem('av_rrloop')!=='0'}catch(e){}
  const nm=p=>String(p||'').split('/')[0].trim();
  const mon=i=>{try{return new Date(M.days[i].d+'T12:00:00Z').toLocaleDateString(LC[lg()]||'en-GB',{month:'short'})}catch(e){return ''}};
  const dnum=i=>+M.days[i].d.slice(8);
@@ -22902,7 +22909,7 @@ body.lite #p-dash .map .rrsp{display:none}
   const crOn=typeof CRIT!=='undefined'&&CRIT.on,PX=36,PT=34+(nt?30:0)+(crOn?30:0),PB=40,sc=Math.min((W-2*PX)/((x1-x0)||1),(H-PT-PB)/((y1-y0)||1)),ox=(W-(x1-x0)*sc)/2-x0*sc,oy=PT+((H-PT-PB)-(y1-y0)*sc)/2-y0*sc;
   const X=p=>[ox+p[0]*sc,oy+p[1]*sc];let d='';G.pts.forEach((p,i)=>{const [x,y]=X(p);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)});
   const at=km=>{const ll=ENCAX.at(km);return X(G.rot(ll))};
-  LAST={W,H,PX,PT,PB,box:(a,b)=>{const q=G.pts.filter(p=>p[2]<=a&&p[2]>=b).map(X).concat([at(a),at(b)]);return [Math.min(...q.map(v=>v[0])),Math.min(...q.map(v=>v[1])),Math.max(...q.map(v=>v[0])),Math.max(...q.map(v=>v[1]))]}};
+  LAST={W,H,PX,PT,PB,k1,k2,box:(a,b)=>{const q=G.pts.filter(p=>p[2]<=a&&p[2]>=b).map(X).concat([at(a),at(b)]);return [Math.min(...q.map(v=>v[0])),Math.min(...q.map(v=>v[1])),Math.max(...q.map(v=>v[0])),Math.max(...q.map(v=>v[1]))]}};
   let s=`<svg width=${W} height=${H} class=rrv><defs><filter id=rrgl><feGaussianBlur stdDeviation=3.5 /></filter><path id=rrp d="${d}" /></defs>`;
   /* colour by water: between two following stops the same status as on the old map (good · getting shallow · too low · high · dam) */
   const RC={good:'#3e9d68',shallow:'#e39a38',low:'#d65a52',high:'#8a52d0',dam:'#35a3ad'};
@@ -22917,7 +22924,7 @@ body.lite #p-dash .map .rrsp{display:none}
   const SL=(GA.length||CR)?[]:L.slice().sort((a,b)=>b.km-a.km);if(CR)colr=CR.river;
   for(let j=0;j<SL.length-1;j++){let st='';try{st=segStatus(nm(SL[j].names[0]),nm(SL[j+1].names[0]))||''}catch(e){}const c=RC[st];if(!c)continue;const q=sub(SL[j].km,SL[j+1].km);if(!q)continue;
    colr+=`<path d="${q}" stroke="${c}" stroke-width=9 opacity=.3 fill=none stroke-linecap=round stroke-linejoin=round /><path d="${q}" stroke="${c}" stroke-width=6 fill=none stroke-linecap=round stroke-linejoin=round />`}
-  s+=`<path d="${d}" stroke="#4d9bff" stroke-width=6 fill=none stroke-linecap=round stroke-linejoin=round />`+colr+`<path class=flow d="${d}" stroke="#fff" stroke-width=1.3 stroke-dasharray="2 10" opacity=.75 fill=none />`;
+  s+=`<path d="${d}" stroke="#4d9bff" stroke-width=${VIEW&&VIEW.big?16:6} fill=none stroke-linecap=round stroke-linejoin=round />`+colr+`<path class=flow d="${d}" stroke="#fff" stroke-width=1.3 stroke-dasharray="2 10" opacity=.75 fill=none />`;
   /* light life on the water, as before: the dashes drift and a few white sparks travel downstream */
   const dur=Math.max(9,Math.min(22,G.pts.length/18));for(let k=0;k<7;k++)s+=`<circle class=rrsp r=2.3 fill="#fff" opacity=".85"><animateMotion dur="${dur.toFixed(1)}s" begin="-${(k*dur/7).toFixed(2)}s" repeatCount=indefinite><mpath href="#rrp" /></animateMotion></circle>`;
   /* km ticks every 50 / 100 km */
@@ -22935,9 +22942,10 @@ body.lite #p-dash .map .rrsp{display:none}
   try{if(window.WAVE&&WAVE.rlayer)s+=WAVE.rlayer({W,H,PT,pid:'rrp',P:G.pts.map(p=>{const q=X(p);return [q[0],q[1],p[2]]}),f:km=>{const c=Math.max(k2,Math.min(k1,km)),[x,y]=at(c);return {x,y,side:km>k1+.5?-1:km<k2-.5?1:0}}})}catch(e){}
   s+='</svg>';
   const off=S0.after?`<div class=rroff data-day="${S0.after.i}">→ ${E(w('off',S0.after.p,dates([S0.after.i])))}</div>`:'';
-  const ZL=['d7','z3','z1','zs'];
+  const ZL=['cr','z3','z1','zs'];
   const modes=RZ.on?`<div class="rrmode rrzon${RZ.paused?' rrzpa':''}"><b data-rrz=pp title="${E(w('zpa'))}">${RZ.paused?'▶':'❚❚'}</b><b class="on rrzst">${E(w(ZL[RZ.i]))}<i class=rrzp style="animation-duration:${HOLD}ms"></i></b><b data-rrz=x title="${E(w('zst'))}">✕</b></div>`
-   :`<div class=rrmode>${[['d7','d7'],['cr','cr'],['all','all']].map(([k,t2])=>`<b class="${MODE===k?'on':''}" data-rrm=${k}>${E(w(t2))}</b>`).join('')}<b class=rrzgo data-rrz=go>▶ ${E(w('zgo'))}</b></div>`;
+   :`<div class=rrmode><b class=rrzgo data-rrz=go>▶ ${E(w('zgo'))}</b></div>`;
+  if(LOOP&&!RZ.on&&!RZ.auto&&M.ok){RZ.auto=1;setTimeout(()=>{try{if(LOOP&&!RZ.on)zstart()}catch(e){}},5000)}
   let wst='';try{wst=window.WAVE&&WAVE.strip?WAVE.strip():''}catch(e){}
   return nt+modes+off+wst+s}
  let LASTM=null;
@@ -22950,29 +22958,31 @@ body.lite #p-dash .map .rrsp{display:none}
  const skip=p=>/cruise|passing|winter|training|lay-?up/i.test(p);
  function kmsOf(n){const t=todayIdx(),D=M.days,ks=[];for(let i=t;i<=Math.min(D.length-1,t+n);i++)String(D[i].port||'').split('/').forEach(p=>{p=p.trim();if(!p||skip(p))return;const k=portRkm(p);if(k!=null)ks.push(k)});return ks}
  function shipKm(){try{const t=todayIdx(),k=String(M.days[t].port||'').split('/').map(x=>x.trim()).filter(x=>x&&!skip(x)).map(portRkm).find(x=>x!=null);if(k!=null)return k}catch(e){}const a=kmsOf(1);return a.length?a[0]:null}
- function viewOf(i){const s=shipKm();if(s==null)return null;if(i===3)return {k1:s+6,k2:s-6};
+ function viewOf(i){if(i===0)return LAST?{k1:LAST.k1,k2:LAST.k2,full:1}:null;const s=shipKm();if(s==null)return null;if(i===3)return {k1:s+6,k2:s-6,big:1};
   const ks=kmsOf(i===1?3:1).concat([s]);let hi=Math.max(...ks),lo=Math.min(...ks);const mn=i===1?70:30;if(hi-lo<mn){const c=(hi+lo)/2;hi=c+mn/2;lo=c-mn/2}const pad=(hi-lo)*.08;return {k1:hi+pad,k2:Math.max(0,lo-pad)}}
  const zsvg=()=>document.querySelector('#p-dash svg.rrv');
  function arm(){clearTimeout(RZ.tm);RZ.left=HOLD;RZ.t0=Date.now();if(!RZ.paused)RZ.tm=setTimeout(next,HOLD)}
- function next(){if(!RZ.on)return;if(S.view!=='dash'){zstop();return}if(RZ.i<3)zgo(RZ.i+1);else zstop()}
- function zgo(i){const v=viewOf(i),svg=zsvg(),P=LAST;if(!v||!svg||!P){zstop();return}
+ const blocked=()=>document.hidden||S.view!=='dash'||!!window.SPHOLD||!!(window.WAVE&&WAVE.isOpen&&WAVE.isOpen())||!!document.querySelector('#ov.show');
+ function next(){if(!RZ.on)return;if(blocked()){clearTimeout(RZ.tm);RZ.t0=Date.now();RZ.left=3000;RZ.tm=setTimeout(next,3000);return}zgo(RZ.i<3?RZ.i+1:0)}
+ function zgo(i){const v=viewOf(i),svg=zsvg(),P=LAST;if(!v||!svg||!P){arm();return}
   const [x0,y0,x1,y1]=P.box(v.k1,v.k2),bw=Math.max(x1-x0,20),bh=Math.max(y1-y0,20),sc=Math.min((P.W-2*P.PX)/bw,(P.H-P.PT-P.PB)/bh),
    tx=(P.W-bw*sc)/2-x0*sc,ty=P.PT+((P.H-P.PT-P.PB)-bh*sc)/2-y0*sc;
   RZ.busy=true;try{svg.pauseAnimations()}catch(e){}try{svg.parentElement.style.overflow='hidden'}catch(e){}svg.style.transformOrigin='0 0';svg.style.willChange='transform';
-  const fin=()=>{if(!RZ.on)return;VIEW=v;RZ.i=i;RZ.busy=false;repaint();const n=zsvg();if(n&&n.animate)n.animate([{opacity:.6},{opacity:1}],{duration:260,easing:'ease-out'});arm()};
+  const fin=()=>{if(!RZ.on||(window.WAVE&&WAVE.isOpen&&WAVE.isOpen())){RZ.busy=false;return}VIEW=v.full?null:v;RZ.i=i;RZ.busy=false;repaint();const n=zsvg();if(n&&n.animate)n.animate([{opacity:.6},{opacity:1}],{duration:260,easing:'ease-out'});arm()};
   if(!svg.animate||document.body.classList.contains('lite')){fin();return}
   const an=svg.animate([{transform:'none'},{transform:`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${sc.toFixed(4)})`}],{duration:1700,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
   let ok=0;const end=()=>{if(ok++)return;fin()};an.onfinish=end;an.oncancel=end}
  function zstart(){if(!M.ok)return;MODE='d7';VIEW=null;RZ.on=true;RZ.i=0;RZ.paused=false;repaint();arm()}
+ function loopOn(v){LOOP=v;try{localStorage.setItem('av_rrloop',v?'1':'0')}catch(e){}}
  function zstop(){clearTimeout(RZ.tm);const was=RZ.on;RZ.on=false;RZ.busy=false;VIEW=null;if(was)repaint();}
  function zpause(){RZ.paused=!RZ.paused;if(RZ.paused){clearTimeout(RZ.tm);RZ.left=Math.max(0,RZ.left-(Date.now()-RZ.t0))}else if(!RZ.busy){RZ.t0=Date.now();RZ.tm=setTimeout(next,RZ.left)}
   document.querySelectorAll('#p-dash .rrmode.rrzon').forEach(m=>{m.classList.toggle('rrzpa',RZ.paused);const b=m.querySelector('[data-rrz=pp]');if(b)b.textContent=RZ.paused?'▶':'❚❚'})}
- document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rrz]');if(!b)return;e.stopPropagation();const k=b.dataset.rrz;if(k==='go')zstart();else if(k==='pp')zpause();else zstop()},true);
- document.addEventListener('keydown',e=>{if(RZ.on&&e.key==='Escape'&&S.view==='dash'&&!document.querySelector('#ov.show')&&!(window.avSide&&avSide.isOpen()))zstop()});
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rrz]');if(!b)return;e.stopPropagation();const k=b.dataset.rrz;if(k==='go'){loopOn(true);zstart()}else if(k==='pp')zpause();else{loopOn(false);zstop()}},true);
+
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rrm]');if(!b)return;e.stopPropagation();if(RZ.on){clearTimeout(RZ.tm);RZ.on=false;VIEW=null}MODE=b.dataset.rrm;try{localStorage.setItem('av_rriv',MODE)}catch(x){}try{render()}catch(x){}},true);
  try{TOUR.all().push({v:'dash',s:'#p-dash .wvpbtn',t:'The wave on the river',d:'▶ next to the wave button shows the wave on the river map: the river swells where the wave is and the swell travels down the river day by day; its label gives the height and the nearest gauge. Everything else fades so you see only the river, the wave and the ship moving with the schedule; a dashed ring marks where the ship meets the wave. The day strip under the map plays and pauses, and you can click a day or drag along it. ✕ or Esc closes it.'})}catch(e){}
- window.RRIV={svgFor,stops,repaint,zoom:{start:zstart,stop:zstop,pause:zpause,state:()=>({on:RZ.on,i:RZ.i,paused:RZ.paused})}};
- try{TOUR.all().push({v:'dash',s:'#p-dash [data-rrz=go]',t:'Zoom to the ship',d:'“Zoom to the ship” under the river map flies in from the next 7 days to 3 days, then to 1 day and finally to where the ship is now. Each stage stays for 10 seconds; ❚❚ pauses it, ▶ goes on, ✕ (or Esc) goes back to the usual map. Choosing 7 days, This cruise or Whole Danube also stops it.'})}catch(e){}
+ window.RRIV={svgFor,stops,repaint,zoom:{reset:()=>{clearTimeout(RZ.tm);VIEW=null;RZ.i=0;RZ.busy=false},resume:()=>{if(RZ.on){RZ.i=0;arm()}},start:zstart,stop:zstop,pause:zpause,state:()=>({on:RZ.on,i:RZ.i,paused:RZ.paused})}};
+ try{TOUR.all().push({v:'dash',s:'#p-dash [data-rrz=go]',t:'The river map loops to the ship',d:'Like the screens on board: the river map shows the cruise, then flies in to the next 3 days, the next day and the ship close up, and back out again — 10 seconds on each stage, round and round. It waits while the wave view, a side panel or a pop-up is open. ❚❚ pauses it, ✕ switches it off (▶ Zoom to the ship switches it on again).'})}catch(e){}
 })();
 </script>
 <script id=flxjs>
