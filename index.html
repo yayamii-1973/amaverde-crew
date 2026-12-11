@@ -3540,6 +3540,16 @@ body.alarm-new .chip.red[data-go=alerts]:not([style*=position]){position:relativ
 #st .page.smon *{pointer-events:none!important}
 body.lite #st .page.smg{transition:none}
 </style>
+<style id=crewchipscss>
+/* CREWCHIPS 11.12.2026: crew panel — row 1 never wraps, the long chips shorten with … (full text on hover) */
+.chips .chr1{display:flex;flex-wrap:nowrap;gap:6px;width:100%;min-width:0}
+.chips .chr1>.chip{flex:none}
+.chips .chr1>.chip.sh{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.chips .chr1>.chal{display:flex;letter-spacing:normal}
+.chips .chal .cht{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips .chal [data-go]{cursor:pointer}
+.chips .chal [data-go]:hover{text-decoration:underline;text-underline-offset:2px}
+</style>
 </head><body>
 <div id=avsplash style="position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0b1d3d;color:#cfe3ff;font:600 15px/1.3 Inter,system-ui,-apple-system,'Segoe UI',sans-serif"><svg width=56 height=56 viewBox="0 0 24 24" fill=none stroke="#2fe0c8" stroke-width=2 stroke-linecap=round><path d="M2 8c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 14c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/></svg><b style="font-size:20px;letter-spacing:.02em">AmaVerde Crew</b><span id=avsplt style="opacity:.75;font-weight:500">Loading…</span><i style="display:block;width:160px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#2fe0c8,transparent) 0 0/60px 100% no-repeat,rgba(255,255,255,.12);animation:avspl 1.1s linear infinite"></i><style>@keyframes avspl{to{background-position:160px 0,0 0}}</style></div>
 <script>try{var avL=(localStorage.getItem('av_lang')||'').slice(0,2),avT={bg:'Зарежда се…',ro:'Se încarcă…',hu:'Betöltés…',sk:'Načítava sa…',nl:'Laden…',de:'Wird geladen…',fr:'Chargement…'};if(avT[avL])document.getElementById('avsplt').textContent=avT[avL]}catch(e){}</script>
@@ -5895,8 +5905,8 @@ function renderTop0(){
 function searchSet(){const q=norm(S.q||'');return q?M.crew.filter(p=>norm(p.n+p.full+p.rank+(p.ini||'')).includes(q)):[]}
 function markSearch(){const q=norm(S.q);$$('.hp').forEach(h=>{const p=M.crew[+h.dataset.p];h.style.outline=q&&norm(p.n+p.full+p.rank).includes(q)?'2px solid var(--amb)':'';h.style.borderRadius='12px'})}
 /* ---------- dashboard ---------- */
-function panel(x,y,w,h,inner,cls,extra){return `<div class="panel glass ${cls||''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra||''}">${inner}</div>`}
-function kpi(x,w,c,l,v,s,ex){return `<div class="panel glass kpi" style="left:${x}px;top:0;width:${w}px;--c:${c}"><div class=l>${l}</div><div class=v>${v}</div><div class=s>${s}</div>${ex||''}</div>`}
+function panel(x,y,w,h,inner,cls,extra){const pg=(S.pg&&!S.layEdit)?S.pg:0;if(pg){x=+x-pg;y=+y-pg;w=+w+2*pg;h=+h+2*pg}return `<div class="panel glass ${cls||''}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra||''}">${inner}</div>`}
+function kpi(x,w,c,l,v,s,ex){const pg=(S.pg&&!S.layEdit)?S.pg:0;return `<div class="panel glass kpi" style="left:${x-pg}px;top:${-pg}px;width:${w+2*pg}px;--c:${c}"><div class=l>${l}</div><div class=v>${v}</div><div class=s>${s}</div>${ex||''}</div>`}
 function wxBlock(i){const L=wxSplit(i);if(!L.length)return '';const m=L[0];if(L.length==1)return `<div class=kx><div class=big><span class=wxi>${wI(m.ic)}</span>${m.t}°<small>wind ${m.w} km/h</small></div><div class=lab>weather · ${esc(m.p)}</div></div>`;
  const col=['#3b8cff','#17c3b2','#f5b942'];return `<div class=kx><div class=big>${L.map(x=>`<span style="font-size:20px"><span class=wxi>${wI(x.ic)}</span>${x.t}°</span>`).join('<small>→</small>')}</div><div class=split>${L.map((x,k)=>`<i style="flex:1;background:${col[k%3]}"></i>`).join('')}</div><div class=lab>${L.map(x=>esc(x.p.slice(0,12))).join(' → ')}</div></div>`}
 function dayNames(a){return a.map(i=>esc(M.crew[i].n)).join(', ')}
@@ -6084,9 +6094,20 @@ function renderDash0(){
  const R=layRects({crew:[0,0,cL,hT],cal:[cL+14,0,cM,hT],wx:[cL+cM+28,0,cR,hT],route:[0,y2,mw,hB],water:[mw+14,y2,uw,hB]},pw,ph);
  const i=T(),d=M.days[i],n=onCount(i),vac=vacancies(i),nx=nextChange(i),al=totalAlerts();
  const chip=(cls,t,at)=>`<span class="chip ${cls}" ${at||''}>${t}</span>`;
- const ne=nextEv(i);const chips=(ne?chip('blue',`${evIcon(ne.type)} <b>${esc(ne.t)}</b> ${esc(ne.type||'')} ${esc(ne.port||'')}`,`data-day=${i}`):'')+chip(n<M.cfg.normal?'amb':'ok',`● <b>${n} / ${M.cfg.normal}</b> on board`)+(()=>{let sv=[];try{sv=vacSoft(i)}catch(e){}return vac.length?chip('red','⚠ <span>Below minimum: '+esc(vac.join(', '))+'</span>','data-go=plan'):sv.length?chip('amb','<span>Below normal: '+esc(sv.join(', '))+'</span>','data-go=plan'):chip('ok','Full crew')})()
-  +(()=>{try{return cmChip(i).replace(/data-day=\d+/,'data-go=plan')}catch(e){return ''}})()+chip(al?'red':'ok',al?`⚠ <b>${al}</b> alerts`:'✓ no alerts','data-go=alerts')
-  +chip('blue',nx>0?`↻ Next change <b>${fmtL(nx)}</b> · in ${nx-i} d${(()=>{const a=joins(nx),b=leaves(nx);return (a.length?' · ▲ '+dayNames(a):'')+(b.length?' · ▼ '+dayNames(b):'')})()}`:'↻ no change planned',nx>0?`data-cwopen=${nx}`:'');
+ const ne=nextEv(i);const chips=(()=>{
+  /* row 1: who is on board + today's crew + ONE alarm chip (alerts and minimum crew in the next 4 weeks) */
+  let sv=[];try{sv=vacSoft(i)}catch(e){}
+  const today=vac.length?chip('red sh','⚠ <span>Below minimum: '+esc(vac.join(', '))+'</span>','data-go=plan title="'+esc('Below minimum: '+vac.join(', '))+'"'):sv.length?chip('amb sh','<span>Below normal: '+esc(sv.join(', '))+'</span>','data-go=plan title="'+esc('Below normal: '+sv.join(', '))+'"'):chip('ok','Full crew');
+  let bad=null;try{if(M.ok){bad=[];const end=Math.min(M.days.length,i+28);for(let k=i;k<end;k++){const r=cmCheck(k);if(!r.ok)bad.push(r)}}}catch(e){bad=null}
+  const parts=[],tips=[];
+  if(al){parts.push(`<span data-go=alerts>⚠ <b>${al}</b> alerts</span>`);tips.push(al+' alerts')}
+  if(bad&&bad.length){const f=bad[0],mm=f.win?'Winter':(f.m||'Port');parts.push(`<span data-go=plan>${al?'':'⚠ '}Below minimum: <b>${bad.length}</b> day${bad.length>1?'s':''}</span>`);tips.push('Below minimum: '+bad.length+' day'+(bad.length>1?'s':'')+' · first '+fmtL(f.i)+' ('+mm+': '+f.miss.join(', ')+')')}
+  const okc=bad&&!bad.length?`<span class="chip ok" data-day=${i} title="Minimum crew A1/A2/B for the next 4 weeks">✓ Min. crew OK · 28 d</span>`:'';
+  const alarm=parts.length?`<span class="chip red sh chal" title="${esc(tips.join(' · '))}"><span class=cht>${parts.join(' · ')}</span></span>`:chip('ok','✓ no alerts','data-go=alerts');
+  const r1=`<div class=chr1>${chip(n<M.cfg.normal?'amb':'ok',`● <b>${n} / ${M.cfg.normal}</b> on board`)}${today}${okc}${alarm}</div>`;
+  /* row 2: today's event + next crew change */
+  return r1+(ne?chip('blue',`${evIcon(ne.type)} <b>${esc(ne.t)}</b> ${esc(ne.type||'')} ${esc(ne.port||'')}`,`data-day=${i}`):'')
+  +chip('blue',nx>0?`↻ Next change <b>${fmtL(nx)}</b> · in ${nx-i} d${(()=>{const a=joins(nx),b=leaves(nx);return (a.length?' · ▲ '+dayNames(a):'')+(b.length?' · ▼ '+dayNames(b):'')})()}`:'↻ no change planned',nx>0?`data-cwopen=${nx}`:'');})();
  let h=panelL('crew',R.crew,`<div class=ph3><span title="Crew today">◍ CREW</span><b class="vsw cf" title="Show who is on board, who is at home (or travelling), or everybody">${[['on','On board',n],['home','At home',M.crew.length-n],['all','All',M.crew.length]].map(x=>`<i data-act="cfil:${x[0]}" class="${cfilGet()===x[0]?'on':''}">${x[1]} <u>${x[2]}</u></i>`).join('')}</b>${cfilGet()==='all'?`<b class="vsw cs" title="Order of the crew cards">${[['shift','Shift first'],['rank','Rank']].map(x=>`<i data-act="csort:${x[0]}" class="${csortGet()===x[0]?'on':''}" title="${x[0]==='rank'?'By rank':'On shift first'}">${x[1]}</i>`).join('')}</b>`:''}<b class=cnt title="On duty today">${n} on duty</b></div><div class=chips>${chips}</div><div class="cg${cfilGet()!=='all'?' cgx':''}" style="grid-template-columns:repeat(${cfCols(R.crew,cL,i)},1fr)">${cfEmpty(i)}${M.crew.filter(p=>cfilGet()==='all'||(cfilGet()==='on')===!!stOf(p.i,i).on).sort(csortGet()==='rank'?(()=>{const ro=rankOrder(),rk=p=>{const k=ro.indexOf(p.rank);return k<0?99:k};return (x,y)=>rk(x)-rk(y)||x.i-y.i})():(x,y)=>(stOf(y.i,i).on?1:0)-(stOf(x.i,i).on?1:0)||x.i-y.i).map(p=>{const s=stOf(p.i,i),a=alertsOf(p).length;return `<div class="pc ${s.on?'on':isRot(code(p.i,i))?'':'rs'} ${code(p.i,i)===4?'tv4':code(p.i,i)===3?'tv3':''}" data-p="${p.i}">${a?'<span class=al>⚠</span>':''}${av(p,40,s.on?'on':isRot(code(p.i,i))?'':'rs')}<b>${esc(p.n)}</b><small>${esc(p.rank)}</small><div class=st style="color:${s.c}">${s.l}</div></div>`}).join('')}</div>`);
  h+=panelL('cal',R.cal,bigCal(S.mm,R.cal[2],R.cal[3]),'','');
  h+=panelL('wx',R.wx,`<div class="tcard wx2" data-day=${i} style="height:100%;display:flex;flex-direction:column"><div class=tp style="position:relative">${FR.slot('wx','⚓ TODAY · '+fmtL(i).toUpperCase())}<select class=fxhd data-fxsel title="Preview weather effect" aria-label="Preview weather effect">${['auto','sun','cloud','fog','drizzle','rain','snow','wind','storm'].map(x=>`<option value=${x}${(S.fxo||'auto')===x?' selected':''}>${x[0].toUpperCase()+x.slice(1)}</option>`).join('')}</select></div><div class=tb>${wvTabs()}${FR.bar('wx')}<div class=wvs>${wvGet()==='now'?`${wvHero(i)}<div id=wxslot style="margin-top:8px"></div>${todayX(i)}`:`<div class=wvp><b>${esc(d.port||'—')}</b><em>${d.arr?'Arr '+esc(d.arr):''}${d.arr&&d.dep?' · ':''}${d.dep?'Dep '+esc(d.dep):''}</em></div>${wvBody(i,wvGet())}`}</div></div></div>`);
@@ -20507,6 +20528,27 @@ body.rf-on #ov.dock:not(.acc){margin-left:calc(var(--rfx,0px) - 6px)!important;w
 body.rf-on #ov.dock.dmax:not(.acc){width:calc(100% - 120px - 244px - var(--rfx,0px))!important}
 
 </style>
+<style id=lframecss>
+/* ===== LFRAME — top bar + side menu as one frame (11.12.2026) ===== */
+body.rf-l #rfsvg .rff{fill:url(#rfgd)}
+[data-theme=light] body.rf-l #rfsvg .rff{fill:url(#rfgl)}
+body.rf-l #rfsvg .rfe{stroke:rgba(255,255,255,.09)}
+/* the top bar lies on the frame and does not move when the menu opens */
+body.rf-l #top{margin-left:0!important;left:84px;right:12px;top:6px;z-index:26}
+/* the page area: under the top band, 8 px frame band right and bottom */
+body.rf-l #st .page{margin-left:calc(var(--rfx,0px) - 9px);margin-top:-7px;margin-bottom:0;right:19px;bottom:19px;--r:12px}
+body.rf-l #st .page .panel{border-radius:12px}
+/* the menu icons start below the top band */
+body.rf-l #rail{padding-top:100px!important}
+body.rf-l #rflogo{top:15px}
+body.rf-l #rflogo span{display:none}
+body.rf-l #rfpin{top:auto;bottom:12px}
+/* day theme: the frame is ship blue - lighter labels on it */
+[data-theme=light] body.rf-l #rail>button{background:rgba(255,255,255,.10)!important;color:#d6e6f5!important;border-color:rgba(255,255,255,.14)!important}
+[data-theme=light] body.rf-l #rail>button:hover{background:rgba(255,255,255,.18)!important;color:#fff!important}
+[data-theme=light] body.rf-l #rxp{--rft:#f2f8ff;--rfm:#c3d7ea}
+[data-theme=light] body.rf-l #rfpin{color:#c3d7ea}
+</style>
 <script id=rframejs>
 /* ===== RF — the side menu as a frame from edge to edge (3.12.2026, Mac only)
    - the icon bar runs from the top to the bottom edge and wraps the page area like a frame
@@ -20549,7 +20591,7 @@ body.rf-on #ov.dock.dmax:not(.acc){width:calc(100% - 120px - 244px - var(--rfx,0
  function els(){const st=document.getElementById('st');if(!st)return false;if(svg&&svg.isConnected)return true;
   svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.id='rfsvg';svg.setAttribute('aria-hidden','true');
   pf=document.createElementNS('http://www.w3.org/2000/svg','path');pf.setAttribute('class','rff');pf.setAttribute('fill-rule','evenodd');
-  pe=document.createElementNS('http://www.w3.org/2000/svg','path');pe.setAttribute('class','rfe');svg.appendChild(pf);svg.appendChild(pe);st.appendChild(svg);
+  pe=document.createElementNS('http://www.w3.org/2000/svg','path');pe.setAttribute('class','rfe');{const df=document.createElementNS('http://www.w3.org/2000/svg','defs');df.innerHTML='<linearGradient id="rfgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17263f"/><stop offset="1" stop-color="#0e1a2e"/></linearGradient><linearGradient id="rfgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f5e8c"/><stop offset=".6" stop-color="#0b3a63"/><stop offset="1" stop-color="#0a2c4d"/></linearGradient>';svg.appendChild(df)}svg.appendChild(pf);svg.appendChild(pe);st.appendChild(svg);
   tab=document.createElement('div');tab.id='rftab';st.appendChild(tab);
   logo=document.createElement('div');logo.id='rflogo';logo.innerHTML='<i><svg viewBox="0 0 24 24"><path d="M3 10c3 0 3-2 6-2s3 2 6 2 3-2 6-2M3 16c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/></svg></i><span data-nolang>AmaVerde Crew<small></small></span>';st.appendChild(logo);
   pin=document.createElement('button');pin.id='rfpin';pin.type='button';st.appendChild(pin);
@@ -20567,7 +20609,7 @@ body.rf-on #ov.dock.dmax:not(.acc){width:calc(100% - 120px - 244px - var(--rfx,0
   if(open){b=document.querySelector('#rxp .rxr.on')}if(!b&&r)b=r.querySelector(':scope > button.on');
   let ty=-1,th=48;if(b&&b.offsetParent!==null){const top=(open&&b.closest('#rxp'))?b.offsetTop+(b.parentNode.offsetTop||0):b.offsetTop+(r?r.offsetTop:0);th=Math.max(44,b.offsetHeight+8);ty=top-(th-b.offsetHeight)/2}
   return {l:open?EW:CW,ty,th}}
- function pathD(l,ty,th){const Wd=S.W||1600,H=S.H||760,T=PT,R=Wd-PR,B=H-PB,r=RAD;
+ function pathD(l,ty,th){const Wd=S.W||1600,H=S.H||760,LL=document.body.classList.contains('rf-l'),T=LL?70:PT,R=Wd-(LL?8:PR),B=H-(LL?8:PB),r=LL?14:RAD;
   let d=`M0 0H${Wd}V${H}H0Z`;
   let hole=`M${l+r} ${T}H${R-r}A${r} ${r} 0 0 1 ${R} ${T+r}V${B-r}A${r} ${r} 0 0 1 ${R-r} ${B}H${l+r}A${r} ${r} 0 0 1 ${l} ${B-r}`;
   if(ty>=0&&document.body.classList.contains('rf-neck')){const x0=12,c1=Math.max(0,Math.min(C,ty-(T+r))),bt=ty+th,c2=Math.max(0,Math.min(C,(B-r)-bt)),tr=Math.min(TR,th/2);
@@ -20599,18 +20641,43 @@ body.rf-on #ov.dock.dmax:not(.acc){width:calc(100% - 120px - 244px - var(--rfx,0
   els2.forEach((e,i)=>{if(!e||!A[i]||!A[i].width||(e.classList&&e.classList.contains('smg')))return;const b=e.getBoundingClientRect();if(!b.width)return;
    const dx=(A[i].left-b.left)/sc,kx=A[i].width/b.width;if(Math.abs(dx)<1&&Math.abs(kx-1)<.002)return;
    e.style.transformOrigin='0 0';e.animate([{transform:`translateX(${dx.toFixed(1)}px) scaleX(${kx.toFixed(4)})`},{transform:'none'}],{duration:DUR,easing:'cubic-bezier(.22,1,.36,1)'})})}
+ /* ---- LFRAME: squash to the right (hover) / one relayout (pinned) ---- */
+ const isL=()=>{try{return localStorage.getItem('av_rfl')!=='0'}catch(e){return true}};
+ const EZ='cubic-bezier(.22,1,.36,1)';
+ let lm='off',sqEl=null,sqA=null;
+ function sqOn(e,instant){if(!e||e.classList.contains('smg')||!e.offsetWidth)return;const w=e.offsetWidth,k=Math.max(.5,(w-(EW-CW))/w);
+  sqEl=e;e.style.transformOrigin='100% 50%';
+  sqA=e.animate([{transform:'none'},{transform:`scaleX(${k.toFixed(4)})`}],{duration:(instant||calm())?1:DUR,easing:EZ,fill:'forwards'})}
+ function sqOff(instant){const e=sqEl,a=sqA;sqEl=null;sqA=null;if(!e||!a)return;
+  const end=()=>{try{a.cancel()}catch(x){}e.style.transformOrigin=''};
+  if(instant||calm()||!e.isConnected||e.offsetParent===null){end();return}
+  try{a.onfinish=end;a.reverse()}catch(x){end()}}
+ function keepSq(){if(lm!=='sq')return;const e=document.querySelector('#st .page.on');if(e===sqEl)return;if(sqA){try{sqA.cancel()}catch(x){}if(sqEl)sqEl.style.transformOrigin=''}sqEl=null;sqA=null;sqOn(e,true)}
+ function lpush(m,instant){const st=document.getElementById('st');if(!st)return;const from=lm;lm=m;
+  if(m==='sq'&&from==='off'){sqOn(document.querySelector('#st .page.on'),instant);return}
+  if(m==='off'&&from==='sq'){sqOff(instant);return}
+  const p0=document.querySelector('#st .page.on'),A=p0&&p0.getBoundingClientRect();
+  if(sqA){try{sqA.cancel()}catch(x){}if(sqEl)sqEl.style.transformOrigin='';sqA=null;sqEl=null}
+  const px=m==='pin'?EW-CW:0;pushed=px;S.rfW=px;st.style.setProperty('--rfx',px+'px');try{window.avBusy&&avBusy(900)}catch(e){}
+  try{render()}catch(e){}
+  const e=document.querySelector('#st .page.on');
+  if(m==='sq'){sqOn(e,true);return}
+  if(instant||calm()||!A||!A.width||!e||e.classList.contains('smg'))return;const b=e.getBoundingClientRect();if(!b.width)return;
+  const kx=A.width/b.width;if(Math.abs(kx-1)<.002)return;e.style.transformOrigin='100% 50%';
+  const an=e.animate([{transform:`scaleX(${kx.toFixed(4)})`},{transform:'none'}],{duration:DUR,easing:EZ});an.onfinish=an.oncancel=()=>{e.style.transformOrigin=''}}
  /* ---- keep everything in step ---- */
  let wasOn=null,wasOpen=null,busyT=0;
  const cls=(n,v)=>{const b=document.body;if(b.classList.contains(n)!==!!v)b.classList.toggle(n,!!v)};
- function sync(instant){const f=on();cls('rf-on',f);cls('rf-neck',true);cls('rf-flat',flat());cls('rf-pin',f&&pinned());
-  if(!f){if(wasOn){const st=document.getElementById('st');if(st)st.style.setProperty('--rfx','0px');pushed=0;S.rfW=0;S.rfL=0;S.rfB=0;try{render()}catch(e){}}wasOn=false;wasOpen=false;return}
+ function sync(instant){const f=on();cls('rf-on',f);cls('rf-l',f&&isL());cls('rf-neck',true);cls('rf-flat',flat());cls('rf-pin',f&&pinned());
+  if(!f){if(sqA){try{sqA.cancel()}catch(x){}if(sqEl)sqEl.style.transformOrigin='';sqA=null;sqEl=null}lm='off';if(wasOn){const st=document.getElementById('st');if(st)st.style.setProperty('--rfx','0px');pushed=0;S.rfW=0;S.rfL=0;S.rfB=0;S.pg=0;try{render()}catch(e){}}wasOn=false;wasOpen=false;return}
   if(!els())return;pinPaint();
   const k=(S&&S.view)||'dash';document.getElementById('st').style.setProperty('--rfa',acc(k));tab.style.setProperty('--rfa',acc(k));
   const open=document.body.classList.contains('rx-open')||pinned();
-  if(wasOn!==true){wasOn=true;instant=true;S.rfL=6;S.rfB=6;if(!(document.body.classList.contains('rx-open')||pinned())){try{render()}catch(e){}}}
-  if(open!==wasOpen){wasOpen=open;push(open?EW-CW:0,instant)}
+  if(wasOn!==true){wasOn=true;instant=true;S.rfL=isL()?14:6;S.rfB=isL()?-6:6;S.pg=isL()?3.5:0;if(!(document.body.classList.contains('rx-open')||pinned())){try{render()}catch(e){}}}
+  if(isL()){const m=open?(pinned()?'pin':'sq'):'off';wasOpen=open;if(m!==lm)lpush(m,instant);else keepSq()}
+  else if(open!==wasOpen){wasOpen=open;push(open?EW-CW:0,instant)}
   go(target(),instant)}
- window.RF={val,on,pinned,setPin,sync,flat,setBg,build:'revert 7.12 19:00'};
+ window.RF={val,on,pinned,setPin,sync,flat,setBg,build:'lframe 11.12'};
  /* the menu opening/closing is the body class rx-open (railx) */
  let lastO=null,lastS=null;new MutationObserver(()=>{const b=document.body,o=b.classList.contains('rx-open'),s=b.classList.contains('start');if(o===lastO&&s===lastS)return;lastO=o;lastS=s;sync()}).observe(document.body,{attributes:true,attributeFilter:['class']});
  new MutationObserver(()=>{if(document.body.classList.contains('rf-on'))go(target(),true)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
@@ -20619,6 +20686,16 @@ body.rf-on #ov.dock.dmax:not(.acc){width:calc(100% - 120px - 244px - var(--rfx,0
  const boot=setInterval(()=>{if(document.body&&document.getElementById('rail')&&typeof S!=='undefined'){clearInterval(boot);try{if(pinned()&&on())RX.open()}catch(e){}sync(true)}},250);
  /* ---- How it works ---- */
  try{const x={v:'dash',s:'#rail',pre:()=>{try{if(on())setTimeout(()=>RX.open(),350)}catch(e){}}};Object.defineProperty(x,'t',{get:()=>w('tt'),enumerable:true});Object.defineProperty(x,'d',{get:()=>w('td'),enumerable:true});TOUR.all().push(x)}catch(e){}
+ try{const TT=['The top bar and the menu are one frame','Горната лента и менюто са една рамка','Bara de sus și meniul sunt o singură ramă','A felső sáv és a menü egy keret','Horná lišta a menu sú jeden rám','De bovenbalk en het menu zijn één lijst','Obere Leiste und Menü sind ein Rahmen','La barre du haut et le menu forment un seul cadre'],
+  TD=['The buttons at the top lie on the same frame as the side menu, so the page area is one calm screen in the middle. When you rest the mouse on the menu, the frame widens and the screen squashes to the right — the top bar stays where it is. With the pin the pages are laid out again for the narrower screen. Night theme: dark frame; day theme: frame in the ship’s blue.',
+   'Бутоните горе лежат на същата рамка като страничното меню, така че страниците са един спокоен екран в средата. Когато задържиш мишката върху менюто, рамката се разширява и екранът се приплесква надясно — горната лента остава на мястото си. С карфицата страниците се подреждат наново за по-тесния екран. Нощна тема: тъмна рамка; дневна тема: рамка в синьото на кораба.',
+   'Butoanele de sus stau pe aceeași ramă ca meniul lateral, așa că paginile sunt un singur ecran calm la mijloc. Când ții mouse-ul pe meniu, rama se lărgește și ecranul se strânge spre dreapta — bara de sus rămâne pe loc. Cu pioneza paginile se rearanjează pentru ecranul mai îngust. Tema de noapte: ramă închisă; tema de zi: ramă în albastrul navei.',
+   'A felső gombok ugyanazon a kereten vannak, mint az oldalsó menü, így az oldalak egyetlen nyugodt képernyőt alkotnak középen. Ha az egeret a menün tartod, a keret kiszélesedik és a képernyő jobbra préselődik — a felső sáv a helyén marad. A gombostűvel az oldalak újrarendeződnek a keskenyebb képernyőhöz. Éjszakai téma: sötét keret; nappali téma: a hajó kékje.',
+   'Tlačidlá hore ležia na tom istom ráme ako bočné menu, takže stránky sú jedna pokojná obrazovka v strede. Keď podržíš myš na menu, rám sa rozšíri a obrazovka sa stlačí doprava — horná lišta zostane na mieste. So špendlíkom sa stránky usporiadajú nanovo pre užšiu obrazovku. Nočná téma: tmavý rám; denná téma: rám v modrej farbe lode.',
+   'De knoppen bovenaan liggen op dezelfde lijst als het zijmenu, zodat de pagina’s één rustig scherm in het midden vormen. Houd je de muis op het menu, dan wordt de lijst breder en drukt het scherm naar rechts samen — de bovenbalk blijft staan. Met de punaise worden de pagina’s opnieuw ingedeeld voor het smallere scherm. Nachtthema: donkere lijst; dagthema: lijst in het blauw van het schip.',
+   'Die Schaltflächen oben liegen auf demselben Rahmen wie das Seitenmenü, die Seiten sind so ein ruhiger Bildschirm in der Mitte. Ruht die Maus auf dem Menü, wird der Rahmen breiter und der Bildschirm staucht sich nach rechts — die obere Leiste bleibt stehen. Mit der Nadel werden die Seiten für den schmaleren Bildschirm neu angeordnet. Nachtthema: dunkler Rahmen; Tagthema: Rahmen im Blau des Schiffs.',
+   'Les boutons du haut sont posés sur le même cadre que le menu latéral : les pages forment un seul écran calme au milieu. Quand la souris reste sur le menu, le cadre s’élargit et l’écran se resserre vers la droite — la barre du haut ne bouge pas. Avec l’épingle, les pages sont réorganisées pour l’écran plus étroit. Thème de nuit : cadre sombre ; thème de jour : cadre bleu comme le navire.'];
+  const x={v:'dash',s:'#top',pre:()=>{try{RX.close()}catch(e){}}};Object.defineProperty(x,'t',{get:()=>TT[I8[L()]]||TT[0],enumerable:true});Object.defineProperty(x,'d',{get:()=>TD[I8[L()]]||TD[0],enumerable:true});if(isL())TOUR.all().push(x)}catch(e){}
 })();
 
 </script>
@@ -23065,6 +23142,14 @@ body.sphold *:not(#avside,#avside *,#ov,#ov *,.tourcap,.tourcap *,#tour,#tour *)
  ['pointermove','pointerdown','keydown','wheel','touchstart'].forEach(k=>addEventListener(k,ev,{passive:true,capture:true}));
  addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});wake();
 })();
+</script>
+<script id=crewchipsjs>
+/* CREWCHIPS — How it works step */
+try{const TT={en:'One alarm chip for the crew',bg:'Едно балонче с аларми за екипажа'},
+ TD={en:'In the crew panel the alerts and the minimum-crew warning for the next 4 weeks are now one red chip on the top row, next to the green ones. Click “alerts” to open the Alerts page, “Below minimum” to open Planning; hover the chip for the full text (first day, missing rank). The next crew change is on the second row, so the crew cards have more room.',
+  bg:'В панела с екипажа алармите и предупреждението за минимален екипаж за следващите 4 седмици вече са едно червено балонче на горния ред, до зелените. Клик върху „alerts“ отваря страницата с аларми, върху „Below minimum“ — Планиране; задръж мишката върху балончето за пълния текст (първи ден, липсващ ранг). Следващата смяна е на втория ред, така плочките на екипажа имат повече място.'};
+ const L=()=>{try{return LG.cur()==='bg'?'bg':'en'}catch(e){return 'en'}};
+ const x={v:'dash',s:'#p-dash .chr1'};Object.defineProperty(x,'t',{get:()=>TT[L()],enumerable:true});Object.defineProperty(x,'d',{get:()=>TD[L()],enumerable:true});TOUR.all().push(x)}catch(e){}
 </script>
 <script id=webpub>/* published copy: no route flight (viadonau data) */
 try{const a=TOUR.all();for(let k=a.length-1;k>=0;k--){const x=a[k];if(/rflbtn/.test(x.s||'')||/^Route flight/.test(x.t||''))a.splice(k,1)}}catch(e){}
