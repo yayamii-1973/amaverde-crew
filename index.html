@@ -3510,6 +3510,13 @@ body.alarm-new .chip.red[data-go=alerts]:not([style*=position]){position:relativ
 #avshs .avs{height:1px;background:currentColor;opacity:.12;margin:8px 6px}
 @media (prefers-reduced-motion:reduce){#p-fleet .flmap [data-fls].flgx{transition:none}}
 </style>
+<style id=stagemgrcss>
+/* STAGE MANAGER — the page steps back beside a side panel (transform only) */
+#st .page.smg{transition:transform .44s cubic-bezier(.2,.9,.3,1)}
+#st .page.smon{cursor:zoom-out}
+#st .page.smon *{pointer-events:none!important}
+body.lite #st .page.smg{transition:none}
+</style>
 </head><body>
 <div id=avsplash style="position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0b1d3d;color:#cfe3ff;font:600 15px/1.3 Inter,system-ui,-apple-system,'Segoe UI',sans-serif"><svg width=56 height=56 viewBox="0 0 24 24" fill=none stroke="#2fe0c8" stroke-width=2 stroke-linecap=round><path d="M2 8c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 14c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/></svg><b style="font-size:20px;letter-spacing:.02em">AmaVerde Crew</b><span id=avsplt style="opacity:.75;font-weight:500">Loading…</span><i style="display:block;width:160px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#2fe0c8,transparent) 0 0/60px 100% no-repeat,rgba(255,255,255,.12);animation:avspl 1.1s linear infinite"></i><style>@keyframes avspl{to{background-position:160px 0,0 0}}</style></div>
 <script>try{var avL=(localStorage.getItem('av_lang')||'').slice(0,2),avT={bg:'Зарежда се…',ro:'Se încarcă…',hu:'Betöltés…',sk:'Načítava sa…',nl:'Laden…',de:'Wird geladen…',fr:'Chargement…'};if(avT[avL])document.getElementById('avsplt').textContent=avT[avL]}catch(e){}</script>
@@ -19163,17 +19170,26 @@ body.lite #p-fleet svg.flbase{filter:none}
  /* ---------- side panel: slides in from the right, the page moves left and becomes narrower ---------- */
  const SP={el:null,w:0,paint:null,onClose:null};
  function pages(){return [...document.querySelectorAll('#st .page')]}
- function setSide(px){S.sideW=px;pages().forEach(p=>p.style.right=px?(24+px)+'px':'')}
+ function setSide(px){S.sideW=0;SP.sw=px;const pg=px?(document.getElementById('p-'+(SP.view||S.view))||document.querySelector('#st .page.on')):null;pages().forEach(p=>{p.style.right='';if(p!==pg)smOff(p)});if(pg)smOn(pg,px)}
+ function smOn(p,px){const st=document.getElementById('st');if(!st)return;const sw=st.offsetWidth||1600,pw=p.offsetWidth||sw,pl=p.offsetLeft||0,sc=(sw-px-pl-28)/pw;
+  const tf=sc>=.4?`translateX(8px) scale(${Math.min(.94,sc).toFixed(4)})`:`translateX(${-Math.round(px+12)}px)`;
+  clearTimeout(p._smt);p.classList.add('smg','smon');p.style.transformOrigin='0 50%';p.style.willChange='transform';document.body.classList.add('smgr');
+  requestAnimationFrame(()=>{p.style.transform=tf});p._smt=setTimeout(()=>{p.style.willChange=''},620)}
+ function smOff(p){if(!p.classList.contains('smg'))return;clearTimeout(p._smt);p.classList.remove('smon');p.style.willChange='transform';p.style.transform='';
+  p._smt=setTimeout(()=>{p.classList.remove('smg');p.style.willChange='';p.style.transformOrigin='';if(!document.querySelector('#st .page.smon'))document.body.classList.remove('smgr')},560)}
+ /* a click on the page that stepped back brings it forward (closes the panel) */
+ document.addEventListener('click',e=>{const p=e.target.closest&&e.target.closest('#st .page.smon');if(!p||(e.target.closest&&e.target.closest('#avside')))return;e.preventDefault();e.stopPropagation();try{spClose()}catch(x){}},true);
  function spOpen(html,w,o){o=o||{};busy(900);const st=document.getElementById('st');if(!st)return;const W=Math.min(w||560,Math.round((S.W||1600)*.46));const cur=document.querySelector('#st .page.on'),a=cur&&cur.getBoundingClientRect();
   let el=SP.el;const first=!el||!el.isConnected;if(first){el=document.createElement('div');el.id='avside';el.className='glass';st.appendChild(el);SP.el=el}
   el.style.width=W+'px';el.style.display='';el.innerHTML=html;SP.w=W;SP.view=S.view;SP.onClose=o.onClose||null;
-  if(first||S.sideW!==W+12){setSide(W+12);try{render()}catch(e){}
-   if(fx()){el.animate([{transform:'translateX(105%)',opacity:.3},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.9,.3,1.04)'});const c2=document.querySelector('#st .page.on');if(c2&&a&&a.width){const b=c2.getBoundingClientRect();if(b.width){c2.style.transformOrigin='0 0';c2.animate([{transform:`scaleX(${(a.width/b.width).toFixed(4)})`},{transform:'none'}],{duration:430,easing:'cubic-bezier(.2,.9,.3,1.04)'})}}}}}
+  if(first||SP.sw!==W+12){setSide(W+12);
+   if(fx())el.animate([{transform:'translateX(105%)',opacity:.3},{transform:'none',opacity:1}],{duration:440,easing:'cubic-bezier(.2,.9,.3,1)'})}}
  function spClose(){busy(800);const el=SP.el;if(!el||!el.isConnected){setSide(0);return}if(el.style.display==='none'){el.remove();SP.el=null;setSide(0);return}const cb=SP.onClose;SP.onClose=null;const cur=document.querySelector('#st .page.on'),a=cur&&cur.getBoundingClientRect();
-  const done=()=>{el.remove();SP.el=null;setSide(0);try{render()}catch(e){}const c2=document.querySelector('#st .page.on');if(fx()&&c2&&a&&a.width){const b=c2.getBoundingClientRect();if(b.width){c2.style.transformOrigin='0 0';c2.animate([{transform:`scaleX(${(a.width/b.width).toFixed(4)})`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1.04)'})}}try{cb&&cb()}catch(e){}};
-  if(fx()){const an=el.animate([{transform:'none',opacity:1},{transform:'translateX(105%)',opacity:.2}],{duration:220,easing:'ease-in',fill:'forwards'});an.onfinish=done}else done()}
+  const done=()=>{el.remove();SP.el=null;try{cb&&cb()}catch(e){}};setSide(0);
+  if(fx()){const an=el.animate([{transform:'none',opacity:1},{transform:'translateX(105%)',opacity:.35}],{duration:440,easing:'cubic-bezier(.2,.9,.3,1)',fill:'forwards'});an.onfinish=done}else done()}
  /* the panel belongs to the page it was opened on: other pages keep their full width, coming back shows it again */
  try{const _gv=goView;goView=function(v){try{if(SP.el&&SP.el.isConnected&&SP.view){if(v!==SP.view){SP.el.style.display='none';setSide(0)}else{SP.el.style.display='';setSide(SP.w+12)}}}catch(e){}return _gv.apply(this,arguments)}}catch(e){}
+ try{TOUR.all().push({v:'dash',s:null,t:'Side panels: the page steps back',d:'When a panel opens on the right (critical sections, notices and others), the page is no longer squeezed: it steps back as a whole — smaller, with everything in its place — and stands still while you read the panel. Click it, ✕ or Esc and it comes forward again.'})}catch(e){}
  window.avSide={open:spOpen,close:spClose,isOpen:()=>!!(SP.el&&SP.el.isConnected),el:()=>SP.el};
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&SP.el&&SP.el.isConnected&&SP.el.style.display!=='none'&&!document.querySelector('#ov.show')){const t=e.target;if(t&&t.matches&&t.matches('input,textarea'))return;spClose()}});
  /* a page change keeps the panel; the start screen closes it */
@@ -20557,7 +20573,7 @@ body.rf-on #ov.dock.dmax:not(.acc){width:calc(100% - 120px - 244px - var(--rfx,0
   try{render()}catch(e){}
   if(instant||calm())return;
   const els2=[document.querySelector('#st .page.on'),document.getElementById('top')];const sc=S.SC||1;
-  els2.forEach((e,i)=>{if(!e||!A[i]||!A[i].width)return;const b=e.getBoundingClientRect();if(!b.width)return;
+  els2.forEach((e,i)=>{if(!e||!A[i]||!A[i].width||(e.classList&&e.classList.contains('smg')))return;const b=e.getBoundingClientRect();if(!b.width)return;
    const dx=(A[i].left-b.left)/sc,kx=A[i].width/b.width;if(Math.abs(dx)<1&&Math.abs(kx-1)<.002)return;
    e.style.transformOrigin='0 0';e.animate([{transform:`translateX(${dx.toFixed(1)}px) scaleX(${kx.toFixed(4)})`},{transform:'none'}],{duration:DUR,easing:'cubic-bezier(.22,1,.36,1)'})})}
  /* ---- keep everything in step ---- */
