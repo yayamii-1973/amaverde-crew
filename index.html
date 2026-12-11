@@ -20998,6 +20998,21 @@ try{TOUR.all().push({v:'wl',s:null,t:"Romanian gauges from AFDJ",d:"The Romanian
 [data-theme=light] #wvb .wvct{color:#1f6fe0}
 #wvb .wvmeet{margin:12px 0 0;font-size:13px;font-weight:700;color:#2dd4bf}#wvb .wvnd{margin:12px 0 0;font-size:13px;color:var(--mut)}
 </style>
+<style id=wave2css>
+/* WAVE2 — while the wave view is open the rest of the map fades */
+svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);transition:opacity .35s}
+#p-dash .map:has(.wvday) .rroff{display:none}
+#p-dash .wvday{position:absolute;left:10px;bottom:6px;z-index:4;display:flex;align-items:center;gap:8px;padding:4px 10px 4px 5px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.16)}
+#p-dash .wvday>b{cursor:pointer;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#3b8cff;color:#fff;flex:none}
+#p-dash .wvday>b[data-wv=x]{background:transparent;color:var(--mut);font-size:13px}
+#p-dash .wvday .wvdl{font-size:11.5px;font-weight:800;min-width:96px;color:var(--tx);white-space:nowrap}
+#p-dash .wvdt{position:relative;width:300px;height:30px;margin:0 10px;cursor:ew-resize;touch-action:none}
+#p-dash .wvdt i{position:absolute;top:0;transform:translateX(-50%);font-style:normal;text-align:center;line-height:1.05;color:var(--mut);cursor:pointer}
+#p-dash .wvdt i small{display:block;font-size:9px;text-transform:uppercase;letter-spacing:.03em}
+#p-dash .wvdt i b{font-size:12px}
+#p-dash .wvdt i.on{color:#3b8cff}
+#p-dash .wvdt .wvcur{position:absolute;top:-3px;bottom:-3px;width:3px;margin-left:-1.5px;border-radius:2px;background:#3b8cff;box-shadow:0 0 0 3px rgba(59,140,255,.22);pointer-events:none}
+</style>
 <script id=wavejs>
 /* ===== WAVE — the wave on the river (7.12.2026)
    From the real gauges (stored days, today, official forecasts: ИАППД, RHMZ, AFDJ via DNB; DanubeAlert) every Danube gauge gets
@@ -21022,6 +21037,10 @@ try{TOUR.all().push({v:'wl',s:null,t:"Romanian gauges from AFDJ",d:"The Romanian
   noneD:['The levels along the river are steady or falling.','Нивата по реката са спокойни или спадат.','Nivelurile de pe fluviu sunt stabile sau în scădere.','A folyó menti vízállások stagnálnak vagy apadnak.','Hladiny pozdĺž rieky sú stabilné alebo klesajú.','De standen langs de rivier zijn stabiel of dalen.','Die Pegel am Fluss sind gleichbleibend oder fallend.','Les niveaux le long du fleuve sont stables ou en baisse.'],
   nodata:['Not enough gauge data yet — the lines fill in as the app keeps the levels of each day and loads the forecasts.','Още няма достатъчно данни от водомерите — линиите се попълват, докато програмата пази нивата на всеки ден и зарежда прогнозите.','Încă nu sunt destule date — liniile se completează pe măsură ce aplicația păstrează nivelurile zilnice și încarcă prognozele.','Még nincs elég vízmérce-adat — a vonalak kitöltődnek, ahogy az alkalmazás eltárolja a napi vízállásokat és betölti az előrejelzéseket.','Zatiaľ málo údajov z vodočtov — čiary sa doplnia, keď aplikácia ukladá denné hladiny a načíta predpovede.','Nog niet genoeg peilgegevens — de lijnen vullen zich naarmate de app de dagelijkse standen bewaart en de verwachtingen laadt.','Noch nicht genug Pegeldaten — die Linien füllen sich, während die App die Tageswerte speichert und die Vorhersagen lädt.','Pas encore assez de données — les lignes se remplissent à mesure que l’application garde les niveaux de chaque jour et charge les prévisions.'],
   play:['Play the days','Пусни дните','Rulează zilele','Napok lejátszása','Prehrať dni','Dagen afspelen','Tage abspielen','Lire les jours'],
+  wmeet:['meets the wave','среща вълната','întâlnește unda','találkozik az árhullámmal','stretne vlnu','ontmoet de golf','trifft die Welle','rencontre la vague'],
+  whr:['here {0}','тук {0}','aici {0}','itt {0}','tu {0}','hier {0}','hier {0}','ici {0}'],
+  wps:['passed','отминала','a trecut','elvonult','prešla','voorbij','vorbei','passée'],
+  wpa:['Pause','Пауза','Pauză','Szünet','Pauza','Pauze','Pause','Pause'],
   open:['Open the gauges','Отвори водомерите','Deschide posturile','Vízmércék megnyitása','Otvoriť vodočty','Peilschalen openen','Pegel öffnen','Ouvrir les échelles'],
   close:['Close','Затвори','Închide','Bezárás','Zavrieť','Sluiten','Schließen','Fermer'],
   bt:['Wave','Вълна','Undă','Árhullám','Vlna','Golf','Welle','Vague'],
@@ -21076,7 +21095,7 @@ try{TOUR.all().push({v:'wl',s:null,t:"Romanian gauges from AFDJ",d:"The Romanian
  /* ---------- on the dashboard route map ---------- */
  function geo(segs,cur,W,H){const c0=Math.max(0,Math.min(segs.length-12,(cur<0?0:cur)-3));let lk=null;const ix=segs.slice(c0,c0+12).map((n,j)=>{const r=portRkm(n.port);if(r!=null)lk=r;return {k:c0+j,r:lk==null?0:lk}});ix.sort((x,y)=>y.r-x.r||x.k-y.k);
   const RR=ix.map(x=>x.r),pts=ix.map((x,j)=>[56+j*(W-112)/(ix.length-1||1),H/2+30*Math.sin(j*.78+.5)+8*Math.sin(j*1.9)]);return {RR,pts,W,H}}
- function xy(Gm,km){const {RR,pts}=Gm;if(km>RR[0])return {x:pts[0][0],y:pts[0][1],side:-1};if(km<RR[RR.length-1])return {x:pts[pts.length-1][0],y:pts[pts.length-1][1],side:1};
+ function xy(Gm,km){if(Gm.f)return Gm.f(km);const {RR,pts}=Gm;if(km>RR[0])return {x:pts[0][0],y:pts[0][1],side:-1};if(km<RR[RR.length-1])return {x:pts[pts.length-1][0],y:pts[pts.length-1][1],side:1};
   for(let j=0;j<RR.length-1;j++){const a=RR[j],b=RR[j+1];if(km<=a&&km>=b){const k=a===b?0:(a-km)/(a-b);return {x:pts[j][0]+(pts[j+1][0]-pts[j][0])*k,y:pts[j][1]+(pts[j+1][1]-pts[j][1])*k,side:0}}}return {x:pts[0][0],y:pts[0][1],side:-1}}
  const tint=v=>v==null||Math.abs(v)<2?'rgba(255,255,255,0)':v>0?`rgba(59,140,255,${Math.min(.95,.3+Math.abs(v)/40).toFixed(2)})`:`rgba(245,185,66,${Math.min(.85,.25+Math.abs(v)/40).toFixed(2)})`;
  let GM=null,PT=null;
@@ -21093,13 +21112,59 @@ try{TOUR.all().push({v:'wl',s:null,t:"Romanian gauges from AFDJ",d:"The Romanian
    <g data-act=wvplay style="cursor:pointer"><title>${E(w('play'))}</title><circle cx="12" cy="12" r="9" fill="#3b8cff"/><path d="${playing?'M9 8v8M15 8v8':'M10 7.5l6 4.5-6 4.5z'}" fill="#fff" stroke="#fff" stroke-width="${playing?2.2:0}"/></g>
    <g data-act=wvopen style="cursor:pointer"><title>${E(w('open'))}</title><text x="27" y="16" font-size="11" font-weight="700" fill="#e8f0f8">${E(txt)}</text>${day?`<text x="${(W-10).toFixed(0)}" y="16" text-anchor="end" font-size="11" font-weight="800" fill="#9fd0ff">${E(day)}</text>`:''}</g></g>`}
  function layer(t,playing){return `<defs><linearGradient id=wvtint gradientUnits=userSpaceOnUse x1=0 y1=0 x2=${GM.W} y2=0>${stops(t)}</linearGradient><radialGradient id=wvglow><stop offset="0" stop-color="rgba(124,196,255,.75)"/><stop offset="1" stop-color="rgba(59,140,255,0)"/></radialGradient></defs>
-  <use href="#rvp" stroke="url(#wvtint)" stroke-width="20" stroke-linecap="round" opacity=".75" style="pointer-events:none"/>${crestSvg(t)}${chipSvg(t,playing)}`}
+  <use href="#${GM.pid||"rvp"}" fill="none" stroke="url(#wvtint)" stroke-width="${GM.pid?7:20}" stroke-linecap="round" stroke-linejoin="round" opacity=".75" style="pointer-events:none"/>${crestSvg(t)}${chipSvg(t,playing)}`}
  const on=()=>{try{return M.ok&&!(window.AVDATA&&AVDATA.off_wave)}catch(e){return false}};
  try{const _m=mapSVG;mapSVG=function(segs,cur,W,H){let s=_m.apply(this,arguments);try{if(on()&&s&&s.endsWith('</svg>')){GM=geo(segs,cur,W,H);s=s.slice(0,-6)+`<g id=wvg>${layer(PT==null?0:PT,PT!=null)}</g></svg>`}}catch(e){console.warn('wave map',e)}return s}}catch(e){}
- let raf=0;function paintAt(t,playing){const g=document.getElementById('wvg');if(!g||!GM)return;g.innerHTML=layer(t,playing)}
- function play(){if(raf){cancelAnimationFrame(raf);raf=0;PT=null;paintAt(0,false);return}const t0=performance.now(),A=-2,B=T1,dur=(B-A)*1000;
+ let raf=0,WP=false,PLAY=false,lastF=0;
+ function paintAt(t,playing){const g=document.getElementById('wvg');if(!g||!GM)return;g.innerHTML=GM.P?layer2(t):layer(t,playing);g.classList.toggle('on',WP&&!!GM.P);syncStrip()}
+ 
+ function playOld(){if(raf){cancelAnimationFrame(raf);clearTimeout(raf);raf=0;PT=null;paintAt(0,false);return}const t0=performance.now(),A=-2,B=T1,dur=(B-A)*1000;
   const calm=document.body.classList.contains('lite')||matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const step=now=>{const k=Math.min(1,(now-t0)/dur);PT=A+(B-A)*k;paintAt(PT,true);if(k<1&&!calm)raf=requestAnimationFrame(step);else{raf=0;setTimeout(()=>{if(!raf){PT=null;paintAt(0,false)}},calm?0:1600)}};raf=requestAnimationFrame(step)}
+  if(calm){let d=A;const tick=()=>{if(!raf)return;PT=d;paintAt(PT,true);if(d<B){d++;raf=setTimeout(tick,900)}else raf=setTimeout(()=>{raf=0;PT=null;paintAt(0,false)},1600)};raf=1;tick();return}
+  const step=now=>{const k=Math.min(1,(now-t0)/dur);PT=A+(B-A)*k;paintAt(PT,true);if(k<1)raf=requestAnimationFrame(step);else{raf=0;setTimeout(()=>{if(!raf){PT=null;paintAt(0,false)}},1600)}};raf=requestAnimationFrame(step)}
+ /* ===== WAVE2 (11.12.2026) — the wave on the real river: the river swells where the wave is ===== */
+ const fx2=n=>n.toFixed(1);
+ const calmM=()=>{try{return document.body.classList.contains('lite')||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+ function nrm(P,i){const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;let nx=dy/L,ny=-dx/L;if(ny>0){nx=-nx;ny=-ny}return [nx,ny]}
+ function pill(x,y,txt,col){const ww=Math.max(80,txt.length*6.5+22);x=Math.max(ww/2+6,Math.min(GM.W-ww/2-6,x));y=Math.max(16,Math.min(GM.H-16,y));
+  return `<g transform="translate(${fx2(x)},${fx2(y)})" data-act=wvopen style="cursor:pointer"><rect x="${fx2(-ww/2)}" y="-13" width="${fx2(ww)}" height="25" rx="12.5" fill="${col}" stroke="#fff" stroke-width="1.6"/><text text-anchor="middle" y="4.5" font-size="12" font-weight="800" fill="#fff">${E(txt)}</text></g>`}
+ function layer2(t){const P=GM.P;if(!P||P.length<2)return '';const c=crestAt(t),m=model();
+  let h=`<defs><linearGradient id=wvsw x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".5" stop-color="#7cc4ff" stop-opacity=".8"/><stop offset="1" stop-color="#3b8cff" stop-opacity=".3"/></linearGradient></defs>`;
+  if(WP)h+=`<use href="#${GM.pid}" fill="none" stroke="#5aa9ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"/>`;
+  const kA=P[0][2],kB=P[P.length-1][2],hi=Math.max(kA,kB),lo=Math.min(kA,kB),upE=kA>=kB?P[0]:P[P.length-1],dnE=kA>=kB?P[P.length-1]:P[0];
+  if(c){const sg=Math.max(25,m.v*.45),A=Math.max(4,c.A),hm=Math.min(42,10+A*.55)*(WP?1:.7);const top=[],bot=[];let pk=null,pd=1e9;
+   for(let i=0;i<P.length;i++){const [x,y,k]=P[i],dd=Math.abs(k-c.km);if(dd<pd){pd=dd;pk=i}const d=(k-c.km)/sg,f=Math.exp(-d*d);if(f<.03)continue;const hh=hm*f;top.push([x,y-hh]);bot.push([x,y])}
+   const F=a=>a.map(q=>fx2(q[0])+' '+fx2(q[1])).join('L');
+   if(top.length>1)h+=`<path d="M${F(bot)}L${F(top.slice().reverse())}Z" fill="url(#wvsw)" style="pointer-events:none"/><path d="M${F(top)}" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" style="pointer-events:none"/>`;
+   if(c.km<=hi+1&&c.km>=lo-1&&pk!=null){const [x,y]=P[pk],g=nearG(c.km);h+=pill(x,y-hm-22,`〰 +${Math.round(c.A)} cm${c.est?' *':''} · ${g?g.n:''} →`,'#3b8cff')}
+   else if(WP&&c.km>hi+1){let te=null;for(let tt=t;tt<=T1+3;tt+=.1){const q=crestAt(tt);if(q&&q.km<=hi){te=tt;break}}const g=nearG(c.km);h+=pill(upE[0]+70,upE[1]-30,`◀ 〰 +${Math.round(c.A)} cm · ${g?g.n:''}${te!=null?' · '+w('whr',dayL(te)):''}`,'#3b8cff')}
+   else if(WP&&c.km<lo-1)h+=pill(dnE[0]-60,dnE[1]-30,`〰 +${Math.round(c.A)} cm · ${w('wps')} ▶`,'#6b7b93')}
+  if(WP){if(GM.sm===undefined){try{GM.sm=summary().ship_meets}catch(e){GM.sm=null}}const sm=GM.sm;
+   if(sm&&sm.river_km<=hi&&sm.river_km>=lo){const q=GM.f(sm.river_km);h+=`<circle cx="${fx2(q.x)}" cy="${fx2(q.y)}" r="12" fill="none" stroke="#f5b942" stroke-width="2.6" stroke-dasharray="4 3" style="pointer-events:none"/>`+pill(q.x,q.y+30,`${w('wmeet')} · ${dayL(off(sm.day))}`,'#c98a12')}
+   const sk=shipKm(t);if(sk!=null&&sk<=hi&&sk>=lo){const q=GM.f(sk);h+=`<g transform="translate(${fx2(q.x)},${fx2(q.y-15)})" style="pointer-events:none"><path d="M-15 0h30l-5 10h-20z" fill="#f5b942" stroke="#fff" stroke-width="1.4"/><rect x="-8" y="-8" width="16" height="8" rx="2" fill="#fff"/></g>`}}
+  return h}
+ function syncStrip(){const sEl=document.querySelector('#p-dash .wvday');if(!sEl)return;const t=PT==null?0:PT,c=sEl.querySelector('.wvcur');if(c)c.style.left=((t-T0)/(T1-T0)*100).toFixed(2)+'%';
+  sEl.querySelectorAll('[data-wvd]').forEach(i=>i.classList.toggle('on',Math.round(t)===+i.dataset.wvd));const b=sEl.querySelector('[data-wv=pp]');if(b){b.textContent=PLAY?'❚❚':'▶';b.title=PLAY?w('wpa'):w('play')}
+  const l=sEl.querySelector('.wvdl');if(l)l.textContent=Math.abs(t)<.05?w('today'):dayL(t)}
+ function halt(){PLAY=false;if(raf){cancelAnimationFrame(raf);clearTimeout(raf);raf=0}}
+ function run(from){halt();PT=from;PLAY=true;
+  if(calmM()){const tick=()=>{if(!PLAY)return;paintAt(PT,true);if(PT>=T1-1e-6){PLAY=false;raf=0;syncStrip();return}PT=Math.min(T1,Math.floor(PT+1e-6)+1);raf=setTimeout(tick,1200)};tick();return}
+  let last=performance.now();const step=now=>{if(!PLAY)return;PT=Math.min(T1,PT+(now-last)/1600);last=now;if(now-lastF>=33||PT>=T1){lastF=now;paintAt(PT,true)}if(PT>=T1){PLAY=false;raf=0;syncStrip();return}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+ function play(){if(!GM||!GM.P)return playOld();
+  if(!WP){WP=true;PT=-2;try{render()}catch(e){}run(-2);return}
+  if(PLAY){halt();syncStrip();return}
+  run(PT!=null&&PT<T1-.01?PT:-2)}
+ function closeW(){halt();WP=false;PT=null;try{render()}catch(e){}}
+ function strip(){if(!WP)return '';let h='';for(let t=T0;t<=T1;t++){const q=dayP(t);h+=`<i data-wvd="${t}" style="left:${((t-T0)/(T1-T0)*100).toFixed(2)}%"><small>${E(q.wd)}</small><b>${q.d}</b></i>`}
+  const t=PT==null?0:PT;return `<div class=wvday><b data-wv=pp title="${E(PLAY?w('wpa'):w('play'))}">${PLAY?'❚❚':'▶'}</b><span class=wvdl>${E(Math.abs(t)<.05?w('today'):dayL(t))}</span><div class=wvdt>${h}<em class=wvcur style="left:${((t-T0)/(T1-T0)*100).toFixed(2)}%"></em></div><b data-wv=x title="${E(w('close'))}">✕</b></div>`}
+ let drag=false,dq=0;
+ const setFrom=e=>{const d=document.querySelector('#p-dash .wvdt');if(!d)return;const r=d.getBoundingClientRect();PT=T0+(T1-T0)*Math.max(0,Math.min(1,(e.clientX-r.left)/(r.width||1)));if(!dq)dq=requestAnimationFrame(()=>{dq=0;paintAt(PT,false)})};
+ document.addEventListener('pointerdown',e=>{const d=e.target.closest&&e.target.closest('#p-dash .wvdt');if(!d)return;e.preventDefault();halt();drag=true;setFrom(e)},true);
+ document.addEventListener('pointermove',e=>{if(drag)setFrom(e)},true);
+ document.addEventListener('pointerup',()=>{if(drag){drag=false;syncStrip()}},true);
+ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#p-dash [data-wv],#p-dash [data-wvd]');if(!b)return;e.stopPropagation();
+  if(b.dataset.wvd!=null){halt();PT=+b.dataset.wvd;paintAt(PT,false);return}if(b.dataset.wv==='pp')play();else closeW()},true);
+ addEventListener('keydown',e=>{if(WP&&e.key==='Escape'&&!document.getElementById('wvb')&&!document.querySelector('#ov.show')&&!(window.avSide&&avSide.isOpen()))closeW()});
  /* ---------- the board ---------- */
  function board(){const m=model(),G=m.G;let rows=G;if(G.length>14){const st=(G.length-1)/13;rows=[];for(let i=0;i<14;i++)rows.push(G[Math.round(i*st)])}
   const X=t=>((t-T0)/(T1-T0)*100);let h=`<div class=wvh><div><h3>${E(w('title'))}</h3><p>${E(w('sub'))}</p></div><button type=button class=wvx aria-label="${E(w('close'))}">×</button></div>`;
@@ -21120,7 +21185,7 @@ try{TOUR.all().push({v:'wl',s:null,t:"Romanian gauges from AFDJ",d:"The Romanian
  /* the language follows the app */
  function hdrBtn(){try{if(!on())return '';const s=summary();const h=s.crest_now?s.crest_now.height_cm:s.arrivals&&s.arrivals.length?s.arrivals[0].height_cm:null;
   return `<button class="zbtn wvpbtn" data-act=wvplay title="${E(w('play'))}"><svg viewBox="0 0 16 16"><path d="M5 3.5l8 4.5-8 4.5z"/></svg></button><button class="zbtn wvbtn" data-act=wvopen title="${E(w('open'))}"><svg viewBox="0 0 16 16"><path d="M1.5 10c2-3 3.5-3 5 0s3 3 5 0 2.5-3 3 -1"/></svg><span data-nolang>${h!=null?E(w('bt'))+' +'+h+' '+E(w('cm')):E(w('bn'))}</span></button>`}catch(e){return ''}}
- window.WAVE={btn:hdrBtn,summary,model:()=>model(),crestAt,open:openBoard,play,tool:()=>summary(),_src:f=>{SRC=f||gaugesLive;CACHE=null}};
+ window.WAVE={rlayer:g=>{try{if(!on())return '';GM=g;return `<g id=wvg class="${WP?'on':''}">${g.P?layer2(PT==null?0:PT):layer(PT==null?0:PT,PT!=null)}</g>`}catch(e){console.warn('wave rriv',e);return ''}},strip:()=>{try{return on()?strip():''}catch(e){return ''}},close:()=>closeW(),btn:hdrBtn,summary,model:()=>model(),crestAt,open:openBoard,play,tool:()=>summary(),_src:f=>{SRC=f||gaugesLive;CACHE=null}};
  try{const x={v:'dash',s:'#p-dash .wvbtn',pre:()=>{}};Object.defineProperty(x,'t',{get:()=>w('tt'),enumerable:true});Object.defineProperty(x,'d',{get:()=>w('td'),enumerable:true});const A=TOUR.all(),at=A.findIndex(z=>z.end);A.splice(at>=0?at:A.length,0,x)}catch(e){}
 })();
 </script>
@@ -22719,6 +22784,14 @@ body.lite #p-dash .map .rrsp{display:none}
 @media (prefers-reduced-motion:reduce){#p-dash .map .rrsp{display:none}}
 #p-dash .map .critbar~.jmpn{top:44px}
 </style>
+<style id=rrzcss>
+/* RRZ — zoom to the ship: the stage chip fills in 10 s; paused = it stands */
+#p-dash .rrmode .rrzgo{color:#f5b942}
+#p-dash .rrmode .rrzst{position:relative;overflow:hidden}
+#p-dash .rrmode .rrzp{position:absolute;left:0;bottom:0;height:2px;width:100%;background:currentColor;opacity:.7;transform-origin:0 0;animation:rrzp linear forwards}
+#p-dash .rrmode.rrzpa .rrzp{animation-play-state:paused}
+@keyframes rrzp{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
 <script id=rrivjs>
 /* ===== RRIV (test, 10.12.2026) — the dashboard river map draws the REAL Danube (official ENC axis), not a wavy line made from the schedule.
    Rules: the river never changes; every port sits once on its own river km with all its dates; the ship sits where it is today;
@@ -22729,10 +22802,15 @@ body.lite #p-dash .map .rrsp{display:none}
  const lg=()=>{try{return LG.cur()}catch(e){return 'en'}};
  const TX={d7:['Next 7 days','Следващите 7 дни','Următoarele 7 zile','Következő 7 nap','Ďalších 7 dní','Komende 7 dagen','Nächste 7 Tage','7 prochains jours'],
   cr:['This cruise','Този круиз','Croaziera','Ez az út','Táto plavba','Deze cruise','Diese Reise','Cette croisière'],all:['Whole Danube','Целият Дунав','Toată Dunărea','Az egész Duna','Celý Dunaj','Hele Donau','Ganze Donau','Tout le Danube'],
+  zgo:['Zoom to the ship','Към кораба','Spre navă','A hajóhoz','K lodi','Naar het schip','Zum Schiff','Vers le navire'],
+  z3:['3 days','3 дни','3 zile','3 nap','3 dni','3 dagen','3 Tage','3 jours'],z1:['1 day','1 ден','1 zi','1 nap','1 deň','1 dag','1 Tag','1 jour'],
+  zs:['The ship','Корабът','Nava','A hajó','Loď','Het schip','Das Schiff','Le navire'],
+  zpa:['Pause','Пауза','Pauză','Szünet','Pauza','Pauze','Pause','Pause'],zst:['Stop','Спри','Stop','Állj','Stop','Stop','Stopp','Arrêter'],
   off:['then {0} ({1}) — off this stretch','после {0} ({1}) — извън този участък','apoi {0} ({1}) — în afara porțiunii','utána {0} ({1}) — a szakaszon kívül','potom {0} ({1}) — mimo úseku','daarna {0} ({1}) — buiten dit stuk','danach {0} ({1}) — außerhalb','puis {0} ({1}) — hors du tronçon']};
  const w=(k,...a)=>{const r=TX[k];let s=r?(r[I8[lg()]]||r[0]):k;a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s};
  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
  let MODE='d7';try{MODE=localStorage.getItem('av_rriv')||'d7'}catch(e){}
+ let VIEW=null,LAST=null;const RZ={on:false,i:0,paused:false,left:0,t0:0,tm:0,busy:false},HOLD=10000;
  const nm=p=>String(p||'').split('/')[0].trim();
  const mon=i=>{try{return new Date(M.days[i].d+'T12:00:00Z').toLocaleDateString(LC[lg()]||'en-GB',{month:'short'})}catch(e){return ''}};
  const dnum=i=>+M.days[i].d.slice(8);
@@ -22780,10 +22858,11 @@ body.lite #p-dash .map .rrsp{display:none}
  function svgFor(W,H){if(!window.ENCAX||!M.ok)return '';let nt='';try{nt=window.JUMP&&JUMP.note?JUMP.note():''}catch(e){}const t=todayIdx(),S0=stops(t);let L=S0.list;
   const tk=(()=>{const p=String(M.days[t].port||'').split('/').map(x=>x.trim()).map(portRkm).find(x=>x!=null);return p})();
   let k1,k2;if(MODE==='all'){k1=2411;k2=0}else{const ks=L.map(s=>s.km).concat(tk!=null?[tk]:[]);if(!ks.length)return '';k1=Math.max(...ks);k2=Math.min(...ks);const pad=Math.max(25,(k1-k2)*.08);k1+=pad;k2=Math.max(0,k2-pad)}
-  const G=geo(k1,k2,MODE!=='all'),xs=G.pts.map(p=>p[0]),ys=G.pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const G=geo(k1,k2,MODE!=='all'),VP=VIEW&&MODE==='d7'?G.pts.filter(p=>p[2]<=VIEW.k1&&p[2]>=VIEW.k2):G.pts,VQ=VP.length>1?VP:G.pts,xs=VQ.map(p=>p[0]),ys=VQ.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   const crOn=typeof CRIT!=='undefined'&&CRIT.on,PX=36,PT=34+(nt?30:0)+(crOn?30:0),PB=40,sc=Math.min((W-2*PX)/((x1-x0)||1),(H-PT-PB)/((y1-y0)||1)),ox=(W-(x1-x0)*sc)/2-x0*sc,oy=PT+((H-PT-PB)-(y1-y0)*sc)/2-y0*sc;
   const X=p=>[ox+p[0]*sc,oy+p[1]*sc];let d='';G.pts.forEach((p,i)=>{const [x,y]=X(p);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)});
   const at=km=>{const ll=ENCAX.at(km);return X(G.rot(ll))};
+  LAST={W,H,PX,PT,PB,box:(a,b)=>{const q=G.pts.filter(p=>p[2]<=a&&p[2]>=b).map(X).concat([at(a),at(b)]);return [Math.min(...q.map(v=>v[0])),Math.min(...q.map(v=>v[1])),Math.max(...q.map(v=>v[0])),Math.max(...q.map(v=>v[1]))]}};
   let s=`<svg width=${W} height=${H} class=rrv><defs><filter id=rrgl><feGaussianBlur stdDeviation=3.5 /></filter><path id=rrp d="${d}" /></defs>`;
   /* colour by water: between two following stops the same status as on the old map (good · getting shallow · too low · high · dam) */
   const RC={good:'#3e9d68',shallow:'#e39a38',low:'#d65a52',high:'#8a52d0',dam:'#35a3ad'};
@@ -22793,16 +22872,16 @@ body.lite #p-dash .map .rrsp{display:none}
   let GA=[];try{GA=(typeof wlDan==='function'?wlDan():[]).filter(g=>g.rkm!=null&&g.rkm<=k1&&g.rkm>=k2).map(g=>{let li=null;try{li=levelInfo(g)}catch(e){}return {km:+g.rkm,k:li&&li.k}}).filter(g=>RC[g.k]).sort((a,b)=>b.km-a.km)}catch(e){}
   if(CR)GA=[];
   GA.forEach((g,j)=>{const hi=j?(GA[j-1].km+g.km)/2:Math.min(k1,g.km+60),lo=j<GA.length-1?(g.km+GA[j+1].km)/2:Math.max(k2,g.km-60);const q=sub(hi,lo);if(!q)return;const c=RC[g.k];
-   colr+=`<path d="${q}" stroke="${c}" stroke-width=14 opacity=.5 fill=none filter=url(#rrgl) stroke-linecap=butt stroke-linejoin=round /><path d="${q}" stroke="${c}" stroke-width=6 fill=none stroke-linecap=butt stroke-linejoin=round />`});
+   colr+=`<path d="${q}" stroke="${c}" stroke-width=9 opacity=.3 fill=none stroke-linecap=butt stroke-linejoin=round /><path d="${q}" stroke="${c}" stroke-width=6 fill=none stroke-linecap=butt stroke-linejoin=round />`});
   /* 2) no gauge data: the stop-by-stop status as on the old map */
   const SL=(GA.length||CR)?[]:L.slice().sort((a,b)=>b.km-a.km);if(CR)colr=CR.river;
   for(let j=0;j<SL.length-1;j++){let st='';try{st=segStatus(nm(SL[j].names[0]),nm(SL[j+1].names[0]))||''}catch(e){}const c=RC[st];if(!c)continue;const q=sub(SL[j].km,SL[j+1].km);if(!q)continue;
-   colr+=`<path d="${q}" stroke="${c}" stroke-width=14 opacity=.5 fill=none filter=url(#rrgl) stroke-linecap=round stroke-linejoin=round /><path d="${q}" stroke="${c}" stroke-width=6 fill=none stroke-linecap=round stroke-linejoin=round />`}
-  s+=`<path d="${d}" stroke="#3b8cff" stroke-width=40 opacity=.12 fill=none stroke-linecap=round stroke-linejoin=round /><path d="${d}" stroke="#3b8cff" stroke-width=14 opacity=.45 fill=none filter=url(#rrgl) stroke-linecap=round stroke-linejoin=round /><path d="${d}" stroke="#4d9bff" stroke-width=6 fill=none stroke-linecap=round stroke-linejoin=round />`+colr+`<path class=flow d="${d}" stroke="#fff" stroke-width=1.3 stroke-dasharray="2 10" opacity=.75 fill=none />`;
+   colr+=`<path d="${q}" stroke="${c}" stroke-width=9 opacity=.3 fill=none stroke-linecap=round stroke-linejoin=round /><path d="${q}" stroke="${c}" stroke-width=6 fill=none stroke-linecap=round stroke-linejoin=round />`}
+  s+=`<path d="${d}" stroke="#4d9bff" stroke-width=6 fill=none stroke-linecap=round stroke-linejoin=round />`+colr+`<path class=flow d="${d}" stroke="#fff" stroke-width=1.3 stroke-dasharray="2 10" opacity=.75 fill=none />`;
   /* light life on the water, as before: the dashes drift and a few white sparks travel downstream */
   const dur=Math.max(9,Math.min(22,G.pts.length/18));for(let k=0;k<7;k++)s+=`<circle class=rrsp r=2.3 fill="#fff" opacity=".85"><animateMotion dur="${dur.toFixed(1)}s" begin="-${(k*dur/7).toFixed(2)}s" repeatCount=indefinite><mpath href="#rrp" /></animateMotion></circle>`;
   /* km ticks every 50 / 100 km */
-  const step=(k1-k2)>600?100:(k1-k2)>200?50:10;for(let k=Math.ceil(k2/step)*step;k<=k1;k+=step){const [x,y]=at(k);s+=`<circle cx=${x.toFixed(1)} cy=${y.toFixed(1)} r=1.6 fill="var(--mut)" opacity=.7 /><text x=${x.toFixed(1)} y=${(y+16).toFixed(1)} text-anchor=middle font-size=8 fill="var(--mut)" opacity=.7>${k}</text>`}
+  const vk1=VIEW&&MODE==='d7'?Math.min(k1,VIEW.k1):k1,vk2=VIEW&&MODE==='d7'?Math.max(k2,VIEW.k2):k2,vs=vk1-vk2,step=vs>600?100:vs>200?50:vs>40?10:vs>12?2:1;for(let k=Math.ceil(vk2/step)*step;k<=vk1;k+=step){const [x,y]=at(k);s+=`<circle cx=${x.toFixed(1)} cy=${y.toFixed(1)} r=1.6 fill="var(--mut)" opacity=.7 /><text x=${x.toFixed(1)} y=${(y+16).toFixed(1)} text-anchor=middle font-size=8 fill="var(--mut)" opacity=.7>${k}</text>`}
   const PS=portSegs(),segOf=i=>PS.findIndex(p=>i>=p.a&&i<=p.b);
   L.sort((a,b)=>b.km-a.km).forEach((st,j)=>{const [x,y]=at(st.km),fut=st.days.some(i=>i>=t),now=st.days.includes(t),next=!now&&st.days.find(i=>i>t),up=j%2===0;
    const ty=up?y-20:y+28,col=now?'#f5b942':fut?'var(--tx)':'var(--mut)',op=fut||now?1:.55;
@@ -22813,13 +22892,44 @@ body.lite #p-dash .map .rrsp{display:none}
    if(now)s+=`<g transform="translate(${x.toFixed(1)},${(y-36).toFixed(1)})"><path d="M-13 0h26l-4 9h-18z" fill="#f5b942"/><rect x=-7 y=-7 width=14 height=7 rx=2 fill="#fff"/></g>`});
   if(tk!=null&&!L.some(st=>st.days.includes(t))){const [x,y]=at(tk);s+=`<g transform="translate(${x.toFixed(1)},${(y-14).toFixed(1)})"><path d="M-13 0h26l-4 9h-18z" fill="#f5b942"/></g>`}
   if(CR)s+=CR.marks;
+  try{if(window.WAVE&&WAVE.rlayer)s+=WAVE.rlayer({W,H,pid:'rrp',P:G.pts.map(p=>{const q=X(p);return [q[0],q[1],p[2]]}),f:km=>{const c=Math.max(k2,Math.min(k1,km)),[x,y]=at(c);return {x,y,side:km>k1+.5?-1:km<k2-.5?1:0}}})}catch(e){}
   s+='</svg>';
   const off=S0.after?`<div class=rroff data-day="${S0.after.i}">→ ${E(w('off',S0.after.p,dates([S0.after.i])))}</div>`:'';
-  const modes=`<div class=rrmode>${[['d7','d7'],['cr','cr'],['all','all']].map(([k,t2])=>`<b class="${MODE===k?'on':''}" data-rrm=${k}>${E(w(t2))}</b>`).join('')}</div>`;
-  return nt+modes+off+s}
+  const ZL=['d7','z3','z1','zs'];
+  const modes=RZ.on?`<div class="rrmode rrzon${RZ.paused?' rrzpa':''}"><b data-rrz=pp title="${E(w('zpa'))}">${RZ.paused?'▶':'❚❚'}</b><b class="on rrzst">${E(w(ZL[RZ.i]))}<i class=rrzp style="animation-duration:${HOLD}ms"></i></b><b data-rrz=x title="${E(w('zst'))}">✕</b></div>`
+   :`<div class=rrmode>${[['d7','d7'],['cr','cr'],['all','all']].map(([k,t2])=>`<b class="${MODE===k?'on':''}" data-rrm=${k}>${E(w(t2))}</b>`).join('')}<b class=rrzgo data-rrz=go>▶ ${E(w('zgo'))}</b></div>`;
+  let wst='';try{wst=window.WAVE&&WAVE.strip?WAVE.strip():''}catch(e){}
+  return nt+modes+off+wst+s}
  try{const _ms=mapSVG;mapSVG=function(segs,cur,W,H){try{const r=svgFor(W,H);if(r)return r}catch(e){console.warn('rriv',e)}return _ms.apply(this,arguments)}}catch(e){}
- document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rrm]');if(!b)return;e.stopPropagation();MODE=b.dataset.rrm;try{localStorage.setItem('av_rriv',MODE)}catch(x){}try{render()}catch(x){}},true);
- window.RRIV={svgFor,stops};
+ /* ===== RRZ — zoom to the ship: 7 days → 3 days → 1 day → the ship, HOLD on each stage, pause / stop.
+    Between stages only the drawn map is enlarged by the graphics card (one transform, nothing redrawn per frame),
+    then it is drawn once, sharp, for the new stage. ===== */
+ const skip=p=>/cruise|passing|winter|training|lay-?up/i.test(p);
+ function kmsOf(n){const t=todayIdx(),D=M.days,ks=[];for(let i=t;i<=Math.min(D.length-1,t+n);i++)String(D[i].port||'').split('/').forEach(p=>{p=p.trim();if(!p||skip(p))return;const k=portRkm(p);if(k!=null)ks.push(k)});return ks}
+ function shipKm(){try{const t=todayIdx(),k=String(M.days[t].port||'').split('/').map(x=>x.trim()).filter(x=>x&&!skip(x)).map(portRkm).find(x=>x!=null);if(k!=null)return k}catch(e){}const a=kmsOf(1);return a.length?a[0]:null}
+ function viewOf(i){const s=shipKm();if(s==null)return null;if(i===3)return {k1:s+6,k2:s-6};
+  const ks=kmsOf(i===1?3:1).concat([s]);let hi=Math.max(...ks),lo=Math.min(...ks);const mn=i===1?70:30;if(hi-lo<mn){const c=(hi+lo)/2;hi=c+mn/2;lo=c-mn/2}const pad=(hi-lo)*.08;return {k1:hi+pad,k2:Math.max(0,lo-pad)}}
+ const zsvg=()=>document.querySelector('#p-dash svg.rrv');
+ function arm(){clearTimeout(RZ.tm);RZ.left=HOLD;RZ.t0=Date.now();if(!RZ.paused)RZ.tm=setTimeout(next,HOLD)}
+ function next(){if(!RZ.on)return;if(S.view!=='dash'){zstop();return}if(RZ.i<3)zgo(RZ.i+1);else zstop()}
+ function zgo(i){const v=viewOf(i),svg=zsvg(),P=LAST;if(!v||!svg||!P){zstop();return}
+  const [x0,y0,x1,y1]=P.box(v.k1,v.k2),bw=Math.max(x1-x0,20),bh=Math.max(y1-y0,20),sc=Math.min((P.W-2*P.PX)/bw,(P.H-P.PT-P.PB)/bh),
+   tx=(P.W-bw*sc)/2-x0*sc,ty=P.PT+((P.H-P.PT-P.PB)-bh*sc)/2-y0*sc;
+  RZ.busy=true;try{svg.pauseAnimations()}catch(e){}try{svg.parentElement.style.overflow='hidden'}catch(e){}svg.style.transformOrigin='0 0';svg.style.willChange='transform';
+  const fin=()=>{if(!RZ.on)return;VIEW=v;RZ.i=i;RZ.busy=false;try{render()}catch(e){}const n=zsvg();if(n&&n.animate)n.animate([{opacity:.6},{opacity:1}],{duration:260,easing:'ease-out'});arm()};
+  if(!svg.animate||document.body.classList.contains('lite')){fin();return}
+  const an=svg.animate([{transform:'none'},{transform:`translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${sc.toFixed(4)})`}],{duration:1700,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
+  let ok=0;const end=()=>{if(ok++)return;fin()};an.onfinish=end;an.oncancel=end}
+ function zstart(){if(!M.ok)return;MODE='d7';VIEW=null;RZ.on=true;RZ.i=0;RZ.paused=false;try{render()}catch(e){}arm()}
+ function zstop(){clearTimeout(RZ.tm);const was=RZ.on;RZ.on=false;RZ.busy=false;VIEW=null;if(was)try{render()}catch(e){}}
+ function zpause(){RZ.paused=!RZ.paused;if(RZ.paused){clearTimeout(RZ.tm);RZ.left=Math.max(0,RZ.left-(Date.now()-RZ.t0))}else if(!RZ.busy){RZ.t0=Date.now();RZ.tm=setTimeout(next,RZ.left)}
+  document.querySelectorAll('#p-dash .rrmode.rrzon').forEach(m=>{m.classList.toggle('rrzpa',RZ.paused);const b=m.querySelector('[data-rrz=pp]');if(b)b.textContent=RZ.paused?'▶':'❚❚'})}
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rrz]');if(!b)return;e.stopPropagation();const k=b.dataset.rrz;if(k==='go')zstart();else if(k==='pp')zpause();else zstop()},true);
+ document.addEventListener('keydown',e=>{if(RZ.on&&e.key==='Escape'&&S.view==='dash'&&!document.querySelector('#ov.show')&&!(window.avSide&&avSide.isOpen()))zstop()});
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rrm]');if(!b)return;e.stopPropagation();if(RZ.on){clearTimeout(RZ.tm);RZ.on=false;VIEW=null}MODE=b.dataset.rrm;try{localStorage.setItem('av_rriv',MODE)}catch(x){}try{render()}catch(x){}},true);
+ try{TOUR.all().push({v:'dash',s:'#p-dash .wvpbtn',t:'The wave on the river',d:'▶ next to the wave button shows the wave on the river map: the river swells where the wave is and the swell travels down the river day by day; its label gives the height and the nearest gauge. Everything else fades so you see only the river, the wave and the ship moving with the schedule; a dashed ring marks where the ship meets the wave. The day strip under the map plays and pauses, and you can click a day or drag along it. ✕ or Esc closes it.'})}catch(e){}
+ window.RRIV={svgFor,stops,zoom:{start:zstart,stop:zstop,pause:zpause,state:()=>({on:RZ.on,i:RZ.i,paused:RZ.paused})}};
+ try{TOUR.all().push({v:'dash',s:'#p-dash [data-rrz=go]',t:'Zoom to the ship',d:'“Zoom to the ship” under the river map flies in from the next 7 days to 3 days, then to 1 day and finally to where the ship is now. Each stage stays for 10 seconds; ❚❚ pauses it, ▶ goes on, ✕ (or Esc) goes back to the usual map. Choosing 7 days, This cruise or Whole Danube also stops it.'})}catch(e){}
 })();
 </script>
 <script id=flxjs>
