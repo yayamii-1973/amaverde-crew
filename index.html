@@ -3550,6 +3550,17 @@ body.lite #st .page.smg{transition:none}
 .chips .chal [data-go]{cursor:pointer}
 .chips .chal [data-go]:hover{text-decoration:underline;text-underline-offset:2px}
 </style>
+<style id=owaiscss>
+/* OWAIS 12.12.2026 — Fleet info panel: ships around on AIS */
+.flnear .flow{display:flex;flex-direction:column;gap:5px;margin-top:2px}
+.flnear .flow>div{display:grid;grid-template-columns:10px 1fr auto;align-items:center;gap:7px;font-size:12px}
+.flnear .flow i{width:7px;height:7px;border-radius:50%;background:var(--mut);opacity:.7}
+.flnear .flow i.mv{background:#2dd4bf;opacity:1}
+.flnear .flow b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flnear .flow span{color:var(--mut);font-size:11px;white-space:nowrap}
+.flnear .flowz{opacity:.75}
+.flnear .flowa{opacity:.55;font-size:10px;margin-top:4px}
+</style>
 </head><body>
 <div id=avsplash style="position:fixed;inset:0;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0b1d3d;color:#cfe3ff;font:600 15px/1.3 Inter,system-ui,-apple-system,'Segoe UI',sans-serif"><svg width=56 height=56 viewBox="0 0 24 24" fill=none stroke="#2fe0c8" stroke-width=2 stroke-linecap=round><path d="M2 8c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/><path d="M2 14c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/></svg><b style="font-size:20px;letter-spacing:.02em">AmaVerde Crew</b><span id=avsplt style="opacity:.75;font-weight:500">Loading…</span><i style="display:block;width:160px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#2fe0c8,transparent) 0 0/60px 100% no-repeat,rgba(255,255,255,.12);animation:avspl 1.1s linear infinite"></i><style>@keyframes avspl{to{background-position:160px 0,0 0}}</style></div>
 <script>try{var avL=(localStorage.getItem('av_lang')||'').slice(0,2),avT={bg:'Зарежда се…',ro:'Se încarcă…',hu:'Betöltés…',sk:'Načítava sa…',nl:'Laden…',de:'Wird geladen…',fr:'Chargement…'};if(avT[avL])document.getElementById('avsplt').textContent=avT[avL]}catch(e){}</script>
@@ -4765,6 +4776,11 @@ D.push(["Open the app's link in Chrome or Edge on a computer, or in Chrome / Sam
 D.push(["Install the app / check for updates", "Инсталирай приложението / провери за обновление", "Instalează aplicația / caută actualizări", "Alkalmazás telepítése / frissítések keresése", "Nainštalovať aplikáciu / skontrolovať aktualizácie", "App installeren / controleren op updates", "App installieren / nach Updates suchen", "Installer l'application / rechercher des mises à jour"]);
 D.push(["Open a crew member's card and tap the camera next to Calendar, Profile and Contacts: Take a photo opens the camera, From the gallery picks a picture. The photo is saved under the person's name, like Files → Photos (the administrator can do this).", "Отворете картата на член на екипажа и докоснете камерата до Календар, Профил и Контакти: „Снимай“ отваря камерата, „От галерията“ избира снимка. Снимката се записва под името на човека, както от Файлове → Снимки (може администраторът).", "Deschideți cardul unui membru al echipajului și atingeți camera de lângă Calendar, Profil și Contacte: Fă o fotografie deschide camera, Din galerie alege o imagine. Fotografia se salvează sub numele persoanei, ca la Fișiere → Fotografii (o poate face administratorul).", "Nyissa meg egy legénységi tag kártyáját, és koppintson a kamerára a Naptár, Profil és Kapcsolatok mellett: a Fénykép készítése megnyitja a kamerát, A galériából képet választ. A fotó a személy nevén mentődik, mint a Fájlok → Fotók esetén (az adminisztrátor teheti meg).", "Otvorte kartu člena posádky a ťuknite na fotoaparát vedľa Kalendára, Profilu a Kontaktov: Odfotiť otvorí fotoaparát, Z galérie vyberie obrázok. Fotka sa uloží pod menom osoby, ako v Súbory → Fotky (môže to správca).", "Open de kaart van een bemanningslid en tik op de camera naast Agenda, Profiel en Contacten: Foto maken opent de camera, Uit de galerij kiest een afbeelding. De foto wordt onder de naam van de persoon bewaard, zoals bij Bestanden → Foto's (de beheerder kan dit).", "Öffnen Sie die Karte eines Crewmitglieds und tippen Sie auf die Kamera neben Kalender, Profil und Kontakte: Foto aufnehmen öffnet die Kamera, Aus der Galerie wählt ein Bild. Das Foto wird unter dem Namen der Person gespeichert, wie bei Dateien → Fotos (der Administrator kann das).", "Ouvrez la carte d'un membre d'équipage et touchez l'appareil photo à côté de Calendrier, Profil et Contacts : Prendre une photo ouvre l'appareil, Depuis la galerie choisit une image. La photo est enregistrée sous le nom de la personne, comme Fichiers → Photos (l'administrateur peut le faire)."]);
 
+ D.push(["Ships around · AIS", "Кораби наоколо · AIS", "Nave în jur · AIS", "Hajók a közelben · AIS", "Lode v okolí · AIS", "Schepen in de buurt · AIS", "Schiffe in der Nähe · AIS", "Navires autour · AIS"]);
+ D.push(["Looking for ships around…", "Търся кораби наоколо…", "Caut nave în jur…", "Hajókat keresek a közelben…", "Hľadám lode v okolí…", "Zoekt schepen in de buurt…", "Suche Schiffe in der Nähe…", "Recherche des navires autour…"]);
+ D.push(["No AIS ships heard within 20 km", "Няма чути AIS кораби в радиус 20 км", "Nicio navă AIS auzită pe o rază de 20 km", "20 km-en belül nem hallatszik AIS-hajó", "V okruhu 20 km nie je počuť žiadnu loď AIS", "Geen AIS-schepen gehoord binnen 20 km", "Keine AIS-Schiffe im Umkreis von 20 km empfangen", "Aucun navire AIS entendu dans un rayon de 20 km"]);
+ D.push(["Open Waters has no receiver near here, or nobody is sailing.", "Open Waters няма приемник наблизо или никой не плава.", "Open Waters nu are receptor în apropiere sau nu navighează nimeni.", "Az Open Watersnek nincs vevője a közelben, vagy senki sem hajózik.", "Open Waters tu nemá prijímač alebo nikto nepláva.", "Open Waters heeft hier geen ontvanger in de buurt, of er vaart niemand.", "Open Waters hat hier keinen Empfänger in der Nähe, oder niemand fährt.", "Open Waters n’a pas de récepteur à proximité, ou personne ne navigue."]);
+ D.push(["Open Waters AIS is not reachable right now.", "Open Waters AIS не отговаря в момента.", "Open Waters AIS nu răspunde acum.", "Az Open Waters AIS most nem érhető el.", "Open Waters AIS teraz nie je dostupný.", "Open Waters AIS is nu niet bereikbaar.", "Open Waters AIS ist gerade nicht erreichbar.", "Open Waters AIS est injoignable pour le moment."]);
  const MA={bg:'Яну,Фев,Мар,Апр,Май,Юни,Юли,Авг,Сеп,Окт,Ное,Дек',ro:'ian,feb,mar,apr,mai,iun,iul,aug,sep,oct,nov,dec',hu:'jan,febr,márc,ápr,máj,jún,júl,aug,szept,okt,nov,dec',sk:'jan,feb,mar,apr,máj,jún,júl,aug,sep,okt,nov,dec',nl:'jan,feb,mrt,apr,mei,jun,jul,aug,sep,okt,nov,dec',de:'Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez',fr:'janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc.'};
  const MF={bg:'януари,февруари,март,април,май,юни,юли,август,септември,октомври,ноември,декември',ro:'ianuarie,februarie,martie,aprilie,mai,iunie,iulie,august,septembrie,octombrie,noiembrie,decembrie',hu:'január,február,március,április,május,június,július,augusztus,szeptember,október,november,december',sk:'január,február,marec,apríl,máj,jún,júl,august,september,október,november,december',nl:'januari,februari,maart,april,mei,juni,juli,augustus,september,oktober,november,december',de:'Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember',fr:'janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre'};
  const WA={bg:'Пн,Вт,Ср,Чт,Пт,Сб,Нд',ro:'Lu,Ma,Mi,Jo,Vi,Sâ,Du',hu:'H,K,Sze,Cs,P,Szo,V',sk:'Po,Ut,St,Št,Pi,So,Ne',nl:'Ma,Di,Wo,Do,Vr,Za,Zo',de:'Mo,Di,Mi,Do,Fr,Sa,So',fr:'Lu,Ma,Me,Je,Ve,Sa,Di'};
@@ -10874,6 +10890,30 @@ const AIS_DEF='http://shipsama.esbv.eu/locations_json.php';
 function flAisCfg(){let c={},raw=null;try{raw=localStorage.getItem('av_ais');c=JSON.parse(raw||'{}')||{}}catch(e){}if(!c.off&&!c.url)c.url=AIS_DEF;c.mmsi=c.mmsi||{};c.mt=c.mt||{};return c}
 /* MMSI numbers of the AmaWaterways ships, found from public ship lists; the AIS box can override each one */
 const FLMM={amaverde:'269057357',amakristina:'269057583',amalea:'269057631',amastella:'269057543',amamora:'269057692',amasiena:'269057727',amamagna:'269057657',amalucia:'269057755',amasofia:'269057135',amabella:'269057324',amadolce:'269057293',amalyra:'269057292',amacello:'269057267',amadante:'269057266',amadagio:'211498130',amasintra:'263442588',amadouro:'263752970',amamagdalena:'730076239',amamelodia:'730078353'};
+/* ===== OWAIS (12.12.2026) — Open Waters AIS (openwaters.io): free for personal use, no key, straight from the browser.
+   aisstream.io closes on 31.12.2026. Data: Open Waters AIS network (AISHub and volunteer receivers) — attribution shown where used. ===== */
+const OWAIS=(()=>{const B='https://ais.openwaters.io/v1/vessels',FRESH=30*6e4;
+ const off=()=>{try{return !!flAisCfg().off}catch(e){return false}};
+ async function J(u){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(u,{cache:'no-store',signal:ctl.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(to)}}
+ const pos=f=>{if(!f||!f.geometry||!f.geometry.coordinates)return null;const q=f.properties||{},c=f.geometry.coordinates,t=Date.parse(q.seen||'');
+  return {mmsi:String(q.mmsi||f.id||''),name:q.name||'',lat:+c[1],lon:+c[0],sog:q.sog!=null?+q.sog:null,cog:q.cog!=null?+q.cog:null,t:isFinite(t)?t:0,type:q.type,kind:q.kind,dest:q.destination||'',near:q.near||''}};
+ const fresh=o=>!!(o&&isFinite(o.lat)&&isFinite(o.lon)&&(o.lat||o.lon)&&o.t&&Date.now()-o.t<FRESH);
+ const mmFor=name=>{try{return FLMM[String(name||'').toLowerCase().replace(/[^a-z0-9]/g,'')]||''}catch(e){return ''}};
+ async function one(mm){if(off()||!mm)return null;try{return pos(await J(B+'/'+encodeURIComponent(mm)))}catch(e){return null}}
+ async function many(list){if(off()||!list.length)return {};const out={};
+  for(let i=0;i<list.length;i+=10){try{const j=await J(B+'?mmsi='+list.slice(i,i+10).join(',')+'&max_age=30');(j.features||[]).forEach(f=>{const o=pos(f);if(o)out[o.mmsi]=o})}catch(e){}}return out}
+ /* vessels heard around a point (about km kilometres); own ship left out */
+ const NEAR={};
+ async function around(lat,lon,km,me){if(off())return null;const dl=km/110.6,dg=km/(111.3*Math.cos(lat*Math.PI/180)),bb=[lat-dl,lon-dg,lat+dl,lon+dg].map(v=>v.toFixed(4)).join(',');
+  const j=await J(B+'?bbox='+bb+'&max_age=30');const kx=111.32*Math.cos(lat*Math.PI/180),ky=110.57;
+  return (j.features||[]).map(pos).filter(o=>o&&o.mmsi!==String(me||'')&&isFinite(o.lat)).map(o=>{o.km=Math.hypot((o.lon-lon)*kx,(o.lat-lat)*ky);return o}).filter(o=>o.km<=km*1.05).sort((a,b)=>a.km-b.km)}
+ /* cached per ship, refreshed at most every 2 minutes; cb runs when new data came */
+ function near(id,lat,lon,me,cb){const k=id+'',c=NEAR[k],now=Date.now();
+  if((!c||now-c.t>120000||Math.abs(c.la-lat)+Math.abs(c.lo-lon)>.02)&&!(c&&c.busy)){const o=NEAR[k]=Object.assign(c||{},{busy:1,la:lat,lo:lon});
+   around(lat,lon,20,me).then(l=>{o.list=l;o.err=0}).catch(()=>{o.err=1}).finally(()=>{o.busy=0;o.t=Date.now();try{cb&&cb()}catch(e){}})}
+  return NEAR[k]}
+ return {one,many,around,near,fresh,mmFor,off,src:'Open Waters AIS · AISHub'}})();
+window.OWAIS=OWAIS;
 function flMm(s){const c=flAisCfg(),v=String((c.mmsi||{})[s.id]||'').trim();if(v)return v;return FLMM[String(s.name||'').toLowerCase().replace(/[^a-z0-9]/g,'')]||''}
 const FLLV='<svg viewBox="0 0 16 16"><circle cx=8 cy=8 r=2 /><path d="M4.2 4.2a5.4 5.4 0 000 7.6M11.8 4.2a5.4 5.4 0 010 7.6"/></svg>';
 function flLiveHtml(W,H){if(!FL.live)return '';const s=FL.snaps.find(x=>x.id===FL.live);if(!s)return '';
@@ -10899,7 +10939,11 @@ async function flAisPoll(){const c=flAisCfg();if(!c.url){FL.ais={};FL.aisSt='';i
   FL.ais=ais;FL.aisSt=Object.keys(ais).length+' of '+ids.length+' ships live · '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}
  catch(e){FL.aisSt='AIS not reachable: '+(e.message||e)}
  if(S.view==='fleet')renderFleet()}
-setInterval(()=>{try{if(S.view==='fleet'&&!document.hidden&&flAisCfg().url)flAisPoll()}catch(e){}},60000);
+/* OWAIS: after every poll, ships heard on AIS in the last 30 min get their real AIS position */
+{const _p=flAisPoll;flAisPoll=async function(){const r=await _p.apply(this,arguments);try{if(!OWAIS.off()){const ids=FL.snaps.map(x=>[x.id,flMm(x)]).filter(x=>x[1]);const got=await OWAIS.many(ids.map(x=>x[1]));let n=0;
+  ids.forEach(([id,mm])=>{const o=got[mm];if(OWAIS.fresh(o)){FL.ais[id]={lat:o.lat,lon:o.lon,sog:o.sog||0,t:o.t,src:'ow'};n++}});
+  if(n)FL.aisSt=(FL.aisSt?FL.aisSt+' · ':'')+n+' on AIS (Open Waters)';if(n&&S.view==='fleet')renderFleet()}}catch(e){}return r}}
+setInterval(()=>{try{if(S.view==='fleet'&&!document.hidden&&(flAisCfg().url||!flAisCfg().off))flAisPoll()}catch(e){}},60000);
 function flPos(s){const a=FL.ais[s.id];if(a)return {la:a.lat,lo:a.lon,live:1};const p=s.port&&PXY[pkey(s.port)];return p?{la:p[0],lo:p[1],live:0}:null}
 function flRkm(port){try{const k=pkey(port),r=window.DMG.regFor(k);if(!r)return null;const t=r.TW.find(t=>pkey(t[0])===k);return t&&t[3]!=null?Math.round(t[3]):null}catch(e){return null}}
 const FLAB=['CPT','2CPT','OFF','ENG','2ENG','HELM','SLR','TRN'];
@@ -11166,6 +11210,14 @@ function flMini(s){const p=s._p,a=FL.ais[s.id],c=s._c||'#3b8cff';
  const ship=sp?`<circle class=pu cx="${X(sp)}" cy="${Y(sp)}" r="5" fill="${c}"/><circle cx="${X(sp)}" cy="${Y(sp)}" r="5.5" fill="${c}" stroke="#fff" stroke-width="2"/>`:'';
  const live=p&&p.live;
  return `<div class=flmt data-fl="live:${s.id}" style="--fc:${c}" title="Open the live map of ${esc(s.name)}"><svg class=mm viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${line(done)}${line(ahead,1)}${dots}${labs}${ship}</svg><div class=mt1><span class="fltag ${live?'ais':'sch'}">${live?'LIVE AIS':'SCHEDULE'}</span></div><div class=mt2>${FLLV}<div><b>${esc(s.port||'—')}</b></div><span>Live map ›</span></div></div>`}
+/* OWAIS: vessels heard on AIS around the selected ship (Open Waters, ~20 km) */
+function flNear(s){const p=s._p;if(!p||!window.OWAIS||OWAIS.off())return '';const me=flMm(s);
+ const c=OWAIS.near(s.id,p.la,p.lo,me,()=>{try{if(S.view==='fleet'&&FL.sel===s.id&&!document.querySelector('#p-fleet input:focus'))renderFleet()}catch(e){}});
+ let b;if(!c.list&&!c.err)b='<small>Looking for ships around…</small>';
+ else if(c.err&&!c.list)b='<small>Open Waters AIS is not reachable right now.</small>';
+ else if(!c.list.length)b='<small>No AIS ships heard within 20 km</small><small class=flowz>Open Waters has no receiver near here, or nobody is sailing.</small>';
+ else b=`<div class=flow>${c.list.slice(0,6).map(o=>{const ag=Math.max(0,Math.round((Date.now()-o.t)/6e4));return `<div><i class="${o.sog>0.5?'mv':''}"></i><b data-nolang>${esc(o.name||('MMSI '+o.mmsi))}</b><span data-nolang>${o.km.toFixed(1)} km${o.sog!=null?' · '+o.sog.toFixed(1)+' kn':''} · ${ag} min</span></div>`}).join('')}</div>${c.list.length>6?`<small data-nolang>+${c.list.length-6}</small>`:''}`;
+ return `<section class=flnear><h5>Ships around · AIS</h5>${b}<small class=flowa data-nolang>${esc(OWAIS.src)}</small></section>`}
 function flInfo(ss){if(FL.tab!=='map'||!FL.sel)return '';const s=ss.find(x=>x.id===FL.sel);if(!s)return '';const c=s._c||'#3b8cff',p=s._p,rk=flRkm(s.port),a=FL.ais[s.id];
  const posH=p?`<b>${esc(s.port||'—')}</b>${rk!=null?` <em>km ${rk}</em>`:''}<small>${p.live?`Live AIS · ${new Date(a.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}${a.sog?` · ${a.sog.toFixed(1)} kn`:''}`:'By the ship schedule (planned position)'}</small>`:'<small>No position — no schedule for this ship yet</small>';
  const pts=s.ports||[];let now=-1;pts.forEach((q,i)=>{if(q.off<=0)now=i});
@@ -11181,6 +11233,7 @@ function flInfo(ss){if(FL.tab!=='map'||!FL.sel)return '';const s=ss.find(x=>x.id
  <section><h5>Position now</h5>${posH}${wxH}${wlH}</section>
  <section><h5>Cruise${s.note?' · '+esc(s.note):''}</h5>${legs}</section>
  <section><h5>Live map</h5>${flMini(s)}</section>
+ ${flNear(s)}
  <section><h5>On board · ${s.onN||0}/${s.need||8}</h5>${crewH}</section>
  <section><h5>Next crew change</h5>${chH}</section>
  ${al.length?`<section><h5>Needs attention</h5>${al.join('')}</section>`:''}</div>
@@ -16604,7 +16657,7 @@ const POS=(()=>{
    for(let i=0;i<LL.length;i+=4){const dx=(LL[i][0]-lo)*kx,dy=(LL[i][1]-la)*ky,d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i}}
    if(bi<0)return null;const a=Math.max(0,bi-4),b=Math.min(LL.length-1,bi+4);for(let i=a;i<=b;i++){const dx=(LL[i][0]-lo)*kx,dy=(LL[i][1]-la)*ky,d=dx*dx+dy*dy;if(d<bd){bd=d;bi=i}}
    return {rk:ENCAX.kmAt(bi),d:Math.sqrt(bd)}}catch(e){return null}}
- function fix(la,lo,acc,src){if(!isFinite(la)||!isFinite(lo))return;const s=snap(la,lo);const o={la,lo,acc:acc||null,t:Date.now(),rk:s&&s.d<=3?s.rk:null,off:s?s.d:null};if(src==='gps')G=o;else A=o;bump()}
+ function fix(la,lo,acc,src,tt){if(!isFinite(la)||!isFinite(lo))return;const s=snap(la,lo);const o={la,lo,acc:acc||null,t:tt||Date.now(),rk:s&&s.d<=3?s.rk:null,off:s?s.d:null};if(src==='gps')G=o;else A=o;bump()}
  let bT=null;function bump(){clearTimeout(bT);bT=setTimeout(()=>{try{if(window.MX&&S.mob&&!S.mxOld)MX.soft()}catch(e){}},400)}
  window.avLoc=(la,lo,acc)=>fix(+la,+lo,+acc,'gps');
  function startGps(){if(started||!on())return;started=true;
@@ -16613,8 +16666,12 @@ const POS=(()=>{
  function stopGps(){started=false;try{if(wid!=null)navigator.geolocation.clearWatch(wid)}catch(e){}wid=null;clearInterval(poll);poll=null;try{if(andr())AndroidBridge.locStop()}catch(e){}G=null}
  function set(v){try{localStorage.setItem(K,v?'1':'0')}catch(e){}if(v)startGps();else stopGps();bump()}
  /* AIS: the Fleet page's position service, at most every 5 minutes, only for the ship that is open */
- async function ais(){if(aisBusy||Date.now()-aisT<5*6e4||document.hidden||!navigator.onLine)return;let c=null;try{c=flAisCfg()}catch(e){return}if(!c||c.off||!c.url||!/locations_json|shipsama/i.test(c.url))return;
-  aisBusy=true;aisT=Date.now();try{const j=await flAisGet(c.url),arr=Array.isArray(j)?j:(j.ship||j.ships||[]),nm=x=>String(x||'').toLowerCase().replace(/^ms\s+/,'').replace(/[^a-z0-9]/g,''),me=nm(S.shipName||'AmaVerde');
+ async function ais(){if(aisBusy||Date.now()-aisT<5*6e4||document.hidden||!navigator.onLine)return;let c=null;try{c=flAisCfg()}catch(e){return}if(!c||c.off)return;
+  aisBusy=true;aisT=Date.now();
+  /* OWAIS: the ship's own AIS (Open Waters), when heard in the last 30 min */
+  try{const o=await OWAIS.one(OWAIS.mmFor(S.shipName||'AmaVerde'));if(OWAIS.fresh(o)){fix(o.lat,o.lon,null,'ais',o.t);if(A&&A.rk!=null){aisBusy=false;return}}}catch(e){}
+  if(!c.url||!/locations_json|shipsama/i.test(c.url)){aisBusy=false;return}
+  try{const j=await flAisGet(c.url),arr=Array.isArray(j)?j:(j.ship||j.ships||[]),nm=x=>String(x||'').toLowerCase().replace(/^ms\s+/,'').replace(/[^a-z0-9]/g,''),me=nm(S.shipName||'AmaVerde');
    const v=arr.find(x=>nm(x.name)===me)||arr.find(x=>me.length>3&&(nm(x.name).includes(me)||me.includes(nm(x.name))));if(v)fix(+v.lat,+(v.lng!=null?v.lng:v.lon),null,'ais')}catch(e){}aisBusy=false}
  function plan(){let rk=null;try{rk=RTE.ship().rk}catch(e){}return rk}
  function get(){try{if(on()&&!started)startGps();ais()}catch(e){}const now=Date.now();
@@ -23164,6 +23221,14 @@ try{const TT={en:'One alarm chip for the crew',bg:'Едно балонче с а
   bg:'В панела с екипажа алармите и предупреждението за минимален екипаж за следващите 4 седмици вече са едно червено балонче на горния ред, до зелените. Клик върху „alerts“ отваря страницата с аларми, върху „Below minimum“ — Планиране; задръж мишката върху балончето за пълния текст (първи ден, липсващ ранг). Следващата смяна е на втория ред, така плочките на екипажа имат повече място.'};
  const L=()=>{try{return LG.cur()==='bg'?'bg':'en'}catch(e){return 'en'}};
  const x={v:'dash',s:'#p-dash .chr1'};Object.defineProperty(x,'t',{get:()=>TT[L()],enumerable:true});Object.defineProperty(x,'d',{get:()=>TD[L()],enumerable:true});TOUR.all().push(x)}catch(e){}
+</script>
+<script id=owaisjs>
+/* OWAIS — How it works step */
+try{const TT={en:'Live AIS from Open Waters',bg:'Жив AIS от Open Waters'},
+ TD={en:'The ships’ positions now also come from Open Waters AIS (openwaters.io) — free for personal use, no key. When a ship was heard on AIS in the last 30 minutes, the map and the dashboard use its real AIS position; otherwise the AmaWaterways position list as before. In the Fleet map, select a ship: “Ships around · AIS” lists the vessels heard within 20 km (name, distance, speed, how long ago). Where Open Waters has no receiver, the list stays empty. Fleet → AIS → switch off also turns this off.',
+  bg:'Позициите на корабите вече идват и от Open Waters AIS (openwaters.io) — безплатно за лично ползване, без ключ. Ако кораб е чут по AIS през последните 30 минути, картата и таблото ползват истинската му AIS позиция; иначе — списъка с позиции на AmaWaterways, както досега. Във Флот, на картата избери кораб: „Кораби наоколо · AIS“ показва корабите, чути в радиус 20 км (име, разстояние, скорост, преди колко време). Където Open Waters няма приемник, списъкът остава празен. Флот → AIS → изключване спира и това.'};
+ const L=()=>{try{return LG.cur()==='bg'?'bg':'en'}catch(e){return 'en'}};
+ const x={v:'fleet',s:'#p-fleet .flaisb',pre:()=>{try{FL.tab='map'}catch(e){}}};Object.defineProperty(x,'t',{get:()=>TT[L()],enumerable:true});Object.defineProperty(x,'d',{get:()=>TD[L()],enumerable:true});TOUR.all().push(x)}catch(e){}
 </script>
 <script id=webpub>/* published copy: no route flight (viadonau data) */
 try{const a=TOUR.all();for(let k=a.length-1;k>=0;k--){const x=a[k];if(/rflbtn/.test(x.s||'')||/^Route flight/.test(x.t||''))a.splice(k,1)}}catch(e){}
