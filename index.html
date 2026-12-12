@@ -11161,7 +11161,7 @@ function flMini(s){const p=s._p,a=FL.ais[s.id],c=s._c||'#3b8cff';
  const line=(arr,dash)=>arr.length>1?`<polyline points="${arr.map(v=>X(v)+','+Y(v)).join(' ')}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" ${dash?'stroke-dasharray="1 6" opacity=".7"':''}/>`:'';
  const done=xy.slice(0,Math.max(ni+1,0)),ahead=(sp?[sp]:[]).concat(xy.slice(Math.max(ni+1,0)));
  const lab=(i)=>`<text x="${X(xy[i])}" y="${(+Y(xy[i])-7).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--mut)">${esc(pts[i].n)}</text>`;
- const labs=[...new Set([0,pts.length-1])].filter(i=>i>=0&&i!==ni).map(lab).join('');
+ const labs=[...new Set([0,pts.length-1])].filter(i=>i>=0&&i<xy.length&&i!==ni).map(lab).join('');
  const dots=xy.map((v,i)=>`<circle cx="${X(v)}" cy="${Y(v)}" r="${i===ni?0:2.6}" fill="var(--pop)" stroke="${c}" stroke-width="1.5" opacity="${i<ni?.5:1}"/>`).join('');
  const ship=sp?`<circle class=pu cx="${X(sp)}" cy="${Y(sp)}" r="5" fill="${c}"/><circle cx="${X(sp)}" cy="${Y(sp)}" r="5.5" fill="${c}" stroke="#fff" stroke-width="2"/>`:'';
  const live=p&&p.live;
