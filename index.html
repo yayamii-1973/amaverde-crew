@@ -5251,7 +5251,7 @@ function build(sh){
 }
 function todayIdx(){const t=M.cfg.override||new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);let i=M.dayIdx[t];if(i==null)i=t<M.days[0].d?0:M.days.length-1;return i}
 /* helpers */
-const code=(p,i)=>M.days[i].c[p];
+const code=(p,i)=>{const d=M.days[i];return d?d.c[p]:0};
 function fmt(i){const d=M.days[i].d;return (+d.slice(8))+' '+MN[+d.slice(5,7)-1]}
 function fmtL(i){const x=M.days[i];return DN[x.dow]+' '+fmt(i)}
 function fmtD(s){return s?(+s.slice(8))+' '+MN[+s.slice(5,7)-1]+' '+s.slice(0,4):'—'}
@@ -22882,7 +22882,7 @@ body.lite #top .bdx .bdxc{transition:none}
    ${b?`<span class=bdxn data-nolang>${E(w('then'))} ${E(w(/arr/i.test(b.e.type)?'Arrival':'Departure').toLowerCase())} ${E(b.e.t)}${b.e.port!==e.port?' '+E(b.e.port):''}</span>`:''}
    <span class=bdxclk title="${E(w('st'))} · ${tz.split('/')[1]}" data-tz="${tz}">${drum(hhmm(tz))}</span></div>`}
  function mount(){const top=document.getElementById('top');if(!top)return;if(!M||!M.ok){if(el)el.remove();el=null;return}
-  if(!el||!el.isConnected){lastSig='';el=document.createElement('div');el.className='bdxw';top.appendChild(el);el.addEventListener('click',ev=>{const d=ev.target.closest('[data-tbday]');if(!d)return;try{S.li=+d.dataset.bdxday;S.mm=0;S.my=0;goView('cal')}catch(x){}})}
+  if(!el||!el.isConnected){lastSig='';el=document.createElement('div');el.className='bdxw';top.appendChild(el);el.addEventListener('click',ev=>{const d=ev.target.closest('[data-tbday]');if(!d)return;try{{const k=+d.dataset.tbday;if(!M.days[k])return;S.li=k}S.mm=0;S.my=0;goView('cal')}catch(x){}})}
   const h=html();if(h!==lastSig){lastSig=h;el.innerHTML=h}fit();setTimeout(fit,250);setTimeout(fit,1200)}
  /* the clock alone moves every 20 s: only the digit columns change (CSS transition) */
  function tick(){if(!el||!el.isConnected){mount();return}const c=el.querySelector('.bdxclk');if(!c)return mount();const v=hhmm(c.dataset.tz),cols=c.querySelectorAll('.bdxc');let k=0;
