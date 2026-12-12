@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head>
+<!doctype html><html lang="en" translate="no"><head>
 <script id=weblitejs>
 (function(){try{const L=localStorage;
  if(!L.getItem('av_disp'))L.setItem('av_disp',JSON.stringify({zoom:1,dprc:'1',lite:true}));
@@ -21,7 +21,8 @@ body.lite #cld,body.lite #cldt,body.lite .sky3{display:none!important}
  window.clearInterval=function(k){if(J.has(k)){J.delete(k);if(!J.size&&hb){C(hb);hb=0}return}return C(k)};
 })();
 </script>
-<meta charset="utf-8"><script id=avdiag>/* TEMPORARY (30.10.2026): on the Android app only, show errors and a blank-screen check on the screen itself */
+<meta charset="utf-8">
+<meta name="google" content="notranslate"><script id=avdiag>/* TEMPORARY (30.10.2026): on the Android app only, show errors and a blank-screen check on the screen itself */
 (function(){var tc=false;try{tc=matchMedia('(pointer:coarse)').matches}catch(e){}if(!window.AndroidBridge&&!tc)return;var E=[],box=null,t0=Date.now();
  function show(extra){try{if(!document.body){setTimeout(function(){show(extra)},300);return}
   if(!box){box=document.createElement('div');box.id='avdiagbox';box.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;max-height:55%;overflow:auto;z-index:2147483647;background:#2a0d0d;color:#ffd7d7;border:1px solid #ff6b6b;border-radius:12px;padding:12px;font:12px/1.4 monospace;white-space:pre-wrap;word-break:break-word';
