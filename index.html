@@ -23479,9 +23479,9 @@ body.lite .whl u::before{transition:none}
  function scaleOf(box){const r=box.getBoundingClientRect();return box.offsetWidth?r.width/box.offsetWidth:1}
  function place(host,ov){const box=host.parentNode;if(!box)return;const pr=box.getBoundingClientRect(),r=host.getBoundingClientRect(),k=scaleOf(box)||1;
   ov.style.left=((r.left-pr.left)/k+box.scrollLeft-(box.clientLeft||0))+'px';ov.style.top=((r.top-pr.top)/k+box.scrollTop-(box.clientTop||0))+'px';ov.style.width=(r.width/k)+'px';ov.style.height=(r.height/k)+'px'}
- function sync(host){const o=L.get(host);if(!o)return;place(host,o.ov);let inv;try{const m=host.getScreenCTM();if(!m)return;inv=m.inverse()}catch(e){return}
+ function sync(host){const o=L.get(host);if(!o)return;prune(o);place(host,o.ov);let inv;try{const m=host.getScreenCTM();if(!m)return;inv=m.inverse()}catch(e){return}
   o.items.forEach(it=>{try{const pm=it.parent.getScreenCTM();if(!pm)return;const m=inv.multiply(pm);it.g.setAttribute('transform',`matrix(${m.a},${m.b},${m.c},${m.d},${m.e},${m.f})`)}catch(e){}})}
- function lift(host,sel){if(L.has(host)){const o=L.get(host);/* elements added later by a partial redraw */const more=[...host.querySelectorAll(sel)];if(!more.length)return;more.forEach(el=>add(o,el));sync(host);return}
+ function lift(host,sel){if(L.has(host)){const o=L.get(host);prune(o);/* elements added later by a partial redraw */const more=[...host.querySelectorAll(sel)];if(!more.length)return;more.forEach(el=>add(o,el));sync(host);return}
   const els=[...host.querySelectorAll(sel)];if(!els.length)return;const box=host.parentNode;if(!box)return;
   if(getComputedStyle(box).position==='static')box.style.position='relative';
   const ov=document.createElementNS(NS,'svg');ov.setAttribute('class','flxov');ov.setAttribute('aria-hidden','true');
@@ -23492,7 +23492,9 @@ body.lite .whl u::before{transition:none}
   o.mo=new MutationObserver(kick);o.mo.observe(host,{attributes:true,subtree:true,attributeFilter:['transform','viewBox','width','height']});
   try{o.ro=new ResizeObserver(kick);o.ro.observe(host)}catch(e){}
   sync(host)}
- function add(o,el){if(o.items.some(it=>it.el===el))return;const parent=el.parentNode;if(!parent)return;const g=document.createElementNS(NS,'g');
+ /* a comment stays where the element was: when the map throws that place away, the lifted copy goes too */
+ function prune(o){if(!o.items.some(it=>!it.mark.isConnected))return;o.items=o.items.filter(it=>{if(it.mark.isConnected)return true;it.g.remove();return false})}
+ function add(o,el){if(o.items.some(it=>it.el===el))return;const parent=el.parentNode;if(!parent)return;const mark=document.createComment('flx');parent.insertBefore(mark,el);const g=document.createElementNS(NS,'g');
   /* inherited presentation (stroke, opacity…) of the old parents, so the element looks the same */
   /* CSS like ".rtg0 .rtf" needs the old groups: rebuild the class chain (classes only, no ids, no transforms) */
   const chain=[];let n=parent;while(n&&n!==o.host){chain.unshift(n);n=n.parentNode}chain.unshift(o.host);
@@ -23502,7 +23504,7 @@ body.lite .whl u::before{transition:none}
    at.appendChild(gg);at=gg});
   /* inherited paint of the old parent (stroke, width, dashes, caps…) */
   try{const cs=getComputedStyle(parent);['fill','fillOpacity','fillRule','stroke','strokeWidth','strokeOpacity','strokeLinecap','strokeLinejoin','strokeDasharray','strokeMiterlimit','color','paintOrder'].forEach(k=>{if(cs[k])at.style[k]=cs[k]})}catch(e){}
-  at.appendChild(el);o.items.push({el,parent,g})}
+  at.appendChild(el);o.items.push({el,parent,g,mark})}
  function drop(host){const o=L.get(host);if(!o)return;try{o.mo.disconnect();o.ro&&o.ro.disconnect()}catch(e){}o.ov.remove();L.delete(host)}
  function scan(){for(const host of [...L.keys()])if(!host.isConnected)drop(host);
   SETS.forEach(s=>document.querySelectorAll(s.svg).forEach(h=>{if(h.classList.contains('flxov'))return;try{lift(h,s.sel)}catch(e){console.warn('flx',e)}}))}
