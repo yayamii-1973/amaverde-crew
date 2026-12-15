@@ -5295,7 +5295,7 @@ function parseSchedule(rows){M.days.forEach(d=>{if(d.pp===undefined)d.pp=d.port;
  const col=(re,def)=>{const k=hd.findIndex(x=>re.test(x));return k>=0?k:def},cD=col(/date/,0),cT=col(/time|hour/,1),cP=col(/port|stop|place|location/,2),cK=col(/rkm|km|kilomet/,3),cE=col(/event|type|activity/,4),cN=col(/note|remark|comment/,5),cC=col(/cruise/,-1),cY=col(/^day$/,-1),cF=col(/confirm/,-1);
  rows.slice(h>=0?h+1:0).forEach(r=>{if(!r)return;const di=asIso(r[cD]);if(!di||M.dayIdx[di]==null)return;const t=hhmm(r[cT]),rk=r[cK]!==''&&r[cK]!=null&&!isNaN(+r[cK])?+r[cK]:null;
   const e={d:di,t,h:t?+t.slice(0,2)+ +t.slice(3)/60:0,port:String(r[cP]||'').replace(/Budapest\s*[\/\s]\s*(Rak\S*|Gar\S*)/gi,'Budapest'),rkm:rk,type:String(r[cE]||''),o:t?+t.slice(0,2)+ +t.slice(3)/60:(/overnight/i.test(String(r[cE]||''))?23.9:0),note:String(r[cN]||''),cr:cC>=0?String(r[cC]||''):'',dy:cY>=0&&r[cY]!=null?r[cY]:'',cf:cF>=0?String(r[cF]||'').trim().replace(/^no.*/i,'No').replace(/^(yes|y).*/i,'Yes'):''};M.sched.push(e);M.days[M.dayIdx[di]].ev.push(e)});
- M.days.forEach(d=>{d.ev.sort((a,b)=>a.o-b.o);if(d.ev.length){const ps=[];d.ev.forEach(e=>{if(e.type==='Passing'||!e.port)return;const nm=e.port.replace(/\s*\/.*/,'');if(!ps.some(x=>nz(x)===nz(nm)))ps.push(nm)});if(ps.length)d.port=ps.join('/')}});try{schAfterParse()}catch(e){console.warn(e)}}
+ M.days.forEach(d=>{d.ev.sort((a,b)=>a.o-b.o);if(d.ev.length){const ps=[];d.ev.forEach(e=>{if(e.type==='Passing'||!e.port||/^\s*passing\b/i.test(e.port))return;const nm=e.port.replace(/\s*\/.*/,'');if(!ps.some(x=>nz(x)===nz(nm)))ps.push(nm)});if(ps.length)d.port=ps.join('/')}});try{schAfterParse()}catch(e){console.warn(e)}}
 function nowH(){const n=new Date();return n.getHours()+n.getMinutes()/60}
 function nextEv(i){const d=M.days[i];if(!d||!d.ev||!d.ev.length)return null;const real=!M.cfg.override&&i===todayIdx(),h=real?nowH():-1;return d.ev.find(e=>e.h>=h)||null}
 
@@ -5580,7 +5580,7 @@ const ugN=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
 let UG={i:0,res:[],idx:null,at:0};
 function ugIndex(){if(UG.idx&&Date.now()-UG.at<20000)return UG.idx;const I=[],add=(g,ic,t,sub,key,run)=>I.push({g,ic,t,sub:sub||'',k:ugN(t+' '+(sub||'')+' '+(key||'')),run});
  try{PAGES.filter(p=>pgOn(p[0])).forEach(([k,t])=>add('Pages','▦',t,'',k,()=>goView(k)));if(pgOn('fleet'))add('Pages','⛴','Fleet — all ships','','fleet ships',()=>goView('fleet'));if(pgOn('cap'))add('Pages','⚓','Captain (experimental)','','captain gaps',()=>goView('cap'));add('Pages','⚙','Settings & files','','settings preferences',()=>goView('set'))}catch(e){}
- const A=[['Go to today','calendar','today',()=>act('today')],['Switch light / dark','theme sun moon','',()=>act('theme')],['Rules & info','rules law regulations',' ',()=>rlDlg()],['Ship size & clearance','ship height draught bridge',' ',()=>shipDlg()],['Ship certificates','certificates documents expiry',' ',()=>shipDlg('cert')],['Edit layout','move panels widgets',' ',()=>{goView('dash');setTimeout(()=>{if(!S.layEdit)act('lay')},350)}],['Critical points on the route','critical shallow under keel bridges tightest плитчина под кила',' ',()=>{goView('dash');setTimeout(()=>{try{if(!CRIT.on)act('crit')}catch(e){}},300)}],['Fairway marking (buoys on the map)','buoys buoy marking fairway channel iappd шамандури шамандура обстановка фарватер иаппд',' ',()=>act('bymopen')],['The week ahead at the gauges','week forecast 7 days gauges седмица прогноза водомери hydroinfo',' ',()=>act('wkopen')],['Low-water outlook · 7 months','season seasonal months low water cruises risk сезон месеци ниска вода круизи риск',' ',()=>act('ssopen')],['River outlook','outlook forecast 4 weeks rain normal flow glofas',' ',()=>act('outlopen')],['Tides','tide tides high water low water scheldt antwerp rotterdam getij прилив отлив',' ',()=>act('tideopen')],['How it works (tour)','demo help guide',' ',()=>act('tour')],['Full screen','fullscreen',' ',()=>act('fs')]];
+ const A=[['Go to today','calendar','today',()=>act('today')],['Switch light / dark','theme sun moon','',()=>act('theme')],['Rules & info','rules law regulations',' ',()=>rlDlg()],['Ship size & clearance','ship height draught bridge',' ',()=>shipDlg()],['Ship certificates','certificates documents expiry',' ',()=>shipDlg('cert')],['Edit layout','move panels widgets',' ',()=>{goView('dash');setTimeout(()=>{if(!S.layEdit)act('lay')},350)}],['Critical points on the route','critical shallow under keel bridges tightest плитчина под кила',' ',()=>{goView('dash');setTimeout(()=>{try{if(!CRIT.on)act('crit')}catch(e){}},300)}],['Fairway marking (buoys on the map)','buoys buoy marking fairway channel iappd шамандури шамандура обстановка фарватер иаппд',' ',()=>act('bymopen')],['The week ahead at the gauges','week forecast 7 days gauges седмица прогноза водомери hydroinfo',' ',()=>act('wkopen')],['Low-water outlook · 7 months','season seasonal months low water cruises risk сезон месеци ниска вода круизи риск',' ',()=>act('ssopen')],['River outlook','outlook forecast 4 weeks rain normal flow glofas',' ',()=>act('outlopen')],['Tides','tide tides high water low water scheldt antwerp rotterdam getij прилив отлив',' ',()=>act('tideopen')],['Ship swap','swap schedule other ship amabella itinerary размяна на кораби график schimb csere vymena ruil tausch echange',' ',()=>{try{SWAP.open()}catch(e){}}],['How it works (tour)','demo help guide',' ',()=>act('tour')],['Full screen','fullscreen',' ',()=>act('fs')]];
  A.push(['Swap suggestions — low / high water','water plan low high swap suggestions guests reroute docks berths opposite schedule fleet',' ',()=>{goView('fleet');setTimeout(()=>{try{wpOpen()}catch(e){}},800)}],['Export to calendar (Google / Outlook / Apple)','calendar ics google outlook apple export import work kalender календар',' ',()=>{exOpen();const E=exState();E.fmt='ics';icsPre();exRender()}],['Tips for this page','help tips page guide',' ',()=>TOUR.page(S.view)],['Install the app / check for updates','install app pwa update new version offline home screen инсталирай обнови',' ',()=>{S.setTab='data';goView('set');setTimeout(()=>{try{TOUR.one('Install & updates')}catch(e){}},900)}],['Backup — export / import all data','backup restore export import data move device new computer phone архив резервно копие',' ',()=>{S.setTab='data';goView('set');setTimeout(()=>{try{TOUR.one('Backup of all data on this device')}catch(e){}},900)}]);
  A.forEach(([t,k,x,f])=>add('Actions','⚡',t,'',k,f));
  try{const PN={dash:'Dashboard',cal:'Calendar',crew:'Crew',sch:'Schedule',alerts:'Alerts',wl:'Water levels',plan:'Planning',board:'Ship board',fleet:'Fleet',map:'Maps',wmap:'Weather map',set:'Settings',edit:'Edit',cap:'Captain'};TOUR.all().forEach((s,k)=>{if(s.end)return;const d=String(s.d||'').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');add('Tips','?',s.t,'Tip · '+(PN[s.v]||s.v),d.slice(0,500)+' tip help how',()=>TOUR.one(k))})}catch(e){}
@@ -5602,7 +5602,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 const AN=(()=>{
  const defs=[
   ['intro','Start page intro','AmaVerde drops onto the tile, the text is typed, the tiles appear one by one'],
-  ['pages','Page transitions','Fade and blur between pages, the window shrinking into the Danube map and back'],
+  ['pages','Page transitions','A short slide between pages, the window shrinking into the Danube map and back'],
   ['jelly','Jelly bounce','Springy pop-ups, panels and tiles that pop in and wobble. Off: windows and menus open with a short, light bounce'],
   ['crew','Crew change flights','Avatars flying in and out of the timeline and the dashboard on rotation days — and swapping places in the crew panel on the change day'],
   ['pull','Elastic timeline line','Grab an avatar on the blue line and stretch it like a rubber band'],
@@ -5917,8 +5917,8 @@ function renderTop0(){
  const subShort=M.ok?`${MNL[+M.days[T()].d.slice(5,7)-1]} ${M.days[T()].d.slice(0,4)} · ${esc(SN)} · ${esc(S.file||'Excel')}`:'No file loaded',ib=(attr,title,ico,lbl)=>`<button class="btn ib" ${attr} title="${esc(title)}">${ico}<span class=ibl>${esc(lbl||title.split(' — ')[0])}</span></button>`;
  const IBS='<svg viewBox="0 0 24 24"><path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/></svg>',IBX='<svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg>';
  const isF=S.view==='fleet',canF=M.ok&&!TEAM.on&&flCan()&&pgOn('fleet');
- const swl=M.ok&&!TEAM.on?`<div class="shw${canF?'':' n1'}"><button class="btn shipsw${isF?' fleetsw':''}" data-act=shipmenu aria-haspopup=true title="${sub}">${isF?'<svg class=ssh viewBox="0 0 36 17" width=36 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path class=flrv d="M1 13C7 3 12 15 18 8S29 7 35 3"/><circle cx=7 cy=9 r=1.7 /><circle cx=19 cy=8 r=1.7 /><circle cx=29 cy=5.5 r=1.7 /></svg>':'<svg class=ssh viewBox="0 0 120 56" width=36 height=17 fill=none stroke=currentColor stroke-width=5.5 stroke-linecap=round stroke-linejoin=round><path d="M6 36h108l-12 14H20z"/><path d="M20 36v-9h80v9"/><path d="M30 27v-8h58v8"/><path d="M52 19v-7h22v7"/></svg>'}<span class=sl><small>${isF?'ALL SHIPS':'SHIP'}</small><b data-nolang>${isF?'Fleet':esc(SN)}</b></span><svg class=shch viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class=shdd><div class=shql></div><button class="shi" data-act=ships><svg class=ssh viewBox="0 0 120 56" width=36 height=17 fill=none stroke=currentColor stroke-width=5.5 stroke-linecap=round stroke-linejoin=round><path d="M6 36h108l-12 14H20z"/><path d="M20 36v-9h80v9"/><path d="M30 27v-8h58v8"/><path d="M52 19v-7h22v7"/></svg><span>Choose ship</span></button>${canF?`<button class="shi" data-act=fleet><svg class=ssh viewBox="0 0 36 17" width=36 height=17 fill=none stroke=currentColor stroke-width=2 stroke-linecap=round stroke-linejoin=round><path class=flrv d="M1 13C7 3 12 15 18 8S29 7 35 3"/><circle cx=7 cy=9 r=1.7 /><circle cx=19 cy=8 r=1.7 /><circle cx=29 cy=5.5 r=1.7 /></svg><span>Fleet</span></button>`:''}</div></div>`:'';
- $('#top').innerHTML=`${swl?`<div class=tsw>${swl}</div>`:''}${mid}<span class=sp1></span>${right}${S.demo?'<span class=demochip><i></i>DEMO · sample data<button class="btn" data-act=tour><svg viewBox="0 0 24 24"><circle cx=12 cy=12 r=9 /><path d="M10 8.5l5.5 3.5-5.5 3.5z" /></svg>How it works</button><button class="btn" data-act=demoexit><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Exit demo</button></span>':''}<div class=tact>${M.ok?`<button class="btn asb" data-act=usearch title="Assistant (Ctrl+K)"><svg class=mq viewBox="0 0 24 24"><defs><radialGradient id=mqg><stop offset=0 stop-color="#3fd6c4"/><stop offset=1 stop-color="#3fd6c4" stop-opacity=0 /></radialGradient></defs><circle class=glow cx=12 cy=12 r=10 /><g class=lens><circle cx=12 cy=12 r=8 /></g><path class=handle d="M15.6 15.6L21 21"/><path class=q d="M9.6 9.8a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8"/><circle class=dot cx=12 cy=16.3 r=1.1 fill=currentColor stroke=none /></svg><span class=asl>Assistant</span></button><button class="btn" data-act=today><svg viewBox="0 0 24 24"><rect x=4 y=5 width=16 height=15 rx=3 /><path d="M4 10h16M9 3v4M15 3v4"/><circle class=tdot cx=12 cy=15 r=1.7 fill=currentColor stroke=none /></svg>Today</button>${S.view=='dash'?'<button class="btn" data-rl=open title="Rules & info for the country you are in"><svg viewBox="0 0 24 24" class=icbook><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3M9 8h6M9 12h4"/></svg>Rules</button><button class="btn" data-ship=open title="Ship size, clearance & certificates"><svg viewBox="0 0 24 24" class=icship><path d="M3 15h18l-2.5 4.5h-13z"/><path d="M6 15v-4h12v4M9 11V8h6v3M12 8V4"/></svg>Ship</button>':''}`:''}${M.ok&&!S.demo&&(!TEAM.on||TEAM.vx)?ib('data-ex=open','Export schedule data (Excel / CSV / calendar)',IBX,'Export'):''}${S.demo||TEAM.on?'':ib('data-act=reload','Reload — re-read the Excel file',ICON.reload,'Reload')}${TEAM.on?`<span class=demochip style="margin-right:6px"><i></i>TEAM COPY · ${esc(TEAM.at||'')} · ${AUTH.rank()>0?'editing':'view only'}</span>`:''}${S.view=='cal'||S.view=='dash'?ib('data-act=print','Print',ICON.print,'Print'):''}${ib('data-act=user','Signed in: '+(S.user?S.user.n+' ('+AUTH.roleName()+')':'—')+' — click to switch user',AUTH.avatar(30),S.user?S.user.n:'User').replace('class="btn ib"','class="btn ib ua"')}${S.user?ib('data-act=signout','Sign out — back to the start page','<svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>','Sign out').replace('class="btn ib"','class="btn ib so"'):''}<div class=lgw data-nolang><button class="btn ib lang" data-act=lang data-nolang title="Language">${LG.flag(LG.cur(),18)}<b>${LG.cur().toUpperCase()}</b><span class=ibl>Language</span></button><div class=lgdd data-nolang>${LG.dd()}</div></div>${fsBtn()}<button class="btn ib" data-act=theme title="Theme: ${S.tmode=='auto'?'automatic by sunrise/sunset (now '+S.theme+')':S.tmode} — click to change">${S.theme=='dark'?ICON.sun:ICON.moon}${S.tmode=='auto'?'<i class=au>A</i>':''}<span class=ibl>Theme · ${S.tmode=='auto'?'auto':S.tmode}</span></button></div>`;
+ const swl=M.ok&&!TEAM.on?`<div class="shw${canF?'':' n1'}"><button class="btn shipsw" data-act=shipmenu aria-haspopup=true title="${sub}"><svg class=ssh viewBox="0 0 120 56" width=36 height=17 fill=none stroke=currentColor stroke-width=5.5 stroke-linecap=round stroke-linejoin=round><path d="M6 36h108l-12 14H20z"/><path d="M20 36v-9h80v9"/><path d="M30 27v-8h58v8"/><path d="M52 19v-7h22v7"/></svg><span class=sl><small>SHIP</small><b data-nolang>${esc(SN)}</b></span><i class=whl aria-hidden=true><u></u></i></button><div class=shdd><div class=shql></div><button class="shi" data-act=ships><svg class=ssh viewBox="0 0 120 56" width=36 height=17 fill=none stroke=currentColor stroke-width=5.5 stroke-linecap=round stroke-linejoin=round><path d="M6 36h108l-12 14H20z"/><path d="M20 36v-9h80v9"/><path d="M30 27v-8h58v8"/><path d="M52 19v-7h22v7"/></svg><span>Choose ship</span></button></div></div>${canF?flBtn():''}`:'';
+ $('#top').innerHTML=`${swl?`<div class=tsw>${swl}</div>`:''}${mid}<span class=sp1></span>${right}${S.demo?'<span class=demochip><i></i>DEMO · sample data<button class="btn" data-act=tour><svg viewBox="0 0 24 24"><circle cx=12 cy=12 r=9 /><path d="M10 8.5l5.5 3.5-5.5 3.5z" /></svg>How it works</button><button class="btn" data-act=demoexit><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Exit demo</button></span>':''}<div class=tact>${M.ok?`<button class="btn asb" data-act=usearch title="Assistant (Ctrl+K)"><svg class=mq viewBox="0 0 24 24"><defs><radialGradient id=mqg><stop offset=0 stop-color="#3fd6c4"/><stop offset=1 stop-color="#3fd6c4" stop-opacity=0 /></radialGradient></defs><circle class=glow cx=12 cy=12 r=10 /><g class=lens><circle cx=12 cy=12 r=8 /></g><path class=handle d="M15.6 15.6L21 21"/><path class=q d="M9.6 9.8a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8"/><circle class=dot cx=12 cy=16.3 r=1.1 fill=currentColor stroke=none /></svg><span class=asl>Assistant</span></button><button class="btn" data-act=today><svg viewBox="0 0 24 24"><rect x=4 y=5 width=16 height=15 rx=3 /><path d="M4 10h16M9 3v4M15 3v4"/><circle class=tdot cx=12 cy=15 r=1.7 fill=currentColor stroke=none /></svg>Today</button>${S.view=='dash'?'<button class="btn" data-rl=open title="Rules & info for the country you are in"><svg viewBox="0 0 24 24" class=icbook><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3M9 8h6M9 12h4"/></svg>Rules</button><button class="btn" data-ship=open title="Ship size, clearance & certificates"><svg viewBox="0 0 24 24" class=icship><path d="M3 15h18l-2.5 4.5h-13z"/><path d="M6 15v-4h12v4M9 11V8h6v3M12 8V4"/></svg>Ship</button>':''}`:''}${M.ok&&!S.demo&&(!TEAM.on||TEAM.vx)?ib('data-ex=open','Export schedule data (Excel / CSV / calendar)',IBX,'Export'):''}${S.demo||TEAM.on?'':ib('data-act=reload','Reload — re-read the Excel file',ICON.reload,'Reload')}${TEAM.on?`<span class=demochip style="margin-right:6px"><i></i>TEAM COPY · ${esc(TEAM.at||'')} · ${AUTH.rank()>0?'editing':'view only'}</span>`:''}${S.view=='cal'||S.view=='dash'?ib('data-act=print','Print',ICON.print,'Print'):''}${ib('data-act=user','Signed in: '+(S.user?S.user.n+' ('+AUTH.roleName()+')':'—')+' — click to switch user',AUTH.avatar(30),S.user?S.user.n:'User').replace('class="btn ib"','class="btn ib ua"')}${S.user?ib('data-act=signout','Sign out — back to the start page','<svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>','Sign out').replace('class="btn ib"','class="btn ib so"'):''}<div class=lgw data-nolang><button class="btn ib lang" data-act=lang data-nolang title="Language">${LG.flag(LG.cur(),18)}<b>${LG.cur().toUpperCase()}</b><span class=ibl>Language</span><i class=whl aria-hidden=true><u></u></i></button><div class=lgdd data-nolang>${LG.dd()}</div></div>${fsBtn()}<button class="btn ib" data-act=theme title="Theme: ${S.tmode=='auto'?'automatic by sunrise/sunset (now '+S.theme+')':S.tmode} — click to change">${S.theme=='dark'?ICON.sun:ICON.moon}${S.tmode=='auto'?'<i class=au>A</i>':''}<span class=ibl>Theme · ${S.tmode=='auto'?'auto':S.tmode}</span></button></div>`;
  const q=$('#q');if(q)q.oninput=e=>{S.q=e.target.value;if(S.view=='crew')renderCrew();if(S.view=='cal'){markSearch();if(S.cal=='month'||S.cal=='year')renderCal()}}}
 function searchSet(){const q=norm(S.q||'');return q?M.crew.filter(p=>norm(p.n+p.full+p.rank+(p.ini||'')).includes(q)):[]}
 function markSearch(){const q=norm(S.q);$$('.hp').forEach(h=>{const p=M.crew[+h.dataset.p];h.style.outline=q&&norm(p.n+p.full+p.rank).includes(q)?'2px solid var(--amb)':'';h.style.borderRadius='12px'})}
@@ -8119,8 +8119,7 @@ document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.ctrlKey||e.meta
  const go={1:'dash',2:'cal',3:'crew',4:'alerts',5:'map'}[k];if(go){goView(go);e.preventDefault();return}
  if(k==='/'&&S.view==='cal'){const q=$('#q');if(q){q.focus();e.preventDefault()}}});
 function goView(v){if(v===S.view){ /* back to the page we are still on while a fade to another page is pending: drop that fade, show this page */ if(S.pgP){clearTimeout(S.pgT);S.pgP=null;document.querySelectorAll('[id^="p-"]').forEach(e=>{try{e.getAnimations().forEach(a=>a.cancel())}catch(x){}})}return}try{hvHide(false)}catch(e){}if(v==='edit'&&!AUTH.can('edit')){AUTH.ask('edit',()=>goView('edit'));return}if(v==='set'&&!AUTH.can('settings')){AUTH.ask('settings',()=>goView('set'));return}if(!AUTH.page(v)){toast('Your role cannot open that page');return}if(!pgOn(v)){toast('That page is switched off in Settings');return}if(!AN.on('pages')){clearTimeout(S.pgT);S.view=v;if(v=='sch')SCH.anim=1;render();return}const O=['fleet','dash','cap','cal','map','crew','sch','alerts','wl','plan','board','wmap','edit','set'],dir=O.indexOf(v)>=O.indexOf(S.view)?1:-1,old=$('#p-'+S.view);clearTimeout(S.pgT);
- const go=()=>{S.pgP=null;document.querySelectorAll('[id^="p-"]').forEach(e=>{try{e.getAnimations().forEach(a=>a.cancel())}catch(x){}});S.view=v;if(v=='sch')SCH.anim=1;render();const nw=$('#p-'+v);if(nw&&nw.animate){nw.animate([{opacity:0,filter:'blur(6px)'},{opacity:1,filter:'blur(0)'}],{duration:420,easing:'ease-out'});jelly(nw,dir,.55,true)}};
- if(old&&old.animate&&M.ok){old.animate([{opacity:1,transform:'none'},{opacity:0,transform:`translateY(${-dir*26}px) scale(.985)`}],{duration:170,easing:'ease-in',fill:'forwards'});S.pgP=v;S.pgT=setTimeout(go,160)}else go()}
+ const go=()=>{S.pgP=null;document.querySelectorAll('[id^="p-"]').forEach(e=>{try{e.getAnimations().forEach(a=>a.cancel())}catch(x){}});S.view=v;if(v=='sch')SCH.anim=1;render();const nw=$('#p-'+v);if(nw&&nw.animate){const a=nw.animate([{opacity:.25,transform:`translateY(${dir*16}px)`},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.2,.8,.3,1)'});nw.style.willChange='transform,opacity';a.onfinish=a.oncancel=()=>{nw.style.willChange=''}}};go()}
 function show(v){goView(v)}
 /* ===== map <-> dashboard: the whole window shrinks into / grows out of the Danube route panel ===== */
 function flyOn(){document.body.classList.add('fly');window.FXPAUSE=1;window.__fpt=Date.now()}
@@ -8228,7 +8227,7 @@ function render(){try{if(mobCheck()){renderMob();phBtn();return}render0();phBtn(
 function render0(){
  try{SKY.sync()}catch(e){}
  hvHide();renderRail();renderTop();$$('.page').forEach(e=>e.classList.remove('on'));
- const stp=!M.ok||S.startShow;document.body.classList.toggle('start',stp);if(stp){const em=$('#empty');em.style.display='grid';try{IO.SH.paint()}catch(e){console.warn(e)}try{stSlots()}catch(e){console.warn(e)}const sl=$('#stlast');if(sl)sl.innerHTML=M.ok?'<button class="btn" data-act="startback">← Back to dashboard</button>':(S.hasHandle?'<button class="btn" data-act="reload">Reopen last file</button>':'');em.classList.toggle('stpre',!S.startDone);if(!S.startAnim&&S.booted&&!em.classList.contains('stpick')){S.startAnim=1;startSeq()}return}$('#empty').style.display='none';
+ const stp=!!(!M.ok||S.startShow);document.body.classList.toggle('start',stp);if(stp){const em=$('#empty');em.style.display='grid';try{IO.SH.paint()}catch(e){console.warn(e)}try{stSlots()}catch(e){console.warn(e)}const sl=$('#stlast');if(sl)sl.innerHTML=M.ok?'<button class="btn" data-act="startback">← Back to dashboard</button>':(S.hasHandle?'<button class="btn" data-act="reload">Reopen last file</button>':'');em.classList.toggle('stpre',!S.startDone);if(!S.startAnim&&S.booted&&!em.classList.contains('stpick')){S.startAnim=1;startSeq()}return}$('#empty').style.display='none';
  const pg=$('#p-'+S.view);pg.classList.add('on');
  document.body.classList.toggle('onmap',S.view=='map');document.body.classList.toggle('lay-edit',!!S.layEdit&&S.view=='dash'); if(S.view=='dash')renderDash();else if(S.view=='cal')renderCal();else if(S.view=='crew')renderCrew();else if(S.view=='alerts')renderAlerts();else if(S.view=='sch')renderSch();else if(S.view=='map')renderMap();else if(S.view=='edit')renderEdit();else if(S.view=='fleet')renderFleet();else if(S.view=='cap')renderCap();else if(S.view=='wmap')renderWmap();else if(S.view=='wl')renderWl();else if(S.view=='board')renderBoard();else if(S.view=='plan')renderPlan();else renderSet();gfxSync();try{RN.sync()}catch(e){}}
 function toast(t,ms){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',ms||3200)}
@@ -9404,7 +9403,7 @@ function jl(W,H,y0,cx,WL,PR){PR=PR||[];const p=$('#ssp'),av=$$('#ss .ssa'),bb=$(
   if(bb){bb.style.transform=`translate(-50%,${(Y(cx,t,wf)*.8).toFixed(1)}px)`}
   const sh=ssEl&&ssEl.querySelector('.sssh');if(sh){const n0=new Date(),fr=(n0.getHours()*60+n0.getMinutes()+n0.getSeconds()/60)/1440,sx=xl+(xr-xl)*fr,sy=y0+Y(sx,t,wf),sl=(Y(sx+8,t,wf)-Y(sx-8,t,wf))/16;sh.style.transform=`translate(${sx.toFixed(1)}px,${(sy-4).toFixed(1)}px) rotate(${(Math.atan(sl)*57).toFixed(1)}deg)`;const u=sh.querySelector('u');if(u&&!u.textContent)u.textContent=String(n0.getHours()).padStart(2,'0')+':'+String(n0.getMinutes()).padStart(2,'0')}
   requestAnimationFrame(f)};requestAnimationFrame(f)}
-function clock(){const e=$('#ssT');if(!e)return;const n=new Date();e.textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');$('#ssD').textContent=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}
+function clock(){const e=$('#ssT');if(!e)return;const n=new Date();let z;try{z=BOARD.shipTz()}catch(x){}e.textContent=z?BOARD.hhmm(z):String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');$('#ssD').textContent=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:z})}
 /* ---- scenes: line (crew on the timeline), count (next crew change), wx (weather over the whole route), crew (who is on board) ---- */
 const DC={line:{on:1,s:70},count:{on:1,s:30},wx:{on:1,s:45},crew:{on:1,s:40},board:{on:1,s:45}},DO={tint:1,dim:1,alert:1,ship:1};
 S.ssc={};S.sso=Object.assign({},DO);
@@ -10373,7 +10372,7 @@ document.addEventListener('click',e=>{const n=e.target.closest&&e.target.closest
  stormPaint()},true);
 
 /* ===== Ship board: departure-board style overview of the coming days ===== */
-function bdStops(i){const d=M.days[i];if(!d)return [];const st=[];(d.ev||[]).forEach(e=>{if(e.type==='Passing'||!e.port)return;const nm=e.port.replace(/\s*\/.*/,'');if(!nm)return;let s=st.find(x=>nz(x.p)===nz(nm));if(!s){s={p:nm,ar:'',dp:''};st.push(s)}if(e.type==='Arrival'&&e.t&&!s.ar)s.ar=e.t;if(e.type==='Departure'&&e.t)s.dp=e.t});
+function bdStops(i){const d=M.days[i];if(!d)return [];const st=[];(d.ev||[]).forEach(e=>{if(e.type==='Passing'||!e.port||/^\s*passing\b/i.test(e.port))return;const nm=e.port.replace(/\s*\/.*/,'');if(!nm)return;let s=st.find(x=>nz(x.p)===nz(nm));if(!s){s={p:nm,ar:'',dp:''};st.push(s)}if(e.type==='Arrival'&&e.t&&!s.ar)s.ar=e.t;if(e.type==='Departure'&&e.t)s.dp=e.t});
  if(!st.length){const p=String(d.port||'').split('/')[0];if(p)st.push({p,ar:d.arr||'',dp:d.dep||''})}
  else{if(d.arr&&!st[0].ar)st[0].ar=d.arr;if(d.dep&&!st[st.length-1].dp)st[st.length-1].dp=d.dep}return st}
 function bdRows(n){const t=T(),out=[];
@@ -10417,7 +10416,7 @@ function bdHTML(n,ss){const R=bdRows(n),prev=S.bdv||{},nv={},t=T(),d=M.days[t];
  return `<div class=bdh><div class=bdt><h1>${esc(S.shipName||'AmaVerde')} · Ship board</h1><small>${esc(String(M.days[t].port||'').split('/')[0].toUpperCase())} → ${esc(String(M.days[M.days.length-1].port||'').split('/')[0].toUpperCase())} · ${M.crew.length} CREW</small></div><span style="flex:1"></span><div class=bdclk id=bdclk>--:--</div><div class=bdtk><span>${esc(bdTicker())}</span></div></div>
  <div class=bdhd><span>DATE</span><span>PORT</span><span>KM</span><span>ARR</span><span>DEP</span><span>WX</span><span>WATER (CM)</span><span>STATUS</span><span>CREW</span></div><div class=bdb>${bdShipHTML()}${rows||'<div class=wlempty>No ports in the plan yet.</div>'}</div>
  <div class=bdf><span>${FR.slot('wx','Weather')} &nbsp;·&nbsp; ${FR.slot('wl','Water levels')}</span><span>▲ rising · ▼ falling since yesterday · a cell flips when its value changes</span></div>`}
-function bdClock(){const e=document.getElementById('bdclk');if(!e)return;const n=new Date(),z=x=>String(x).padStart(2,'0');e.innerHTML=z(n.getHours())+`<i style="opacity:${n.getSeconds()%2?.25:1}">:</i>`+z(n.getMinutes())}
+function bdClock(){const e=document.getElementById('bdclk');if(!e)return;const n=new Date(),z=x=>String(x).padStart(2,'0');let a=[z(n.getHours()),z(n.getMinutes())];try{a=BOARD.hhmm(BOARD.shipTz()).split(':')}catch(x){}e.innerHTML=a[0]+`<i style="opacity:${n.getSeconds()%2?.25:1}">:</i>`+a[1]}
 setInterval(()=>{try{bdClock()}catch(e){}},1000);
 function renderBoard(){const el=$('#p-board');if(!el)return;if(!M.ok){el.innerHTML='';return}
  el.innerHTML=panel(0,0,PW(),PH(),`<div class=bdw>${bdHTML(Math.max(5,Math.min(12,Math.floor((PH()-250)/62))))}</div>`);bdClock();try{bdWave(1)}catch(e){}}
@@ -10764,7 +10763,7 @@ function crSegs(segs,cur,i){const R=crRange(i);if(!R)return {segs,cur,R:null};
  const list=[];segs.forEach((s,si)=>{if(s.a<=R.b&&s.b>=R.a)list.push(Object.assign({},s,{si,a:Math.max(s.a,R.a),b:Math.min(s.b,R.b),_k:s.a*24+(s.a<R.a?0:crHM(M.days[s.a].arr))}))});
  const seen={};list.forEach(s=>{seen[pkey(String(s.port||'').split('/')[0])]=1});
  for(let d=R.a;d<=R.b;d++){const host=list.find(s=>s.a<=d&&s.b>=d);if(!host)continue;const by={};
-  (M.days[d].ev||[]).forEach(e=>{if(e.type!=='Arrival'&&e.type!=='Departure')return;const nm=String(e.port||'').split('/')[0].trim();if(!nm||/cruise|excursion|lay-?up/i.test(nm))return;const k=pkey(nm);if(seen[k])return;const o=by[k]=by[k]||{nm,ar:'',dp:''};if(e.type==='Arrival'&&!o.ar)o.ar=e.t||'';if(e.type==='Departure')o.dp=e.t||''});
+  (M.days[d].ev||[]).forEach(e=>{if(e.type!=='Arrival'&&e.type!=='Departure')return;const nm=String(e.port||'').split('/')[0].trim();if(!nm||/cruise|excursion|lay-?up|^passing\b/i.test(nm))return;const k=pkey(nm);if(seen[k])return;const o=by[k]=by[k]||{nm,ar:'',dp:''};if(e.type==='Arrival'&&!o.ar)o.ar=e.t||'';if(e.type==='Departure')o.dp=e.t||''});
   Object.keys(by).forEach(k=>{const o=by[k];seen[k]=1;list.push({port:o.nm,a:d,b:d,chg:false,ev:true,si:host.si,arr:o.ar,dep:o.dp,_k:d*24+crHM(o.ar||o.dp)})})}
  list.sort((x,y)=>x._k-y._k);
  const nc=list.findIndex(s=>!s.ev&&s.a<=i&&s.b>=i);
@@ -15123,12 +15122,12 @@ const KRM=(()=>{
  const fmtH=h=>{h=((h%24)+24)%24;const m=Math.round(h*60);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
  const evKm=e=>e.rkm!=null?e.rkm:portRkm(e.port);
  function bySchedule(){try{if(!M.sched||!M.sched.length)return null;const i=T(),now=i*24+nowH(),L=[];
-   for(let j=Math.max(0,i-2);j<=Math.min(M.days.length-1,i+3);j++)(M.days[j].ev||[]).forEach(e=>{if(!e.t)return;const k=evKm(e);if(k==null)return;L.push({t:j*24+(e.h||0),k,e})});
+   for(let j=Math.max(0,i-2);j<=Math.min(M.days.length-1,i+3);j++)(M.days[j].ev||[]).forEach(e=>{if(!e.t)return;const k=evKm(e);if(k==null)return;let lt=j*24+(e.h||0),dz=0;try{const tz=BOARD.tzOf(k),u=BOARD.abs(M.days[j].d,e.t,tz);dz=-(BOARD.offMin(tz,u)+new Date(u).getTimezoneOffset())/60}catch(x){}L.push({t:lt+dz,lt,k,e})});
    if(!L.length)return null;L.sort((a,b)=>a.t-b.t);let a=null,b=null;for(const x of L){if(x.t<=now)a=x;else{b=x;break}}
    let rk,info,dn,nxt=null;
    if(a&&b){const f=b.t>a.t?(now-a.t)/(b.t-a.t):0;rk=a.k+(b.k-a.k)*f;
-    if(Math.abs(b.k-a.k)<1.5){info={k:'port',p:a.e.port,a:fmtH(a.t),b:fmtH(b.t)}}else info={k:'leg',p:a.e.port,q:b.e.port,a:fmtH(a.t),b:fmtH(b.t)}}
-   else if(a){rk=a.k;info={k:'last',p:a.e.port,a:fmtH(a.t)}}else{rk=b.k;info={k:'port',p:b.e.port,a:'',b:fmtH(b.t)}}
+    if(Math.abs(b.k-a.k)<1.5){info={k:'port',p:a.e.port,a:fmtH(a.lt),b:fmtH(b.lt)}}else info={k:'leg',p:a.e.port,q:b.e.port,a:fmtH(a.lt),b:fmtH(b.lt)}}
+   else if(a){rk=a.k;info={k:'last',p:a.e.port,a:fmtH(a.lt)}}else{rk=b.k;info={k:'port',p:b.e.port,a:'',b:fmtH(b.lt)}}
    const after=L.filter(x=>x.t>now&&Math.abs(x.k-rk)>2);nxt=after[0]||null;
    if(nxt)dn=nxt.k<rk;else{const bef=L.filter(x=>x.t<=now&&Math.abs(x.k-rk)>2).pop();dn=bef?bef.k>rk:true}
    return {rk,dn,to:nxt?String(nxt.e.port||'').split('/')[0]:null,r1:nxt?nxt.k:(dn?rk-60:rk+60),info,h:nowH()}}catch(e){console.warn(e);return null}}
@@ -21057,8 +21056,8 @@ body.drum-on #top .shw:is(:hover,:focus-within,.open)::before,body.drum-on #top 
 .drm .dri svg{width:22px;height:15px;flex:none;border-radius:3px}
 /* the roundness of the drum: darker towards the edges, a faint light line in the middle */
 .drm i.drs{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
- background:linear-gradient(to bottom,rgba(3,8,16,.6) 0,rgba(3,8,16,.12) 30%,rgba(255,255,255,.05) 50%,rgba(3,8,16,.12) 70%,rgba(3,8,16,.6) 100%)}
-[data-theme=light] .drm i.drs{background:linear-gradient(to bottom,rgba(16,35,61,.28) 0,rgba(16,35,61,.05) 30%,rgba(255,255,255,.4) 50%,rgba(16,35,61,.05) 70%,rgba(16,35,61,.28) 100%)}
+ background:linear-gradient(to bottom,rgba(3,8,16,.3) 0,transparent 27%,rgba(255,255,255,.05) 27%,rgba(255,255,255,.05) 73%,transparent 73%,rgba(3,8,16,.3) 100%)}
+[data-theme=light] .drm i.drs{background:linear-gradient(to bottom,rgba(16,35,61,.14) 0,transparent 27%,rgba(59,140,255,.09) 27%,rgba(59,140,255,.09) 73%,transparent 73%,rgba(16,35,61,.14) 100%)}
 #top .drmb.drmon{box-shadow:inset 0 2px 6px rgba(0,0,0,.3)!important}
 body.lite .drm .dri,body.noan-pages .drm .dri{transition:none}
 
@@ -21081,33 +21080,32 @@ body.lite .drm .dri,body.noan-pages .drm .dri{transition:none}
    'Pointez le bouton du navire : un petit tambour tourne à l’intérieur — le navire choisi au milieu, les autres au-dessus et en dessous. Tournez avec la molette ou deux doigts, ou cliquez le voisin ; cliquez celui du milieu ou éloignez la souris et l’application passe à ce navire. Le drapeau de langue s’étire en bouton avec le même tambour de langues. Chaque navire s’enclenche avec un léger clic ; sur le trackpad, un court glissement avance d’un navire et l’élan après avoir levé les doigts est ignoré. Les touches ↑ ↓ et Entrée fonctionnent aussi.']};
  const w=k=>{const r=W[k];return r?(r[I8[L()]]||r[0]):k};
  const calm=()=>document.body.classList.contains('lite')||document.body.classList.contains('noan-pages')||matchMedia('(prefers-reduced-motion: reduce)').matches;
- const ROW=21;
+ const ROW=14.5;
  let D=null; // {wrap,btn,kind,items:[{html,act}],cur,pos,el,t}
  function itemsShip(wr){try{window.avShipFill&&avShipFill(wr)}catch(e){}
   const out=[...wr.querySelectorAll('.shdd .shqr[data-shgo]')].map(b=>({html:`<b data-nolang>${(b.querySelector('b')||{}).textContent||''}</b>`,el:b,cur:b.classList.contains('cur')}));
-  const fl=wr.querySelector('.shdd .shi[data-act=fleet]');if(fl&&out.length)out.push({html:'<b>Fleet</b>',el:fl,cur:S.view==='fleet'});
   return out}
  function itemsLang(wr){return [...wr.querySelectorAll('.lgdd .lgi[data-lg]')].map(b=>{const f=b.querySelector('svg');const n=b.querySelector('span');return {html:(f?f.outerHTML:'')+`<b data-nolang>${n?n.textContent:''}</b>`,el:b,cur:b.classList.contains('on')}})}
  function paint(){if(!D)return;const n=D.items.length;D.el.querySelectorAll('.dri').forEach((e,i)=>{const d=i-D.pos,a=Math.abs(d),vis=a<1.6;
-  e.style.transform=`perspective(160px) translateY(${(d*ROW).toFixed(1)}px) rotateX(${(-d*58).toFixed(1)}deg) scale(${(1-Math.min(a,2)*.12).toFixed(3)})`;
-  e.style.opacity=vis?Math.max(0,1-a*.55).toFixed(2):'0';e.style.pointerEvents=vis?'auto':'none'})}
+  e.style.transform=`perspective(160px) translateY(${(d*ROW).toFixed(1)}px) rotateX(${(-d*34).toFixed(1)}deg) scale(${(1-Math.min(a,2)*.27).toFixed(3)})`;
+  e.style.opacity=vis?Math.max(0,1-a*.3).toFixed(2):'0';e.style.pointerEvents=vis?'auto':'none'});const wh=D.btn.querySelector('.whl');if(wh)wh.style.setProperty('--wp',(-(D.pos%3)*4)+'px')}
  function open(wr,kind){if(D&&D.wrap===wr)return;close(false);if(document.body.classList.contains('mobile'))return;
   const btn=kind==='ship'?wr.querySelector('.btn.shipsw'):wr.querySelector('.btn.lang');if(!btn)return;
   const items=kind==='ship'?itemsShip(wr):itemsLang(wr);if(items.length<2)return;
   const cur=Math.max(0,items.findIndex(x=>x.cur));
   const el=document.createElement('div');el.className='drm';el.setAttribute('aria-hidden','true');
-  const l0=kind==='ship'?56:10,r0=kind==='ship'?26:10;
+  const l0=kind==='ship'?56:10,r0=kind==='ship'?28:26;
   el.innerHTML=items.map((x,i)=>`<span class=dri data-dri=${i} style="left:${l0}px;right:${r0}px">${x.html}</span>`).join('')+'<i class=drs></i>';
   btn.classList.add('drmb');
   D={wrap:wr,btn,kind,items,cur,pos:cur,el};
   btn.appendChild(el);btn.classList.add('drmon');paint();
-  el.addEventListener('click',e=>{const t=e.target.closest('.dri');if(!t)return;e.preventDefault();e.stopPropagation();const i=+t.dataset.dri;if(i===D.pos)commit();else{D.pos=i;paint()}},true)}
- function commit(){if(!D)return;const x=D.items[D.pos],same=D.pos===D.cur;close(true);if(!same&&x&&x.el){try{x.el.click()}catch(e){}}}
+  el.addEventListener('click',e=>{const t=e.target.closest('.dri');if(!t)return;e.preventDefault();e.stopPropagation();const i=+t.dataset.dri;if(i===D.pos)commit(true);else{D.pos=i;paint()}},true)}
+ function commit(go){if(!D)return;const x=D.items[D.pos],same=D.pos===D.cur,k=D.kind;close(true);if(go&&same&&k==='ship'&&S.view==='fleet'){try{goView('dash')}catch(e){}return}if(!same&&x&&x.el){try{x.el.click()}catch(e){}}}
  function close(){if(!D)return;const d=D;D=null;try{d.el.remove()}catch(e){}d.btn.classList.remove('drmon','drmb')}
  document.addEventListener('pointerover',e=>{const t=e.target;if(!t||!t.closest)return;
   const ws=t.closest('#top .shw'),wl=t.closest('#top .lgw');
-  if(ws&&(!D||D.wrap!==ws)){clearTimeout(open.t);open.t=setTimeout(()=>{try{open(ws,'ship')}catch(x){console.warn('drum',x)}},90)}
-  else if(wl&&(!D||D.wrap!==wl)){clearTimeout(open.t);open.t=setTimeout(()=>{try{open(wl,'lang')}catch(x){console.warn('drum',x)}},90)}},true);
+  if(ws&&(!D||D.wrap!==ws)){clearTimeout(open.t);open.t=setTimeout(()=>{if(!ws.matches(':hover'))return;try{open(ws,'ship')}catch(x){console.warn('drum',x)}},90)}
+  else if(wl&&(!D||D.wrap!==wl)){clearTimeout(open.t);open.t=setTimeout(()=>{if(!wl.matches(':hover'))return;try{open(wl,'lang')}catch(x){console.warn('drum',x)}},90)}},true);
  document.addEventListener('pointerout',e=>{if(!D)return;const r=e.relatedTarget;if(r&&D.wrap.contains(r))return;if(!D.wrap.contains(e.target))return;clearTimeout(open.t);
   clearTimeout(close.t);close.t=setTimeout(()=>{if(D&&!D.wrap.matches(':hover'))commit()},220)},true);
  /* ---- turning (6.12.2026): a mouse wheel moves one notch per click; the trackpad has to travel a set distance for each ship,
@@ -21134,7 +21132,10 @@ body.lite .drm .dri,body.noan-pages .drm .dri{transition:none}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();step(e.key==='ArrowDown'?1:-1)}else if(e.key==='Enter'){e.preventDefault();commit()}});
  try{AN.defs.push(['drumtick','Drum click','A soft click and a small jolt at every ship or language as the drum turns, like the notches of a real wheel'])}catch(e){}
  /* the top bar is drawn again on every render: a drum in it goes away with the old button */
- try{const _rr=renderTop;renderTop=function(){if(D)close();return _rr.apply(this,arguments)}}catch(e){}
+ try{const _rr=renderTop;renderTop=function(){if(D)close();const r=_rr.apply(this,arguments);try{const w0=document.querySelector('#top .shw');if(w0)w0.classList.toggle('nowh',itemsShip(w0).length<2)}catch(e){}return r}
+ /* ▲ ▼ of the little wheel; with one ship only there is nothing to turn: a click opens the list of ships */
+ document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('#top .whl');if(h){e.preventDefault();e.stopPropagation();const wr=h.closest('.shw,.lgw');if(!wr)return;if(!D||D.wrap!==wr)open(wr,wr.classList.contains('shw')?'ship':'lang');if(D){const q=h.getBoundingClientRect();step(e.clientY<q.top+q.height/2?-1:1)}return}
+  const b=e.target.closest&&e.target.closest('#top .shw.nowh .shipsw');if(b&&!document.body.classList.contains('mobile')){e.preventDefault();e.stopPropagation();try{act('ships')}catch(x){}}},true);}catch(e){}
  document.body&&document.body.classList.add('drum-on');
  const boot=setInterval(()=>{if(document.body){clearInterval(boot);document.body.classList.add('drum-on')}},200);
  try{const x={v:'dash',s:'#top .shw',pre:()=>{}};Object.defineProperty(x,'t',{get:()=>w('tt'),enumerable:true});Object.defineProperty(x,'d',{get:()=>w('td'),enumerable:true});TOUR.all().push(x)}catch(e){}
@@ -22846,6 +22847,7 @@ body.sxon #p-dash .chip.mqon .mqi,body.av-busy #p-dash .chip.mqon .mqi{animation
 #top .bdx .bdxs{font-weight:800;color:var(--mut);width:5px;text-align:center;font-size:13px}
 #top .bdx.c1 .bdxn{display:none}#top .bdx.c2 .bdxl{display:none}#top .bdx.c3 .bdxt em,#top .bdx.c3 .bdxk b{display:none}
 body.lite #top .bdx .bdxc{transition:none}
+#top .bdx .bdxz{font-size:9px;font-weight:700;color:var(--mut);margin-left:4px;letter-spacing:.03em}
 @media (prefers-reduced-motion:reduce){#top .bdx .bdxc{transition:none}}
 /* the arrival chip is now in the top bar */
 #p-dash .chip.blue[data-day]{display:none!important}
@@ -22870,25 +22872,29 @@ body.lite #top .bdx .bdxc{transition:none}
  function hhmm(tz){try{return new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}catch(e){const n=new Date();return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')}}
  /* the next two events from now */
  function next(){try{if(!M.ok)return null;const t0=todayIdx(),now=Date.now(),out=[];
-   for(let i=Math.max(0,t0-1);i<Math.min(M.days.length,t0+21)&&out.length<2;i++){const d=M.days[i];(d.ev||[]).forEach(e=>{if(out.length>=2||!/^(Arrival|Departure)$/i.test(e.type||''))return;const tz=tzOf(e.rkm),at=abs(e.d||d.d,e.t,tz);if(at>now-60e3)out.push({e,i,tz,at})})}
+   for(let i=Math.max(0,t0-1);i<Math.min(M.days.length,t0+21)&&out.length<2;i++){const d=M.days[i];(d.ev||[]).forEach(e=>{if(out.length>=2||!/^(Arrival|Departure)$/i.test(e.type||''))return;const tz=tzOf(e.rkm!=null?e.rkm:portRkm(e.port)),at=abs(e.d||d.d,e.t,tz);if(at>now-60e3)out.push({e,i,tz,at})})}
    return out.length?out:null}catch(e){return null}}
  const dayL=(d,tz)=>{try{return new Date(d+'T12:00:00Z').toLocaleDateString(LC[lg()]||'en-GB',{weekday:'short',day:'numeric',month:'short'})}catch(e){return d}};
  const left=ms=>{const m=Math.max(0,Math.round(ms/6e4));if(m<1)return w('now');const d=Math.floor(m/1440),h=Math.floor(m%1440/60),mi=m%60;
   if(d>0)return `${w('in')} ${d} d ${h} ${w('h')}`.trim();return `${w('in')} ${h?h+' '+w('h')+' ':''}${mi} ${w('m')}`.trim()};
  /* drum digits: each digit is a column 0–9 moved by one transform */
  const drum=s=>[...s].map(c=>/\d/.test(c)?`<span class=bdxd><span class=bdxc style="transform:translateY(-${+c}0%)">${'0123456789'.split('').map(n=>`<i>${n}</i>`).join('')}</span></span>`:`<span class=bdxs>${c}</span>`).join('');
+ /* zone of the ship now: under way → of the river km it is at, otherwise → of the port it is in */
+ let zC=null;function shipTz(){if(!zC||Date.now()-zC.t>15e3||zC.s!==M.sched)zC={t:Date.now(),s:M.sched,z:shipTz0()};return zC.z}
+ function shipTz0(){try{const p=window.PASS&&PASS.at();if(p)return tzOf(p.k);let l=null;const t0=todayIdx(),now=Date.now();for(let i=Math.max(0,t0-3);i<=t0;i++)(M.days[i].ev||[]).forEach(e=>{if(!e.port||/passing/i.test(e.type+' '+e.port))return;const k=e.rkm!=null?e.rkm:portRkm(e.port),z=tzOf(k);if(!e.t||abs(e.d||M.days[i].d,e.t,z)<=now)l=z});if(l)return l;return tzOf(portRkm(M.days[t0].port))}catch(e){const N=next();return N?N[0].tz:'Europe/Vienna'}}
+ const zn=z=>{const s=offMin(z,Date.now())>offMin(z,Date.UTC(new Date().getFullYear(),0,10));return (z==='Europe/Bucharest'?'EE':'CE')+(s?'ST':'T')};
  let el=null,lastSig='';
- function html(){const N=next();if(!N)return '';const a=N[0],e=a.e,arr=/arr/i.test(e.type),tz=N[0].tz,b=N[1];
+ function html(){const N=next();if(!N)return '';const a=N[0],e=a.e,arr=/arr/i.test(e.type),stz=shipTz(),b=N[1];
   return `<div class="bdx ${arr?'arr':'dep'}" data-tbday="${a.i}" title="${E(e.port)} · ${E(e.type)} ${E(e.t)}${e.note?' · '+E(e.note):''}">
    <span class=bdxk>${arr?'⚓':'⛴'} <b>${E(w(arr?'Arrival':'Departure'))}</b></span><span class=bdxp data-nolang>${E(e.port)}</span>
    <span class=bdxt data-nolang><em>${E(dayL(e.d||M.days[a.i].d))}</em> <b>${E(e.t)}</b></span><span class=bdxl data-nolang>${E(left(a.at-Date.now()))}</span>
    ${b?`<span class=bdxn data-nolang>${E(w('then'))} ${E(w(/arr/i.test(b.e.type)?'Arrival':'Departure').toLowerCase())} ${E(b.e.t)}${b.e.port!==e.port?' '+E(b.e.port):''}</span>`:''}
-   <span class=bdxclk title="${E(w('st'))} · ${tz.split('/')[1]}" data-tz="${tz}">${drum(hhmm(tz))}</span></div>`}
+   <span class=bdxclk title="${E(w('st'))} · ${zn(stz)}" data-tz="${stz}">${drum(hhmm(stz))}<small class=bdxz>${zn(stz)}</small></span></div>`}
  function mount(){const top=document.getElementById('top');if(!top)return;if(!M||!M.ok){if(el)el.remove();el=null;return}
   if(!el||!el.isConnected){lastSig='';el=document.createElement('div');el.className='bdxw';top.appendChild(el);el.addEventListener('click',ev=>{const d=ev.target.closest('[data-tbday]');if(!d)return;try{{const k=+d.dataset.tbday;if(!M.days[k])return;S.li=k}S.mm=0;S.my=0;goView('cal')}catch(x){}})}
   const h=html();if(h!==lastSig){lastSig=h;el.innerHTML=h}fit();setTimeout(fit,250);setTimeout(fit,1200)}
  /* the clock alone moves every 20 s: only the digit columns change (CSS transition) */
- function tick(){if(!el||!el.isConnected){mount();return}const c=el.querySelector('.bdxclk');if(!c)return mount();const v=hhmm(c.dataset.tz),cols=c.querySelectorAll('.bdxc');let k=0;
+ function tick(){if(!el||!el.isConnected){mount();return}const c=el.querySelector('.bdxclk');if(!c||c.dataset.tz!==shipTz())return mount();const v=hhmm(c.dataset.tz),cols=c.querySelectorAll('.bdxc');let k=0;
   [...v].forEach(ch=>{if(/\d/.test(ch)){const col=cols[k++];if(col)col.style.transform=`translateY(-${+ch}0%)`}});
   const l=el.querySelector('.bdxl'),N=next();if(l&&N){const t=left(N[0].at-Date.now());if(l.textContent!==t)l.textContent=t}if(N&&+el.querySelector('.bdx').dataset.bdxday!==N[0].i)mount()}
  /* keep it out of the way of the buttons: drop "then …", then the countdown, then the day, when space is short */
@@ -22903,7 +22909,7 @@ body.lite #top .bdx .bdxc{transition:none}
  new MutationObserver(R=>{if(R.some(r=>!(el&&el.contains(r.target))))refit()}).observe(document.getElementById('top')||document.body,{childList:true,subtree:true});
  try{new ResizeObserver(refit).observe(document.getElementById('top'))}catch(e){}
  setInterval(tick,20000);/* PERF 10.12: the 1.5 s re-measure forced a layout of the whole page (stutter on Water levels) → only on change */try{document.fonts&&document.fonts.ready.then(refit)}catch(e){}addEventListener('resize',()=>{try{fit()}catch(e){}});setTimeout(mount,600);
- window.BOARD={mount,next,fit:()=>fit()};
+ window.BOARD={mount,next,shipTz,hhmm,tzOf,offMin,abs,fit:()=>fit()};
  try{const T={en:['Next port on every page','In the middle of the top bar: the next arrival or departure of the ship — port, day, time and how long until then — and the ship\'s clock with turning drum digits (ship time: EET below Danube km 845, CET above). Click it for that day in the calendar. The Crew panel keeps its space for the crew.'],
    ro:['Următorul port pe fiecare pagină','În mijlocul barei de sus: următoarea sosire sau plecare a navei — port, zi, oră și cât mai e — și ceasul navei cu cifre pe tambur. Clic: acea zi în calendar.'],
    hu:['A következő kikötő minden oldalon','A felső sáv közepén: a hajó következő érkezése vagy indulása — kikötő, nap, idő, mennyi van hátra — és a hajó órája forgó számjegyekkel. Kattintás: az a nap a naptárban.'],
@@ -22961,15 +22967,16 @@ body.lite #top .bdx .bdxc{transition:none}
  /* the first jump from today on, in the next 21 days */
  function first(){try{const S0=portSegs(),t=todayIdx();for(let k=0;k<S0.length-1;k++){if(S0[k+1].a<t)continue;if(S0[k].b>t+21)break;const j=bad(S0[k],S0[k+1]);if(j)return j}}catch(e){}return null}
  const dl=i=>{try{return new Date(M.days[i].d+'T12:00:00Z').toLocaleDateString(LC[lg()]||'en-GB',{weekday:'short',day:'numeric',month:'short'})}catch(e){return ''}};
- function note(){const j=first();if(!j)return '';const dd=j.days===0?w('d0'):j.days===1?w('d1'):w('dn',j.days);
-  return `<div class=jmpn data-jmpday="${j.b}" title="${E(j.p)} → ${E(j.q)}">⚠ <span>${E(w('j',j.p,dl(j.a),j.q,dl(j.b),j.km.toLocaleString(LC[lg()]||'en-GB'),dd))}</span></div>`}
+ function recent(){try{const S0=portSegs(),t=todayIdx();for(let k=S0.length-2;k>=0;k--){if(S0[k+1].a>=t)continue;if(S0[k+1].a<t-14)break;const j=bad(S0[k],S0[k+1]);if(j)return j}}catch(e){}return null}
+ function note(){let j=first(),sb='';try{if(window.SWAP){if(j)sb=SWAP.btn(j);if(!sb&&!SWAP.cfg()){const q=recent(),b=q?SWAP.btn(q):'';if(b){j=j||q;sb=b}}}}catch(e){}if(!j)return '';const dd=j.days===0?w('d0'):j.days===1?w('d1'):w('dn',j.days);
+  return `<div class=jmpn data-jmpday="${j.b}" title="${E(j.p)} → ${E(j.q)}">⚠ <span>${E(w('j',j.p,dl(j.a),j.q,dl(j.b),j.km.toLocaleString(LC[lg()]||'en-GB'),dd))}</span>${sb}</div>`}
  try{const _ms=mapSVG;mapSVG=function(segs,cur,W,H){let o=null;try{o=pick(segs,cur)}catch(e){}
   const list=o?o.map(k=>segs[k]):segs,c2=o?(cur<0?-1:o.indexOf(cur)):cur;let svg=_ms.call(this,list,c2,W,H);
   /* the port window on hover / click (mbShow, openPort) reads data-s as an index into portSegs(): give each point its own day's segment */
   try{const PS=portSegs(),pidx=g=>{if(!g)return -1;if(g.si!=null&&PS[g.si]&&g.a>=PS[g.si].a&&g.a<=PS[g.si].b)return g.si;let k=PS.findIndex(p=>g.a>=p.a&&g.a<=p.b);return k};
    svg=svg.replace(/data-s=(\d+)/g,(m,k)=>{const r=pidx(list[+k]);return 'data-s='+(r>=0?r:k)})}catch(e){}
   let n='';try{n=note()}catch(e){}return n+svg}}catch(e){console.warn('jump',e)}
- document.addEventListener('click',e=>{const n=e.target.closest&&e.target.closest('.jmpn[data-jmpday]');if(!n)return;e.stopPropagation();try{S.li=+n.dataset.jmpday;S.mm=0;S.my=0;goView('cal')}catch(x){}},true);
+ document.addEventListener('click',e=>{const n=e.target.closest&&e.target.closest('.jmpn[data-jmpday]');if(!n||e.target.closest('[data-swp]'))return;e.stopPropagation();try{S.li=+n.dataset.jmpday;S.mm=0;S.my=0;goView('cal')}catch(x){}},true);
  window.JUMP={first,bad,cut,pick,dist,note};
 })();
 </script>
@@ -23061,7 +23068,7 @@ body.lite #p-dash .map .rrsp{display:none}
   const crOn=typeof CRIT!=='undefined'&&CRIT.on,PX=36,PT=34+(nt?30:0)+(crOn?30:0),PB=40,sc=Math.min((W-2*PX)/((x1-x0)||1),(H-PT-PB)/((y1-y0)||1)),ox=(W-(x1-x0)*sc)/2-x0*sc,oy=PT+((H-PT-PB)-(y1-y0)*sc)/2-y0*sc;
   const X=p=>[ox+p[0]*sc,oy+p[1]*sc];let d='';G.pts.forEach((p,i)=>{const [x,y]=X(p);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)});
   const at=km=>{const ll=ENCAX.at(km);return X(G.rot(ll))};
-  LAST={W,H,PX,PT,PB,k1,k2,box:(a,b)=>{const q=G.pts.filter(p=>p[2]<=a&&p[2]>=b).map(X).concat([at(a),at(b)]);return [Math.min(...q.map(v=>v[0])),Math.min(...q.map(v=>v[1])),Math.max(...q.map(v=>v[0])),Math.max(...q.map(v=>v[1]))]}};
+  LAST={W,H,PX,PT,PB,k1,k2,at,box:(a,b)=>{const q=G.pts.filter(p=>p[2]<=a&&p[2]>=b).map(X).concat([at(a),at(b)]);return [Math.min(...q.map(v=>v[0])),Math.min(...q.map(v=>v[1])),Math.max(...q.map(v=>v[0])),Math.max(...q.map(v=>v[1]))]}};
   let s=`<svg width=${W} height=${H} class=rrv><defs><filter id=rrgl><feGaussianBlur stdDeviation=3.5 /></filter><path id=rrp d="${d}" /></defs>`;
   /* colour by water: between two following stops the same status as on the old map (good · getting shallow · too low · high · dam) */
   const RC={good:'#3e9d68',shallow:'#e39a38',low:'#d65a52',high:'#8a52d0',dam:'#35a3ad'};
@@ -23133,8 +23140,281 @@ body.lite #p-dash .map .rrsp{display:none}
 
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-rrm]');if(!b)return;e.stopPropagation();if(RZ.on){clearTimeout(RZ.tm);RZ.on=false;VIEW=null}MODE=b.dataset.rrm;try{localStorage.setItem('av_rriv',MODE)}catch(x){}try{render()}catch(x){}},true);
  try{TOUR.all().push({v:'dash',s:'#p-dash .wvpbtn',t:'The wave on the river',d:'▶ next to the wave button shows the wave on the river map: the river swells where the wave is and the swell travels down the river day by day; its label gives the height and the nearest gauge. Everything else fades so you see only the river, the wave and the ship moving with the schedule; a dashed ring marks where the ship meets the wave. The day strip under the map plays and pauses, and you can click a day or drag along it. ✕ or Esc closes it.'})}catch(e){}
- window.RRIV={svgFor,stops,repaint,zoom:{reset:()=>{clearTimeout(RZ.tm);VIEW=null;RZ.i=0;RZ.busy=false},resume:()=>{if(RZ.on){RZ.i=0;arm()}},start:zstart,stop:zstop,pause:zpause,state:()=>({on:RZ.on,i:RZ.i,paused:RZ.paused})}};
+ window.RRIV={svgFor,stops,repaint,critReal,last:()=>LAST,zoom:{reset:()=>{clearTimeout(RZ.tm);VIEW=null;RZ.i=0;RZ.busy=false},resume:()=>{if(RZ.on){RZ.i=0;arm()}},start:zstart,stop:zstop,pause:zpause,state:()=>({on:RZ.on,i:RZ.i,paused:RZ.paused})}};
  try{TOUR.all().push({v:'dash',s:'#p-dash [data-rrz=go]',t:'The river map loops to the ship',d:'Like the screens on board: the river map shows the cruise, then flies in to the next 3 days, the next day and the ship close up, and back out again — 10 seconds on each stage, round and round. It waits while the wave view, a side panel or a pop-up is open. ❚❚ pauses it, ✕ switches it off (▶ Zoom to the ship switches it on again).'})}catch(e){}
+})();
+</script>
+<style id=passcss>
+/* ===== PASS / SWAP (15.12.2026) ===== */
+#p-dash .map svg.pssv{--pnight:#6f7cff;--pday:#f5b942;--pdone:#33496a;--phal:.2}
+:root[data-theme=light] #p-dash .map svg.pssv{--pnight:#5560d8;--pday:#e0a020;--pdone:#b3c4d9;--phal:.22}
+#p-dash .map .psh{position:absolute;left:18px;top:4px;z-index:3;font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap;pointer-events:none}
+#p-dash .map .psh b{font-size:13.5px;color:var(--tx);font-weight:800}
+#p-dash .map .critbar~.psh,#p-dash .map .jmpn~.psh{top:40px}
+#p-dash .map .psw{position:absolute;left:10px;bottom:6px;z-index:3;font-size:10.5px;font-weight:700;color:var(--amb);background:var(--glass2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer}
+#p-dash .map .rroff~.psw{bottom:34px}
+#p-dash .map:has(.wvday) .psw{display:none}
+#p-dash .jmpn .swpb{flex:none;align-self:center;border:0;border-radius:999px;background:var(--blue);color:#fff;font:700 11px inherit;font-family:inherit;padding:5px 12px;cursor:pointer;white-space:nowrap}
+#p-dash .jmpn span{flex:1}
+.ustrip .psti{cursor:default;justify-content:center;gap:1px;white-space:nowrap;overflow:hidden}
+.ustrip .psti:hover{transform:none;border-color:var(--line)}
+.ustrip .psti small{font-size:10.5px;color:var(--mut);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.ustrip .psti b{font-size:16px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}
+.ustrip .psti b i{font-style:normal;font-size:11px;font-weight:700;color:var(--mut)}
+.swpd{padding:4px 26px 22px;display:flex;flex-direction:column;gap:14px;font-size:13.5px;line-height:1.5}
+.swpd label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mut);font-weight:600;flex:1 1 150px}
+.swpd select,.swpd input{height:38px;border-radius:11px;border:1px solid var(--line);background:var(--glass2);color:var(--tx);font:600 14px inherit;font-family:inherit;padding:0 10px;color-scheme:dark}
+:root[data-theme=light] .swpd select,:root[data-theme=light] .swpd input{color-scheme:light}
+.swpd .r{display:flex;gap:12px;flex-wrap:wrap}.swpd .pv{color:var(--tx);font-weight:600}
+/* the drum shows at rest: a small ribbed wheel with arrows inside the ship and the language button */
+.whl{position:relative;flex:none;width:12px;height:30px;margin-left:auto;display:block;pointer-events:auto;cursor:pointer;z-index:4}
+.whl::before,.whl::after{content:"";position:absolute;left:2px;border:4px solid transparent}
+.whl::before{top:-4px;border-bottom-color:var(--teal)}.whl::after{bottom:-4px;border-top-color:var(--teal)}
+.whl u{position:absolute;left:0;right:0;top:6px;bottom:6px;border-radius:4px;overflow:hidden;background:rgba(23,195,178,.22);box-shadow:inset 0 0 0 1px rgba(23,195,178,.5)}
+.whl u::before{content:"";position:absolute;left:2px;right:2px;top:-12px;bottom:-12px;background:repeating-linear-gradient(to bottom,var(--teal) 0 1.5px,transparent 1.5px 4px);transform:translateY(var(--wp,0px));transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.whl u::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(3,8,16,.62),transparent 38% 62%,rgba(3,8,16,.62))}
+[data-theme=light] .whl u::after{background:linear-gradient(to bottom,rgba(16,35,61,.3),transparent 38% 62%,rgba(16,35,61,.3))}
+.shw.nowh .whl{display:none}
+#top .shw .btn.shipsw .whl{margin-right:6px}
+#top .lgw .btn.lang .whl{position:absolute;right:10px;top:50%;margin:-15px 0 0}
+body.drum-on #top .lgw:not(:hover):not(:focus-within):not(.open) .btn.ib.lang{min-width:66px;padding:0 27px 0 9px!important}
+body.drum-on #top .lgw:not(:hover):not(:focus-within):not(.open) .btn.ib.lang .flg{left:9px;margin:0}
+body.drum-on #top .lgw:not(:hover):not(:focus-within):not(.open) .btn.ib.lang b{width:30px;text-align:center}
+#top .btn.shipsw.fleetsw{padding-right:14px!important}
+body.lite .whl u::before{transition:none}
+@media (prefers-reduced-motion:reduce){.whl u::before{transition:none}}
+#p-dash .mappanel:has(svg.pssv) .ph3>span>em{display:none}
+</style>
+<script id=passjs>
+/* ===== SWAP (15.12.2026) — two ships that swapped their itineraries: for the chosen days the app takes the sailing schedule of the
+   other ship (already stored on this device from the Nautical file). Nothing is changed in the files or in the stored schedules.
+   ===== PASS (15.12.2026) — the dashboard river map while the ship is SAILING: only the stretch of the passage (from – to), the ship where
+   it is (GPS / AIS) or where it should be (by the hours, time in the locks taken out), night and day stretches, a dot for every hour.
+   In port: the whole cruise, as before. Everything moves once in 30 s; nothing animates all the time. ===== */
+(function(){
+ const I8={en:0,bg:1,ro:2,hu:3,sk:4,nl:5,de:6,fr:7},LC={en:'en-GB',bg:'bg-BG',ro:'ro-RO',hu:'hu-HU',sk:'sk-SK',nl:'nl-NL',de:'de-DE',fr:'fr-FR'};
+ const lg=()=>{try{return LG.cur()}catch(e){return 'en'}};
+ const TX={
+  av:['Average speed','Средна скорост','Viteza medie','Átlagsebesség','Priemerná rýchlosť','Gemiddelde snelheid','Durchschnittstempo','Vitesse moyenne'],
+  so:['So far','Досега','Până acum','Eddig','Doteraz','Tot nu toe','Bisher','Jusqu’ici'],
+  pl:['by the plan','по графика','după plan','terv szerint','podľa plánu','volgens plan','nach Plan','selon le plan'],
+  mv:['without locks {0} km/h','без шлюзовете {0} km/h','fără ecluze {0} km/h','zsilipek nélkül {0} km/h','bez komôr {0} km/h','zonder sluizen {0} km/h','ohne Schleusen {0} km/h','hors écluses {0} km/h'],
+  nl:['no locks on the way','без шлюзове по пътя','fără ecluze pe drum','nincs zsilip az úton','bez komôr na trase','geen sluizen onderweg','keine Schleusen','sans écluse'],
+  nw:['Now','Сега','Acum','Most','Teraz','Nu','Jetzt','Maintenant'],nr:['near {0}','близо до {0}','lângă {0}','{0} közelében','pri {0}','bij {0}','bei {0}','près de {0}'],
+  lk:['in lock {0}','в шлюз {0}','în ecluza {0}','zsilipben: {0}','v komore {0}','in sluis {0}','in Schleuse {0}','écluse {0}'],
+  rm:['Remaining','Остават','Rămân','Hátravan','Zostáva','Nog te gaan','Verbleibend','Reste'],ar:['Arrives','Пристига','Sosește','Érkezik','Príchod','Aankomst','Ankunft','Arrivée'],
+  el:['{0} earlier','{0} по-рано','cu {0} mai devreme','{0} korábban','o {0} skôr','{0} eerder','{0} früher','{0} plus tôt'],la:['{0} later','{0} по-късно','cu {0} mai târziu','{0} később','o {0} neskôr','{0} later','{0} später','{0} plus tard'],
+  ot:['on time','навреме','la timp','időben','načas','op tijd','pünktlich','à l’heure'],
+  ne:['To be on time','За да е навреме','Ca să fie la timp','Hogy időben érjen','Aby prišla načas','Om op tijd te zijn','Um pünktlich zu sein','Pour être à l’heure'],
+  by:['until {0}','до {0}','până la {0}','{0}-ig','do {0}','tot {0}','bis {0}','jusqu’à {0}'],
+  nd:['Night / day','Нощем / денем','Noaptea / ziua','Éjjel / nappal','V noci / cez deň','Nacht / dag','Nachts / tags','Nuit / jour'],
+  wc:['Whole cruise','Целият круиз','Toată croaziera','Az egész út','Celá plavba','Hele cruise','Ganze Reise','Toute la croisière'],bp:['The passage','Преходът','Trecerea','A szakasz','Úsek plavby','Het traject','Die Etappe','L’étape'],
+  ls:['from the last {0}, {1}','от последния {0}, {1}','de la ultimul {0}, {1}','az utolsó {0} alapján, {1}','od posledného {0}, {1}','vanaf de laatste {0}, {1}','ab letztem {0}, {1}','depuis le dernier {0}, {1}'],
+  sr:['sunrise','изгрев','răsărit','napkelte','východ','zonsop.','Aufgang','lever'],ss:['sunset','залез','apus','napnyugta','západ','zonsond.','Untergang','coucher'],
+  h:['h','ч','h','ó','h','u','h','h'],m:['min','мин','min','p','min','min','min','min'],
+  t:['Ship swap','Размяна на кораби','Schimb de nave','Hajócsere','Výmena lodí','Schepen geruild','Schiffstausch','Échange de navires'],
+  ub:['Use the schedule of {0}','Вземи графика на {0}','Folosește programul {0}','{0} menetrendje','Použiť plán lode {0}','Gebruik schema van {0}','Fahrplan von {0} nehmen','Prendre l’horaire de {0}'],
+  tx:['For these days the app follows the schedule of the other ship: map, calendar, arrivals, weather. Your files stay as they are.','За тези дни приложението следва графика на другия кораб: карта, календар, пристигания, време. Файловете ти остават както са.','În aceste zile aplicația urmează programul celeilalte nave: hartă, calendar, sosiri, vreme. Fișierele rămân neschimbate.','Ezeken a napokon az alkalmazás a másik hajó menetrendjét követi: térkép, naptár, érkezések, időjárás. A fájlok nem változnak.','V tieto dni sa aplikácia riadi plánom druhej lode: mapa, kalendár, príchody, počasie. Súbory sa nemenia.','Op deze dagen volgt de app het schema van het andere schip: kaart, agenda, aankomsten, weer. Je bestanden blijven zoals ze zijn.','An diesen Tagen folgt die App dem Fahrplan des anderen Schiffs: Karte, Kalender, Ankünfte, Wetter. Deine Dateien bleiben unverändert.','Ces jours-là, l’application suit l’horaire de l’autre navire : carte, calendrier, arrivées, météo. Vos fichiers ne changent pas.'],
+  wi:['Ship','Кораб','Navă','Hajó','Loď','Schip','Schiff','Navire'],fr:['From','От','De la','Ettől','Od','Van','Von','Du'],to:['Until (incl.)','До (вкл.)','Până la (incl.)','Eddig (bezárólag)','Do (vrátane)','Tot en met','Bis (einschl.)','Au (inclus)'],
+  ok:['Apply','Приложи','Aplică','Alkalmaz','Použiť','Toepassen','Anwenden','Appliquer'],ef:['End the swap','Край на размяната','Încheie schimbul','Csere vége','Ukončiť výmenu','Ruil beëindigen','Tausch beenden','Terminer l’échange'],
+  ch:['schedule of {0} until {1}','график на {0} до {1}','programul {0} până la {1}','{0} menetrendje eddig: {1}','plán lode {0} do {1}','schema van {0} tot {1}','Fahrplan von {0} bis {1}','horaire de {0} jusqu’au {1}'],
+  no:['No other ship with a schedule on this device. Load the Nautical file in Settings first.','Няма друг кораб с разписание на това устройство. Първо зареди файла Nautical от Настройки.','Nu există altă navă cu program pe acest dispozitiv. Încarcă mai întâi fișierul Nautical din Setări.','Nincs másik hajó menetrenddel ezen az eszközön. Előbb töltsd be a Nautical fájlt a Beállításokban.','Na tomto zariadení nie je iná loď s plánom. Najprv načítaj súbor Nautical v Nastaveniach.','Geen ander schip met een schema op dit apparaat. Laad eerst het Nautical-bestand in Instellingen.','Kein anderes Schiff mit Fahrplan auf diesem Gerät. Lade zuerst die Nautical-Datei in den Einstellungen.','Aucun autre navire avec un horaire sur cet appareil. Chargez d’abord le fichier Nautical dans les Réglages.'],
+  nd0:['No schedule for these days.','Няма разписание за тези дни.','Nu există program pentru aceste zile.','Nincs menetrend ezekre a napokra.','Pre tieto dni nie je plán.','Geen schema voor deze dagen.','Kein Fahrplan für diese Tage.','Pas d’horaire pour ces jours.']};
+ const w=(k,...a)=>{const r=TX[k];let s=r?(r[I8[lg()]]||r[0]):k;a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s};
+ const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+ const H=36e5,p2=n=>String(n).padStart(2,'0');
+
+ /* ---------------------------------------------------------------- SWAP */
+ const KS='av_swap',kv=(a,b)=>IO.kv(a,b);let CF={},OTH={},RAW=null,SUG={};
+ const load=()=>{try{CF=JSON.parse(localStorage.getItem(KS)||'{}')||{}}catch(e){CF={}}};load();
+ const save=()=>{try{localStorage.setItem(KS,JSON.stringify(CF))}catch(e){}};
+ const me=()=>S.ship||'_';
+ const cfg=()=>{const c=CF[me()];return c&&c.id&&c.a&&c.b?c:null};
+ async function other(id){if(OTH[id])return OTH[id];let d=null;try{d=await kv('get','shipd:'+id)}catch(e){}const s=d&&d.sched;if(!s||!s.rows||s.rows.length<2)return null;return OTH[id]={rows:s.rows,ports:s.ports||[]}}
+ const ships=()=>{try{return (IO.SH.all()||[]).filter(s=>s.id!==S.ship&&s.sched)}catch(e){return []}};
+ /* rows of any layout → plain objects */
+ function ev(rows){const h=rows.findIndex(r=>r&&r.some(c=>typeof c==='string'&&/^date$/i.test(c.trim()))),hd=h>=0?rows[h].map(c=>String(c||'').toLowerCase()):[],f=(re,d)=>{const k=hd.findIndex(x=>re.test(x));return k>=0?k:d};
+  const D=f(/date/,0),T0=f(/time|hour/,1),P=f(/port|stop|place|location/,2),K=f(/rkm|km|kilomet/,3),Y=f(/event|type|activity/,4),N=f(/note|remark|comment/,5),C=f(/cruise/,-1);
+  return rows.slice(h+1).filter(r=>r&&asIso(r[D])).map(r=>[asIso(r[D]),hhmm(r[T0]),r[P],r[K]==null?'':r[K],r[Y],r[N]==null?'':r[N],C>=0?(r[C]||''):'','',''])}
+ const HD=['Date','Time','Port','Rkm','Event','Note','Cruise','Day','Confirmed'];
+ try{const _ps=parseSchedule;parseSchedule=function(rows){
+   if(S.demo&&!SWAP.test)return _ps.apply(this,arguments);RAW=rows;const c=cfg(),o=c&&OTH[c.id];
+   M.days.forEach(d=>{if(d._sw){Object.assign(d,d._sw);delete d._sw}});
+   if(!o){if(c)other(c.id).then(x=>{if(x)again()});return _ps.apply(this,arguments)}
+   const _sa=schAfterParse;schAfterParse=()=>{};try{_ps.call(this,rows)}finally{schAfterParse=_sa}
+   const inn=d=>d>=c.a&&d<=c.b,mine=(M.sched||[]).filter(e=>!inn(e.d)).map(e=>[e.d,e.t,e.port,e.rkm==null?'':e.rkm,e.type,e.note,e.cr,e.dy,e.cf]),his=ev(o.rows).filter(r=>inn(r[0]));
+   if(!his.length)return _ps.call(this,rows);
+   const r=_ps.call(this,[HD].concat(mine.concat(his).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:(a[1]||'')<(b[1]||'')?-1:(a[1]||'')>(b[1]||'')?1:0)));
+   const bd={};o.ports.forEach(p=>{const d=asIso(p[0]);if(d&&inn(d)&&p[2])bd[d]=p});
+   M.days.forEach(d=>{const p=bd[d.d];if(!p)return;d._sw={arr:d.arr,dep:d.dep,night:d.night,note:d.note};d.arr=p[3]||'';d.dep=p[4]||'';d.night=p[5]||'';d.note=p[7]||''});
+   return r}}catch(e){console.warn('swap',e)}
+ function again(){if(!M.ok||(S.demo&&!SWAP.test))return;try{parseSchedule(RAW||[]);PS.key=null;PS.cr=false;if(S.startShow===undefined)return;render()}catch(e){console.warn('swap',e)}}
+ /* which ship sails what we should be sailing after a jump: in the same place on the last good day and no jump on the next */
+ async function suggest(j){const k=j.p+j.a+j.q+j.b;if(SUG[k]!==undefined)return;SUG[k]=null;const da=M.days[j.a].d,db=M.days[j.b].d;
+  for(const s of ships()){const o=await other(s.id);if(!o)continue;const E1=ev(o.rows),on=d=>E1.filter(r=>r[0]===d&&r[2]).map(r=>String(r[2]).split('/')[0].trim());
+   const near=(a,b)=>{const x=portRkm(a),y=portRkm(b);return pkey(a)===pkey(b)||(x!=null&&y!=null&&Math.abs(x-y)<=12)};
+   if(!on(da).some(p=>near(p,j.p)))continue;const nx=on(db);if(nx.length&&nx.some(p=>{const d=JUMP.dist(j.p,p);return d!=null&&d<=320*Math.max(j.days,.5)+80})){SUG[k]={id:s.id,n:s.name,a:db};break}}
+  if(SUG[k])try{if(S.view==='dash')RRIV.repaint()}catch(e){}}
+ function btn(j){try{suggest(j).catch(()=>{})}catch(e){}const s=SUG[j.p+j.a+j.q+j.b];return s?`<button class=swpb data-swp=open data-id="${E(s.id)}" data-a="${s.a}">⇄ ${E(w('ub',s.n))}</button>`:''}
+ const dS=d=>{try{return new Date(d+'T12:00:00Z').toLocaleDateString(LC[lg()],{day:'numeric',month:'short'})}catch(e){return d}};
+ function chip(){const c=cfg();return c&&OTH[c.id]?`<button class=psw data-swp=open data-nolang title="${E(w('t'))}">⇄ ${E(w('ch',c.n,dS(c.b)))}</button>`:''}
+ async function prev(){const b=document.querySelector('.swpd');if(!b)return;const id=b.querySelector('select').value,[a,z]=[...b.querySelectorAll('input')].map(x=>x.value),o=await other(id),L=[];if(o)ev(o.rows).filter(r=>r[0]>=a&&r[0]<=z&&r[2]&&!/^passing/i.test(r[2])).forEach(r=>{const n=String(r[2]).trim();if(L[L.length-1]!==n)L.push(n)});
+  const p=b.querySelector('.pv');if(p)p.textContent=L.length?L.slice(0,7).join(' → ')+(L.length>7?' → …':''):w('nd0')}
+ function open(id,a){const L=ships(),c=cfg(),td=M.days[T()].d,A=c?c.a:(a||td),y=A.slice(0,4)+'-12-31',last=M.days[M.days.length-1].d,B=c?c.b:(y<last?y:last);
+  openPop(`<div class=hd style="padding:18px 26px 10px"><h3 style="margin:0">⇄ ${E(w('t'))}</h3><button class=x data-close>✕</button></div><div class=swpd data-nolang>${L.length?`<div>${E(w('tx'))}</div>
+  <div class=r><label>${E(w('wi'))}<select>${L.map(s=>`<option value="${E(s.id)}"${s.id===(c?c.id:id)?' selected':''}>${E(s.name)}</option>`).join('')}</select></label><label>${E(w('fr'))}<input type=date value="${A}"></label><label>${E(w('to'))}<input type=date value="${B}"></label></div><div class=pv></div>
+  <div class=r style="justify-content:flex-end">${c?`<button class=btn data-swp=off>${E(w('ef'))}</button>`:''}<button class="btn p" data-swp=ok>${E(w('ok'))}</button></div>`:`<div>${E(w('no'))}</div>`}</div>`,'swpop');prev()}
+ async function set(id,a,b){const o=await other(id);if(!o||!a||!b||a>b||!ev(o.rows).some(r=>r[0]>=a&&r[0]<=b)){toast(w('nd0'));return false}const s=ships().find(x=>x.id===id);CF[me()]={id,n:s?s.name:id,a,b};save();again();return true}
+ function off(){delete CF[me()];save();again()}
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-swp]');if(!b)return;e.stopPropagation();e.preventDefault();const k=b.dataset.swp;
+  if(k==='open')open(b.dataset.id,b.dataset.a);else if(k==='off'){off();closePop()}else if(k==='ok'){const d=b.closest('.swpd'),[a,z]=[...d.querySelectorAll('input')].map(x=>x.value);set(d.querySelector('select').value,a,z).then(r=>{if(r)closePop()})}},true);
+ document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('.swpd'))prev()});
+ const SWAP=window.SWAP={btn,chip,open,set,off,cfg,again,test:0,_oth:OTH};
+ /* at start the plan may be there before the other ship's schedule has been read */
+ (function(){let n=0;const t=setInterval(()=>{if(++n>120)return clearInterval(t);if(!M.ok||S.demo)return;const c=cfg();if(!c){if(S.ship)clearInterval(t);return}if(OTH[c.id]){clearInterval(t);return}clearInterval(t);other(c.id).then(x=>{if(x)again()})},500)})();
+
+ /* ---------------------------------------------------------------- PASS */
+ const PS={key:null,cr:false,L:null,G:null};
+ const tz=k=>BOARD.tzOf(k),off0=(k,t)=>BOARD.offMin(tz(k),t)*6e4;
+ const nowT=()=>{if(PS.now)return PS.now;try{if(M.cfg.override)return BOARD.abs(M.days[T()].d,p2(new Date().getHours())+':'+p2(new Date().getMinutes()),'Europe/Vienna')}catch(e){}return Date.now()};
+ const name=p=>String(p||'').split('/')[0].replace(/^\s*passing\s+/i,'').trim();
+ const lockH=n=>/Iron Gate I$/i.test(n)?1.5:/Gab/i.test(n)?1:.75;
+ const locks=()=>(window.OBJ3D||[]).filter(o=>o[0]==='danube'&&o[1]==='l'&&o[2]!=null).map(o=>({km:+o[2],n:o[5],h:lockH(o[5])}));
+ /* the passages around today from the schedule: departure → next arrival, "Passing …" as points on the way */
+ let LC0=null;
+ function legs(){const t=T(),ck=t+'|'+(M.sched||[]).length+'|'+(M.days[t]&&M.days[t].port)+'|'+((cfg()||{}).b||'');if(LC0&&LC0.ck===ck&&LC0.s===M.sched)return LC0.L;
+  const X=[];for(let j=Math.max(0,t-2);j<=Math.min(M.days.length-1,t+3);j++)(M.days[j].ev||[]).forEach((e,i)=>{if(!e.t||!e.port||/^\s*(cruise|wachau)/i.test(e.port))return;const ps=/passing/i.test(e.type)||/^\s*passing/i.test(e.port),ty=ps?'p':/^arr/i.test(e.type)?'a':/^dep/i.test(e.type)?'d':'';if(!ty)return;
+   const km=e.rkm!=null?+e.rkm:portRkm(e.port);X.push({T:BOARD.abs(e.d||M.days[j].d,e.t,tz(km)),km,n:name(e.port),ty,o:j*100+i})});
+  X.sort((a,b)=>a.T-b.T||a.o-b.o);const O=[],LK=locks();let d=null,via=[];
+  X.forEach(e=>{if(e.ty==='p'){if(d&&e.km!=null)via.push(e);return}if(e.ty==='d'){d=e;via=[];return}
+   if(d&&d.km!=null&&e.km!=null&&Math.abs(d.km-e.km)>=3&&e.T>d.T&&e.T-d.T<60*H){const u=Math.sign(e.km-d.km);let lk=d.km,lt=d.T;via=via.filter(v=>{const ok=(v.km-lk)*u>1&&(e.km-v.km)*u>1&&v.T>lt&&v.T<e.T;if(ok){lk=v.km;lt=v.T}return ok});O.push(mk(d,e,via,u,LK))}
+   d=null;via=[]});
+  LC0={ck,s:M.sched,L:O};return O}
+ function mk(a,b,via,u,LK){const go=an=>{const K=[];let lh=0,bad=false;for(let j=0;j<an.length-1;j++){const p=an[j],q=an[j+1],L=LK.filter(l=>(l.km-p.km)*u>0&&(q.km-l.km)*u>0).sort((x,y)=>(x.km-y.km)*u),s=L.reduce((x,l)=>x+l.h,0),h=(q.T-p.T)/H-s,v=Math.abs(q.km-p.km)/h;if(h<=.1||v>26)bad=true;lh+=s;let t=p.T,k=p.km;K.push([t,k]);
+    L.forEach(l=>{t+=Math.abs(l.km-k)/v*H;k=l.km;K.push([t,k,l]);t+=l.h*H;K.push([t,k])})}K.push([b.T,b.km]);return{K,lh,bad}};
+  let r=go([a,...via,b]);if(r.bad&&via.length)r=go([a,b]);if(r.bad){LK=[];r=go([a,b])}
+  const km=Math.abs(b.km-a.km),h=(b.T-a.T)/H,L={id:a.n+a.T+b.n+b.T,a,b,u,K:r.K,lh:r.lh,km,h,avg:km/h,mov:km/Math.max(.1,h-r.lh),N:[],nh:0,nk:0};let c=null;const st=6e5;
+  for(let t=a.T;t<b.T;t+=st){const e=Math.min(b.T,t+st),k0=kmT(L,t),k1=kmT(L,e),n=night(t,k0);if(n){L.nh+=(e-t)/H;L.nk+=Math.abs(k1-k0)}if(!c||c.n!==n){c={n,t0:t,k0};L.N.push(c)}c.k1=k1}return L}
+ function kmT(L,t){const K=L.K;if(t<=K[0][0])return K[0][1];for(let i=0;i<K.length-1;i++)if(t<=K[i+1][0]){const p=K[i],q=K[i+1];return q[0]===p[0]?q[1]:p[1]+(q[1]-p[1])*(t-p[0])/(q[0]-p[0])}return K[K.length-1][1]}
+ function tK(L,k){const K=L.K;if((k-K[0][1])*L.u<=0)return K[0][0];for(let i=0;i<K.length-1;i++){const p=K[i],q=K[i+1];if(p[1]!==q[1]&&(k-p[1])*L.u>=0&&(q[1]-k)*L.u>=0)return p[0]+(q[0]-p[0])*(k-p[1])/(q[1]-p[1])}return K[K.length-1][0]}
+ const inLock=(L,t)=>{for(let i=0;i<L.K.length-1;i++)if(L.K[i][2]&&t>=L.K[i][0]&&t<L.K[i+1][0])return L.K[i][2];return null};
+ function night(t,km){const q=ENCAX.at(km),lo=q[0],la=q[1],r=Math.PI/180,d=t/864e5+2440587.5-2451545,g=(357.529+.98560028*d)*r,l=(280.459+.98564736*d+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=23.439*r,ra=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),dc=Math.asin(Math.sin(e)*Math.sin(l)),ha=((18.697374558+24.06570982441908*d)%24)*15*r+lo*r-ra;
+  return Math.asin(Math.sin(la*r)*Math.sin(dc)+Math.cos(la*r)*Math.cos(dc)*Math.cos(ha))/r<-.833}
+ /* the last real position; a position that has not moved for 25 min under way counts as old (the source repeats it) */
+ let FX0=null;
+ function fix(){try{if(S.demo&&!PS.test)return null;const p=POS.get(),now=nowT();if(p&&p.src!=='plan'&&p.rk!=null){if(!FX0||FX0.ship!==me()||Math.abs(FX0.rk-p.rk)>.02)FX0={ship:me(),rk:p.rk,t:now-(p.age||0)*6e4,src:p.src}}}catch(e){}return FX0&&FX0.ship===me()?FX0:null}
+ /* where we are now: {L, k, real, sh (ms ahead of the plan)} or null = in port */
+ function at(){if(!M.ok)return null;const now=nowT(),A=legs(),f=fix(),fr=f&&now-f.t<25*6e4;let L=A.find(x=>now>=x.a.T&&now<x.b.T);
+  const inside=(x,m)=>(f.rk-x.a.km)*x.u>m&&(x.b.km-f.rk)*x.u>m;
+  if(!L&&fr)L=A.find(x=>now>=x.b.T&&now-x.b.T<8*H&&inside(x,3))||A.find(x=>now<x.a.T&&x.a.T-now<4*H&&inside(x,3));
+  if(!L)return null;
+  if(f&&f.t>L.a.T-H&&now-f.t<12*H){if(inside(L,-8)){const sh=tK(L,f.rk)-f.t,late=Math.max(-12*H,Math.min(12*H,sh));
+     if(fr)return{L,k:L.u>0?Math.max(L.a.km,Math.min(L.b.km,f.rk)):Math.min(L.a.km,Math.max(L.b.km,f.rk)),real:true,sh:late,f,now};
+     return{L,k:kmT(L,now+late),real:false,sh:late,f,now}}
+    else if(fr)return null}
+  return{L,k:kmT(L,now),real:false,sh:0,f:null,now}}
+ const loc=(t,k)=>{const d=new Date(t+off0(k,t));return{hm:p2(d.getUTCHours())+':'+p2(d.getUTCMinutes()),h:d.getUTCHours(),m:d.getUTCMinutes(),w:new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),12)).toLocaleDateString(LC[lg()],{weekday:'short',timeZone:'UTC'})}};
+ const f1=x=>{const s=x.toFixed(1);return lg()==='en'?s:s.replace('.',',')},dur=h=>{const m=Math.max(0,Math.round(h*60)),a=Math.floor(m/60);return a?a+' '+w('h')+(m%60?' '+m%60+' '+w('m'):''):m+' '+w('m')};
+ function geo(a,b,W,MH,px,pt,pb){const A=ENCAX,P=[],hi=Math.max(a,b),lo=Math.min(a,b);P.push([...A.at(hi),hi]);for(let i=0;i<A.km.length;i++)if(A.km[i]<hi&&A.km[i]>lo)P.push([...A.ll[i],A.km[i]]);P.push([...A.at(lo),lo]);
+  const c=Math.cos(P.reduce((s,p)=>s+p[1],0)/P.length*Math.PI/180),Q=P.map(p=>[p[0]*c,-p[1]]),f=Q[0],l=Q[Q.length-1],a0=Math.atan2(l[1]-f[1],l[0]-f[0]);let B=null;
+  for(let da=-14;da<=14;da+=2){const an=a0+da*Math.PI/180,ca=Math.cos(-an),sa=Math.sin(-an),R=Q.map(q=>[q[0]*ca-q[1]*sa,q[0]*sa+q[1]*ca]),xs=R.map(q=>q[0]),ys=R.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),sc=Math.min((W-2*px)/((x1-x0)||1e-6),(MH-pt-pb)/((y1-y0)||1e-6));if(!B||sc>B.sc*1.02)B={R,x0,x1,y0,y1,sc}}
+  const ox=(W-(B.x1-B.x0)*B.sc)/2-B.x0*B.sc,oy=pt+(MH-pt-pb-(B.y1-B.y0)*B.sc)/2-B.y0*B.sc,X=B.R.map((q,i)=>[ox+q[0]*B.sc,oy+q[1]*B.sc,P[i][2]]);
+  const at=k=>{if(k>=hi)return X[0];if(k<=lo)return X[X.length-1];let a=0,b=X.length-1;while(b-a>1){const m=(a+b)>>1;if(X[m][2]>=k)a=m;else b=m}const s=(X[a][2]-k)/((X[a][2]-X[b][2])||1);return[X[a][0]+(X[b][0]-X[a][0])*s,X[a][1]+(X[b][1]-X[a][1])*s]};
+  const sub=(a,b)=>{const h=Math.min(hi,Math.max(a,b)),o=Math.max(lo,Math.min(a,b));if(h-o<.02)return '';return'M'+[at(h),...X.filter(q=>q[2]<h&&q[2]>o),at(o)].map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')};
+  const r=9*(hi-lo)/(W-2*px),dir=k=>{const a=at(Math.min(hi,k+r)),b=at(Math.max(lo,k-r));return Math.atan2(a[1]-b[1],a[0]-b[0])};return{X,at,sub,dir,hi,lo,r}}
+ const RC={good:'#3e9d68',shallow:'#e39a38',low:'#d65a52',high:'#8a52d0',dam:'#35a3ad'};
+ const tx=(x,y,s,o)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${o.a||'middle'}" font-size="${o.z}" font-weight="${o.w||700}" fill="${o.c||'var(--tx)'}">${E(s)}</text>`;
+ const HULL=real=>`<path d="M-19 -6H9Q18 -5 21 0Q18 5 9 6H-19Q-21 6 -21 4V-4Q-21 -6 -19 -6Z" fill="#f5b942" ${real?'stroke="#fff" stroke-width="1.6"':'fill-opacity=".45" stroke="#f5b942" stroke-width="1.8" stroke-dasharray="4 2.5"'}/><rect x="-15" y="-3" width="22" height="6" rx="2" fill="#fff" opacity="${real?.95:.6}"/>`;
+ function draw(p,W,MH){const L=p.L,cr=typeof CRIT!=='undefined'&&CRIT.on;let nt='';try{nt=JUMP.note?JUMP.note():''}catch(e){}
+  const top=28+(nt?30:0)+(cr?30:0),G=geo(L.a.km,L.b.km,W,MH,Math.max(84,Math.max(L.a.n.length,L.b.n.length)*8.6+26),top+14,44),B=[],ok=b=>!B.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1])&&b[0]>=6&&b[2]<=W-6&&b[1]>=top-4&&b[3]<=MH-2;let s='';PS.G=G;
+  L.N.forEach(q=>{s+=`<path d="${G.sub(q.k0,q.k1)}" fill=none stroke="var(--${q.n?'pnight':'pday'})" stroke-width=24 opacity="var(--phal)" stroke-linejoin=round />`});
+  s+=`<path d="${G.sub(G.hi,G.lo)}" fill=none stroke="#4d9bff" stroke-width=7 stroke-linecap=round stroke-linejoin=round />`;
+  let CR=null;if(cr)try{const ix=t=>{const d=new Date(t+off0(L.a.km,t)).toISOString().slice(0,10);return M.dayIdx[d]!=null?M.dayIdx[d]:T()};CR=RRIV.critReal([{km:L.a.km,days:[ix(L.a.T)]},{km:L.b.km,days:[ix(L.b.T)]}],G.at,G.sub,G.hi,G.lo,ix(L.a.T))}catch(e){console.warn('pass crit',e)}
+  if(CR)s+=CR.river;else{let g=[];try{g=wlDan().filter(x=>x.rkm!=null&&x.rkm<=G.hi+60&&x.rkm>=G.lo-60).map(x=>{let li=null;try{li=levelInfo(x)}catch(e){}return{km:+x.rkm,k:li&&li.k}}).filter(x=>RC[x.k]).sort((a,b)=>b.km-a.km)}catch(e){}
+   g.forEach((x,j)=>{const a=j?(g[j-1].km+x.km)/2:x.km+60,b=j<g.length-1?(x.km+g[j+1].km)/2:x.km-60;if(b>=G.hi||a<=G.lo)return;s+=`<path d="${G.sub(Math.min(G.hi,a),Math.max(G.lo,b))}" fill=none stroke="${RC[x.k]}" stroke-width=7 stroke-linejoin=round />`})}
+  s+=`<path id=psdn fill=none stroke="var(--pdone)" stroke-width=7 stroke-linecap=round stroke-linejoin=round /><path class=flow id=psfl fill=none stroke="#fff" stroke-width=1.3 stroke-dasharray="2 10" opacity=.6 />`;
+  for(let k=G.lo;k<=G.hi;k+=Math.max(.5,G.r/2)){const q=G.at(k);B.push([q[0]-7,q[1]-7,q[0]+7,q[1]+7])}
+  const A0=G.at(G.hi),Z0=G.at(G.lo);
+  [[L.a,L.a.T],[L.b,L.b.T]].forEach(([q,t])=>{const [x,y]=G.at(q.km),left=q.km===G.hi,l=loc(t,q.km),X=x+(left?-14:14),an=left?'end':'start',ww=Math.max(q.n.length*8.6,64);
+   s+=`<circle cx=${x.toFixed(1)} cy=${y.toFixed(1)} r=7 fill="var(--bg)" stroke="var(--blue)" stroke-width=3 />`+tx(X,y,q.n,{a:an,z:14,w:800})+tx(X,y+15,l.w+' '+l.hm,{a:an,z:11.5,c:'var(--mut)'});B.push(left?[X-ww,y-14,X,y+20]:[X,y-14,X+ww,y+20])});
+  const put=(k,t,z,c,sg,wt)=>{const [x,y]=G.at(k),a=G.dir(k);let nx=Math.sin(a),ny=-Math.cos(a);if(ny>0){nx=-nx;ny=-ny}const h=t.length*z*.3+3;for(const f of [0,.5,-.5,1,-1])for(const g of sg)for(const r of [19,25,31]){const X=x+nx*g*r+f*h,Y=y+ny*g*r,b=[X-h,Y-z*.6,X+h,Y+z*.6];if(ok(b)){B.push(b);return tx(X,Y+z*.36,t,{z,c,w:wt})}}return ''};
+  const seen=new Set();L.K.forEach(q=>{const l=q[2];if(!l||seen.has(l.km))return;seen.add(l.km);const [x,y]=G.at(l.km);s+=`<rect x=-3 y=-11 width=6 height=22 rx=2 fill="var(--tx)" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(G.dir(l.km)*180/Math.PI).toFixed(0)})" />`+(put(l.km,l.n+' · '+dur(l.h),11,'var(--tx)',[-1,1],800)||put(l.km,l.n,11,'var(--tx)',[-1,1],800))});
+  L.N.slice(1).forEach(q=>{s+=put(q.k0,w(q.n?'ss':'sr')+' '+loc(q.t0,q.k0).hm,11,q.n?'var(--pnight)':'var(--amb)',[1,-1],800)});
+  if(!CR){const lab=[];const every=L.h>30?2:1;for(let t=Math.ceil(L.a.T/H)*H;t<L.b.T;t+=H){const k=kmT(L,t);if(Math.min(Math.abs(k-L.a.km),Math.abs(L.b.km-k))<G.r*.6||inLock(L,t))continue;const l=loc(t,k),[x,y]=G.at(k);if(l.h%every)continue;s+=`<circle cx=${x.toFixed(1)} cy=${y.toFixed(1)} r=2.6 fill="#fff" />`;if(l.h%(every*2)===0)lab.push([k,l.hm])}
+   lab.forEach(q=>s+=put(q[0],q[1],10.5,'var(--mut)',[1,-1],700));
+   try{(DMG.REG.danube.TW||[]).forEach(t=>{if(t[3]==null||t[5]||t[3]>G.hi-3||t[3]<G.lo+3)return;if(Math.min(Math.abs(t[3]-L.a.km),Math.abs(t[3]-L.b.km))<G.r*1.5)return;const h=put(t[3],t[0],11,'var(--tx)',[-1,1],600);if(h){const [x,y]=G.at(t[3]);s+=`<circle cx=${x.toFixed(1)} cy=${y.toFixed(1)} r=3.6 fill="var(--bg)" stroke="var(--tx)" stroke-width=1.6 />`+h}})}catch(e){}}
+  if(CR)s+=CR.marks;
+  PS.key=L.id;setTimeout(place,0);
+  return nt+`<div class=psh data-nolang><b>${E(L.a.n)} → ${E(L.b.n)}</b> · ${Math.round(L.km)} km · ${dur(L.h)}</div>`+`<div class=rrmode><b data-psv=cr data-nolang>${E(w('wc'))}</b></div>`+chip()+`<svg width=${W} height=${MH} class=pssv data-nolang>${s}<g id=pssh></g></svg>`}
+ /* only the ship, the sailed part and the figures move */
+ function place(){const p=at(),m=document.querySelector('#p-dash .map');if(!p||!m||PS.cr||!PS.G)return;const g=m.querySelector('#pssh'),G=PS.G;if(!g)return;const x=p.L,[X,Y]=G.at(p.k),rot=G.dir(p.k)*180/Math.PI+(x.u>0?0:180);
+  if(g._r!==p.real){g._r=p.real;g.innerHTML=HULL(p.real)}g.setAttribute('transform',`translate(${X.toFixed(1)} ${Y.toFixed(1)}) rotate(${rot.toFixed(1)})`);
+  const d=m.querySelector('#psdn'),f=m.querySelector('#psfl'),cut=G.r*2.6;if(d)d.setAttribute('d',G.sub(x.a.km,p.k));if(f)f.setAttribute('d',(G.sub(G.hi,p.k+cut)||'')+(G.sub(p.k-cut,G.lo)||''))}
+ function nearT(k){let b=null;try{(DMG.REG.danube.TW||[]).forEach(t=>{if(t[3]!=null&&!t[5]&&(!b||Math.abs(t[3]-k)<Math.abs(b[3]-k)))b=t})}catch(e){}return b?b[0]:''}
+ const tile=(a,b,c,col)=>`<div class="us psti"><small>${E(a)}</small><b${col?` style="color:${col}"`:''}>${b}</b><small>${E(c)}</small></div>`;
+ function strip(p,mw){const L=p.L,left=Math.abs(L.b.km-p.k),eta=Math.max(p.now+left/L.mov*H*.5,L.b.T-p.sh),le=loc(eta,L.b.km),dm=Math.round((L.b.T-eta)/6e4),lk=inLock(L,p.now+p.sh),src=p.f?(p.f.src==='gps'?'GPS':'AIS'):'';
+  const done=Math.abs(p.k-L.a.km),lh=L.K.reduce((s,q)=>s+(q[2]&&(p.k-q[1])*L.u>0?q[2].h:0),0),el=(p.now-L.a.T)/H-lh,meas=p.real&&el>1&&done>5;
+  const o=[meas?tile(w('so'),f1(done/el)+' <i>km/h</i>',w('pl')+' '+f1(L.mov)):tile(w('av'),f1(L.avg)+' <i>km/h</i>',L.lh?w('mv',f1(L.mov)):w('nl')),
+   tile(w('nw')+' · '+(p.real?src:w('pl')),(p.real?'':'≈ ')+'km '+Math.round(p.k),lk&&!p.real?w('lk',lk.n):!p.real&&p.f?w('ls',src,loc(p.f.t,p.f.rk).hm):w('nr',nearT(p.k))),
+   tile(w('rm'),Math.round(left)+' <i>km</i>',dur((eta-p.now)/H)),
+   tile(w('ar'),le.hm+' <i>'+E(le.w)+'</i>',p.f?(Math.abs(dm)<10?w('ot'):w(dm>0?'el':'la',dur(Math.abs(dm)/60))):L.b.n+', '+w('pl'),dm<-15?'var(--amb)':'')];
+  if(p.real&&L.b.T-p.now>H/2&&mw>720){const rl=L.K.reduce((s,q)=>s+(q[2]&&(q[1]-p.k)*L.u>0?q[2].h:0),0),v=left/Math.max(.2,(L.b.T-p.now)/H-rl);if(v<30)o.push(tile(w('ne'),f1(v)+' <i>km/h</i>',w('by',loc(L.b.T,L.b.km).hm)))}
+  o.push(tile(w('nd'),Math.round(L.nk)+' / '+Math.round(L.km-L.nk)+' <i>km</i>',dur(L.nh)+' / '+dur(L.h-L.nh)));return o.join('')}
+ const waveOn=()=>{try{return !!WAVE.isOpen()}catch(e){return false}};
+ const act0=()=>{try{const r=DMG.regFor&&0}catch(e){}const p=at();return p&&!waveOn()&&window.ENCAX?p:null};
+ try{const _ms=mapSVG;mapSVG=function(segs,cur,W,Hh){PS.W=W;PS.H=Hh;let p=null;try{p=act0()}catch(e){console.warn('pass',e)}
+   if(p&&!PS.cr)try{return draw(p,W,Hh)}catch(e){console.warn('pass',e)}
+   PS.key='port';PS.G=null;let h=_ms.apply(this,arguments);
+   if(p){/* the whole cruise on request while sailing: the ship at its real place, not at today's port */
+    h=h.replace(/<g transform="translate\([^"]*\)"><path d="M-13 0h26l-4 9h-18z" fill="#f5b942"\/>.*?<\/g>/g,'').replace(/<div class=(?:rrmode|"rrmode[^"]*")>/,x=>x+`<b data-psv=leg data-nolang style="color:var(--amb)">⛴ ${E(w('bp'))}</b>`);
+    try{const q=RRIV.last(),k=p.k;if(q&&k<=q.k1&&k>=q.k2){const [x,y]=q.at(k);h=h.replace(/<\/svg>$/,`<g transform="translate(${x.toFixed(1)},${(y-16).toFixed(1)})"><path d="M-13 0h26l-4 9h-18z" fill="#f5b942"/><rect x=-7 y=-7 width=14 height=7 rx=2 fill="#fff"/></g></svg>`)}}catch(e){}}
+   return h+chip()}}catch(e){console.warn('pass',e)}
+ try{const _us=upStrip;upStrip=function(segs,cur,mw){PS.us=[segs,cur,mw];let p=null;try{p=act0()}catch(e){}if(p&&!PS.cr)try{return strip(p,mw)}catch(e){console.warn('pass strip',e)}return _us.apply(this,arguments)}}catch(e){}
+ const calm=()=>{try{return !!S.lite||document.body.classList.contains('lite')||!AN.on('pages')||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return true}};
+ const stripNow=()=>{const u=document.querySelector('#p-dash .ustrip');if(u&&PS.us){const h=upStrip(...PS.us);if(u._h!==h){u._h=h;u.innerHTML=h}}};
+ /* departure / arrival: one camera movement — the river of both views lies on top of itself all the way */
+ function swapView(){const m=document.querySelector('#p-dash .map');if(!m){return}const old=m.querySelector('svg.pssv,svg.rrv'),wasL=old&&old.classList.contains('pssv'),L=(at()||{}).L||PS.L;let G0=null;try{G0=wasL?PS.G:RRIV.last()}catch(e){}
+  const cl=old&&!calm()&&L&&G0?old.cloneNode(true):null;RRIV.repaint();const u=document.querySelector('#p-dash .ustrip');if(u)u._h=null;stripNow();if(!cl)return;
+  const nw=m.querySelector('svg.pssv,svg.rrv'),isL=nw&&nw.classList.contains('pssv');if(!nw||isL===wasL)return;const G1=isL?PS.G:RRIV.last();if(!G1)return;const C=isL?G0:G1,F=isL?G1:G0,a=C.at(L.a.km),b=C.at(L.b.km),c=F.at(L.a.km),e=F.at(L.b.km),l0=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l0<4)return;
+  const sc=Math.hypot(e[0]-c[0],e[1]-c[1])/l0;let th=Math.atan2(e[1]-c[1],e[0]-c[0])-Math.atan2(b[1]-a[1],b[0]-a[0]);th=Math.atan2(Math.sin(th),Math.cos(th));const A=[(a[0]+b[0])/2,(a[1]+b[1])/2],N=[(c[0]+e[0])/2,(c[1]+e[1])/2];
+  const mat=(u,o,q)=>{const z=Math.pow(sc,u),r=th*u,x=z*Math.cos(r),y=z*Math.sin(r);return`matrix(${x},${y},${-y},${x},${q[0]-x*o[0]+y*o[1]},${q[1]-y*o[0]-x*o[1]})`},kC=[],kL=[],ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  for(let i=0;i<=40;i++){const x=ez(i/40),u=isL?x:1-x,q=[A[0]+(N[0]-A[0])*u,A[1]+(N[1]-A[1])*u];kC.push({transform:mat(u,A,q),opacity:Math.max(0,Math.min(1,(.75-u)/.4))});kL.push({transform:mat(u-1,N,q),opacity:Math.max(0,Math.min(1,(u-.35)/.4))})}
+  cl.querySelectorAll('animateMotion').forEach(x=>x.remove());Object.assign(cl.style,{position:'absolute',left:nw.offsetLeft+'px',top:nw.offsetTop+'px',transformOrigin:'0 0',pointerEvents:'none'});m.style.overflow='hidden';nw.style.transformOrigin='0 0';m.appendChild(cl);
+  const o={duration:1100,easing:'linear'};nw.animate(isL?kL:kC,o);const an=cl.animate(isL?kC:kL,Object.assign({fill:'forwards'},o));an.onfinish=an.oncancel=()=>{cl.remove();m.style.overflow=''}}
+ function tick(force){if(!M.ok||S.view!=='dash'||(document.hidden&&!force)||S.mob||waveOn()||S.layEdit||!document.querySelector('#p-dash .map'))return;const p=at(),k=p&&!PS.cr?p.L.id:'port';if(!p)PS.cr=false;
+  if(PS.key!==k){swapView()}else if(p&&!PS.cr){place();stripNow()}if(p)PS.L=p.L}
+ setInterval(()=>{try{tick()}catch(e){console.warn('pass',e)}},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>{try{tick()}catch(e){}},400)});
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-psv]');if(!b)return;e.stopPropagation();PS.cr=b.dataset.psv==='cr';PS.L=(at()||{}).L;try{RRIV.zoom.reset()}catch(x){}swapView()},true);
+ window.PASS={at,legs,tick,_:PS,kmT,night};
+
+ /* ---------- how it works ---------- */
+ const TR=[['dash','#p-dash .mappanel',['The passage on the river map','Преходът на картата','Trecerea pe hartă','Az úton lévő szakasz a térképen','Plavba na mape','Het traject op de kaart','Die Etappe auf der Karte','L’étape sur la carte'],
+   ['While the ship is sailing, the map shows only the stretch from the last port to the next. A solid ship is a real position (GPS or AIS), a see-through one is worked out from the schedule, with the time in the locks taken out. Blue is the night part, yellow the day part, and there is a dot for every hour. Below: average speed, kilometres left and arrival. In port the whole cruise comes back.',
+    'Докато корабът плава, картата показва само отсечката от последното до следващото пристанище. Плътният кораб е истинска позиция (GPS или AIS), прозрачният е сметнат по графика, като престоят в шлюзовете е изваден. Синьото е нощната част, жълтото — дневната, а за всеки час има точка. Отдолу: средна скорост, оставащи километри и пристигане. На кей се връща целият круиз.',
+    'Cât timp nava navighează, harta arată doar porțiunea dintre ultimul și următorul port. Nava plină este o poziție reală (GPS sau AIS), cea transparentă este calculată din program, fără timpul din ecluze. Albastru este partea de noapte, galben cea de zi, cu un punct pentru fiecare oră. Dedesubt: viteza medie, kilometrii rămași și sosirea. În port revine toată croaziera.',
+    'Amíg a hajó úton van, a térkép csak az előző és a következő kikötő közötti szakaszt mutatja. A telt hajó valós helyzet (GPS vagy AIS), az áttetsző a menetrendből számolt, a zsilipidő nélkül. Kék az éjszakai, sárga a nappali rész, minden órához egy pont. Alul: átlagsebesség, hátralévő kilométerek, érkezés. Kikötőben visszatér az egész út.',
+    'Kým loď pláva, mapa ukazuje len úsek medzi posledným a ďalším prístavom. Plná loď je skutočná poloha (GPS alebo AIS), priehľadná je vypočítaná z plánu bez času v komorách. Modrá je nočná časť, žltá denná, každá hodina má bodku. Dole: priemerná rýchlosť, zostávajúce kilometre a príchod. V prístave sa vráti celá plavba.',
+    'Terwijl het schip vaart, toont de kaart alleen het stuk tussen de laatste en de volgende haven. Een vol schip is een echte positie (GPS of AIS), een doorzichtig schip is berekend uit het schema, zonder de tijd in de sluizen. Blauw is het nachtdeel, geel het dagdeel, met een stip voor elk uur. Eronder: gemiddelde snelheid, resterende kilometers en aankomst. In de haven komt de hele cruise terug.',
+    'Während der Fahrt zeigt die Karte nur die Strecke vom letzten bis zum nächsten Hafen. Ein volles Schiff ist eine echte Position (GPS oder AIS), ein durchsichtiges ist aus dem Fahrplan berechnet, ohne die Zeit in den Schleusen. Blau ist der Nachtteil, gelb der Tagteil, mit einem Punkt für jede Stunde. Darunter: Durchschnittstempo, Restkilometer und Ankunft. Im Hafen kommt die ganze Reise zurück.',
+    'Pendant la navigation, la carte ne montre que le tronçon entre le dernier port et le prochain. Un navire plein est une position réelle (GPS ou AIS), un navire transparent est calculé d’après l’horaire, sans le temps passé aux écluses. Bleu : la partie de nuit, jaune : la partie de jour, avec un point par heure. En dessous : vitesse moyenne, kilomètres restants et arrivée. Au port, toute la croisière revient.']],
+  ['dash','#p-dash .mappanel',TX.t,['When two ships have swapped itineraries, the amber note over the map offers the schedule of the other ship. You can also find it in the search (Ctrl+K): “Ship swap”. Choose the ship and the days. The stored files are not changed, and “End the swap” brings your own schedule back.',
+    'Когато два кораба си разменят маршрутите, жълтата бележка над картата предлага графика на другия кораб. Има го и в търсенето (Ctrl+K): „Размяна на кораби“. Избери кораба и дните. Файловете не се променят, а „Край на размяната“ връща твоя график.',
+    'Când două nave își schimbă itinerariile, nota galbenă de deasupra hărții propune programul celeilalte nave. Îl găsești și în căutare (Ctrl+K): „Schimb de nave”. Alege nava și zilele. Fișierele nu se schimbă, iar „Încheie schimbul” readuce programul tău.',
+    'Ha két hajó útvonalat cserél, a térkép feletti sárga megjegyzés felajánlja a másik hajó menetrendjét. A keresőben is megvan (Ctrl+K): „Hajócsere”. Válaszd ki a hajót és a napokat. A fájlok nem változnak, a „Csere vége” visszahozza a saját menetrendet.',
+    'Keď si dve lode vymenia trasy, žltá poznámka nad mapou ponúkne plán druhej lode. Nájdeš ho aj vo vyhľadávaní (Ctrl+K): „Výmena lodí“. Vyber loď a dni. Súbory sa nemenia a „Ukončiť výmenu“ vráti tvoj plán.',
+    'Als twee schepen van route ruilen, biedt de gele melding boven de kaart het schema van het andere schip aan. Je vindt het ook via zoeken (Ctrl+K): “Schepen geruild”. Kies het schip en de dagen. De bestanden veranderen niet en “Ruil beëindigen” zet je eigen schema terug.',
+    'Wenn zwei Schiffe ihre Routen tauschen, bietet der gelbe Hinweis über der Karte den Fahrplan des anderen Schiffs an. Du findest ihn auch in der Suche (Strg+K): „Schiffstausch“. Wähle Schiff und Tage. Die Dateien ändern sich nicht, „Tausch beenden“ bringt deinen Fahrplan zurück.',
+    'Quand deux navires échangent leurs itinéraires, la note jaune au-dessus de la carte propose l’horaire de l’autre navire. Il est aussi dans la recherche (Ctrl+K) : « Échange de navires ». Choisissez le navire et les jours. Les fichiers ne changent pas et « Terminer l’échange » rétablit votre horaire.']],
+  ['dash','#top .fleetsw',['Fleet has its own button','Флот вече има свой бутон','Flota are butonul ei','A flottának saját gombja van','Flotila má vlastné tlačidlo','Vloot heeft een eigen knop','Flotte hat einen eigenen Knopf','La flotte a son propre bouton'],
+   ['Fleet, the page with all ships, now has its own button beside the ship. The little ribbed wheel in the ship and language buttons shows that they turn: use the mouse wheel over them, or click the upper or lower half of the little wheel.',
+    'Флот, страницата с всички кораби, вече има свой бутон до кораба. Малкото набраздено колелце в бутоните за кораб и език показва, че те се въртят: завърти с колелцето на мишката върху тях или щракни горната или долната половина на малкото колелце.',
+    'Flota, pagina cu toate navele, are acum butonul ei lângă navă. Rotița zimțată din butoanele pentru navă și limbă arată că acestea se rotesc: folosește rotița mouse-ului deasupra lor sau apasă jumătatea de sus ori de jos a rotiței.',
+    'A flotta, az összes hajó oldala, saját gombot kapott a hajó mellett. A kis bordázott kerék a hajó és a nyelv gombjában mutatja, hogy forgathatók: használd fölöttük az egérgörgőt, vagy kattints a kis kerék felső vagy alsó felére.',
+    'Flotila, stránka so všetkými loďami, má vlastné tlačidlo vedľa lode. Malé ryhované koliesko v tlačidlách lode a jazyka ukazuje, že sa otáčajú: použi nad nimi koliesko myši alebo klikni na hornú či dolnú polovicu kolieska.',
+    'Vloot, de pagina met alle schepen, heeft nu een eigen knop naast het schip. Het geribbelde wieltje in de knoppen voor schip en taal laat zien dat ze draaien: gebruik het muiswiel erboven of klik op de bovenste of onderste helft van het wieltje.',
+    'Flotte, die Seite mit allen Schiffen, hat jetzt einen eigenen Knopf neben dem Schiff. Das kleine geriffelte Rad in den Knöpfen für Schiff und Sprache zeigt, dass sie sich drehen: Nimm das Mausrad darüber oder klicke auf die obere oder untere Hälfte des Rädchens.',
+    'La flotte, la page de tous les navires, a maintenant son bouton à côté du navire. La petite molette striée dans les boutons du navire et de la langue montre qu’ils tournent : utilisez la molette de la souris dessus, ou cliquez la moitié haute ou basse de la petite molette.']]];
+ try{const A=TOUR.all();TR.forEach(r=>{const x={v:r[0],s:r[1],pre:()=>{}},g=a=>a[I8[lg()]]||a[0];Object.defineProperty(x,'t',{get:()=>g(r[2]),enumerable:true});Object.defineProperty(x,'d',{get:()=>g(r[3]),enumerable:true});const i=A.findIndex(z=>z.end);A.splice(i>=0?i:A.length,0,x)})}catch(e){}
 })();
 </script>
 <script id=flxjs>
