@@ -19307,6 +19307,12 @@ body.lite #p-fleet svg.flbase{filter:none}
   const tf=sc>=.4?`translateX(8px) scale(${Math.min(.94,sc).toFixed(4)})`:`translateX(${-Math.round(px+12)}px)`;
   clearTimeout(p._smt);p.classList.add('smg','smon');p.style.transformOrigin='0 50%';p.style.willChange='transform';document.body.classList.add('smgr');
   requestAnimationFrame(()=>{p.style.transform=tf});p._smt=setTimeout(()=>{p.style.willChange=''},620)}
+ /* the menu on the left opens over the stepped-back page: it moves aside and gets a little smaller, so nothing of it is cut */
+ function smMenu(){try{const p=document.querySelector('#st .page.smon'),st=document.getElementById('st'),m=document.getElementById('rxp');if(!p||!st||!SP.sw)return;
+  if(!document.body.classList.contains('rx-open')){smOn(p,SP.sw);return}
+  const sw=st.offsetWidth||1600,pw=p.offsetWidth||sw,pl=p.offsetLeft||0,e=m&&m.offsetWidth>120?m.offsetLeft+m.offsetWidth:250;if(pl>=e-20)return;
+  const sc=Math.max(.26,(sw-SP.sw-e-30)/pw);p.style.transform=`translateX(${Math.round(e-pl+12)}px) scale(${Math.min(.94,sc).toFixed(4)})`}catch(x){}}
+ let mO=null;new MutationObserver(()=>{const o=document.body.classList.contains('rx-open');if(o===mO)return;mO=o;if(SP.el&&SP.el.isConnected&&SP.el.style.display!=='none')smMenu()}).observe(document.body,{attributes:true,attributeFilter:['class']});
  function smOff(p){if(!p.classList.contains('smg'))return;clearTimeout(p._smt);p.classList.remove('smon');p.style.willChange='transform';p.style.transform='';
   p._smt=setTimeout(()=>{p.classList.remove('smg');p.style.willChange='';p.style.transformOrigin='';if(!document.querySelector('#st .page.smon'))document.body.classList.remove('smgr')},560)}
  /* a click on the page that stepped back brings it forward (closes the panel) */
@@ -22114,7 +22120,7 @@ canvas.fxg,#fxr,#wipe,#wipe2,#wfilm,#wiparm,#wlin{transition:opacity .45s ease-i
 #wkb th{font-size:10.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding:6px 6px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line)}
 #wkb td{padding:6px 6px;text-align:center;border-bottom:1px solid var(--line);position:relative;white-space:nowrap}
 #wkb th.l,#wkb td.l{text-align:left}
-#wkb td.l b{display:block;font-size:13px}#wkb td.l small{font-size:10px;color:var(--mut)}
+#wkb td.l small{white-space:normal;max-width:150px}#wkb th{line-height:1.25}#wkb td.l b{display:block;font-size:13px}#wkb td.l small{font-size:10px;color:var(--mut)}
 #wkb td.cur{font-weight:800}
 #wkb td .v{font-weight:700}#wkb td .v.up{color:#3b8cff}#wkb td .v.dn{color:#ff8a3c}
 [data-theme=light] #wkb td .v.up{color:#1f6fe0}[data-theme=light] #wkb td .v.dn{color:#c25a10}
@@ -22181,7 +22187,7 @@ canvas.fxg,#fxr,#wipe,#wipe2,#wfilm,#wiparm,#wlin{transition:opacity .45s ease-i
  const off=d=>Math.round((Date.parse(String(d).slice(0,10)+'T12:00:00Z')-Date.parse(tday()+'T12:00:00Z'))/864e5);
  const dOf=t=>new Date(Date.parse(tday()+'T12:00:00Z')+t*864e5).toISOString().slice(0,10);
  const dayL=t=>{try{return new Date(dOf(t)+'T12:00:00Z').toLocaleDateString(LC[lg()]||'en-GB',{weekday:'short',day:'numeric',month:'numeric'})}catch(e){return dOf(t)}};
- const shipName=()=>{try{return (M.ship&&M.ship.name)||S.ship||'AmaVerde'}catch(e){return 'AmaVerde'}};
+ const shipName=()=>{try{return S.shipName||(M.ship&&M.ship.name)||S.ship||'AmaVerde'}catch(e){return 'AmaVerde'}};
  const isD=s=>{try{return isDan(s)}catch(e){return true}};
  const SRCN={appd:'ИАППД',rhmz:'RHMZ',afdj:'AFDJ',hyd:'hydroinfo.hu',dal:'DanubeAlert'};
  /* the ship: river km per day from the schedule */
@@ -22204,14 +22210,14 @@ canvas.fxg,#fxr,#wipe,#wipe2,#wfilm,#wiparm,#wlin{transition:opacity .45s ease-i
   const arr=d=>d==='more water'?['↑',w('more')]:d==='less water'?['↓',w('less')]:d==='no change'?['→',w('same')]:null;
   let h=`<div class=wkh><div><h3>${E(w('title'))}</h3><p>${E(R?w('sub',shipName()):w('subA'))}</p></div><button class=wkx title="Esc">×</button></div>`;
   if(!G.length)return h+`<p class=wknd>${E(w('none'))}</p>`;
-  h+=`<div class=wkt><table><thead><tr><th class=l>${E(w('gauge'))}</th><th>${E(w('today'))}</th>${days.map(t=>`<th>${E(dayL(t))}</th>`).join('')}<th class=l>${E(w('src'))}</th></tr></thead><tbody>`;
+  h+=`<div class=wkt><table><thead><tr><th class=l>${E(w('gauge'))}</th><th>${E(w('today'))}</th>${days.map(t=>`<th>${E(dayL(t)).replace(/,?\s+/,'<br>')}</th>`).join('')}</tr></thead><tbody>`;
   G.forEach(g=>{const ps=pass(g),srcs=new Set();let prev=g.cur;
-   h+=`<tr><td class=l><b>${E(g.n)}</b><small>km ${Math.round(g.km)}</small></td><td class=cur>${g.cur!=null?g.cur:'—'}${ps===0?'<i class=wkship></i>':''}</td>`;
+   h+=`<tr><td class=l><b>${E(g.n)}</b><small title="${E(w('src'))}">km ${Math.round(g.km)}\u0001</small></td><td class=cur>${g.cur!=null?g.cur:'—'}${ps===0?'<i class=wkship></i>':''}</td>`;
    days.forEach(t=>{const c=g.cell[t];let inner;
     if(c){srcs.add(SRCN[c.src]||c.src);const d=prev!=null?c.v-prev:null;prev=c.v;const cl=d==null?'':d>=5?'up':d<=-5?'dn':'';inner=`<span class="v ${cl}">${Math.round(c.v)}</span>${c.e!=null?`<small>±${Math.round(c.e)}</small>`:''}`}
     else{const a=arr(g.dir);inner=a?`<span class=dir title="${E(a[1])}">${a[0]}</span>`:'<span class=dir>·</span>'}
     h+=`<td>${inner}${ps===t?`<i class=wkship title="${E(shipName())}"></i>`:''}</td>`});
-   h+=`<td class="l src">${E([...srcs].join(' · ')||'—')}</td></tr>`});
+   h=h.replace('\u0001',srcs.size?' · '+E([...srcs].join(' · ')):'')+'</tr>'});
   return h+`</tbody></table></div><p class=wkleg>${E(w('leg'))}</p>`}
  /* opens in the side panel on the right, like "Shallows" (DanubeAlert); the same button again closes it. Without the side panel: the old window. */
  const inSide=()=>{try{const s=window.avSide&&avSide.isOpen()&&avSide.el();return s&&s.style.display!=='none'&&s.querySelector('#wkb')?s:null}catch(e){return null}};
@@ -23518,7 +23524,7 @@ body.lite .whl u::before{transition:none}
 </script>
 <style id=sphold>
 /* SPHOLD: the page behind the open side panel stands still */
-body.sphold *:not(#avside,#avside *,#ov,#ov *,.tourcap,.tourcap *,#tour,#tour *,#bym,#bym *){animation-play-state:paused!important}
+/* SPHOLD2 (17.12.2026): only endless animations are paused (below, in the script). A blanket CSS pause also froze short ones at their first frame: the menu labels. */
 </style>
 <script id=spholdjs>
 /* ===== SPHOLD (10.12.2026) — while the side panel on the right is shown, the animations behind it stand still
@@ -23534,6 +23540,7 @@ body.sphold *:not(#avside,#avside *,#ov,#ov *,.tourcap,.tourcap *,#tour,#tour *,
  /* right after the panel opens or closes (its slide-in runs first), then every second for anything that starts later */
  try{const o=avSide.open,c=avSide.close;avSide.open=function(){const r=o.apply(this,arguments);setTimeout(check,480);return r};avSide.close=function(){const r=c.apply(this,arguments);setTimeout(check,260);return r}}catch(e){}
  setInterval(()=>{if(!document.hidden)check()},1000);
+ let ar=0;document.addEventListener('animationstart',()=>{if(!on||ar)return;ar=requestAnimationFrame(()=>{ar=0;if(on)pause()})},true);
 })();
 </script>
 <script id=idlejs>
