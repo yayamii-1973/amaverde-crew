@@ -21229,6 +21229,11 @@ try{TOUR.all().push({v:'wl',s:null,t:"Romanian gauges from AFDJ",d:"The Romanian
 /* WAVE2 — while the wave view is open the rest of the map fades */
 svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);transition:opacity .35s}
 #p-dash .map:has(.wvday) .rroff{display:none}
+/* RCH (18.12.2026): the mode switch in the day strip */
+#p-dash .wvday .wvmd{display:flex;gap:2px;padding:2px;border-radius:999px;background:rgba(127,160,200,.14);flex:none}
+#p-dash .wvday .wvmd b{cursor:pointer;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;color:var(--mut);white-space:nowrap}
+#p-dash .wvday .wvmd b.on{background:#3b8cff;color:#fff}
+#p-dash .wvday .wvmd b:not(.on):hover{color:var(--tx)}
 #p-dash .wvday{position:absolute;left:10px;bottom:6px;z-index:4;display:flex;align-items:center;gap:8px;padding:4px 10px 4px 5px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.16)}
 #p-dash .wvday>b{cursor:pointer;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#3b8cff;color:#fff;flex:none}
 #p-dash .wvday>b[data-wvz=x]{background:transparent;color:var(--mut);font-size:13px}
@@ -21270,6 +21275,25 @@ svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);tr
   wpa:['Pause','Пауза','Pauză','Szünet','Pauza','Pauze','Pause','Pause'],
   open:['Open the gauges','Отвори водомерите','Deschide posturile','Vízmércék megnyitása','Otvoriť vodočty','Peilschalen openen','Pegel öffnen','Ouvrir les échelles'],
   close:['Close','Затвори','Închide','Bezárás','Zavrieť','Sluiten','Schließen','Fermer'],
+  riv:['River ahead','Реката напред','Fluviul înainte','A folyó előre','Rieka dopredu','Rivier vooruit','Fluss voraus','Le fleuve devant'],
+  mwv:['Wave','Вълна','Undă','Árhullám','Vlna','Golf','Welle','Vague'],
+  mch:['Change','Промяна','Schimbare','Változás','Zmena','Verandering','Änderung','Variation'],
+  muk:['Under the keel','Под кила','Sub chilă','Gerinc alatt','Pod kýlom','Onder de kiel','Unter dem Kiel','Sous la quille'],
+  lup:['rising','качва','crește','emelkedik','stúpa','stijgt','steigt','monte'],
+  ldn:['falling','спада','scade','csökken','klesá','daalt','fällt','baisse'],
+  lsm:['no change','без промяна','fără schimbare','nincs változás','bez zmeny','geen verandering','keine Änderung','sans variation'],
+  lnf:['no forecast','няма прогноза','fără prognoză','nincs előrejelzés','bez predpovede','geen verwachting','keine Vorhersage','pas de prévision'],
+  lest:['pale = estimate','бледо = оценка','pal = estimare','halvány = becslés','bledé = odhad','bleek = schatting','blass = Schätzung','pâle = estimation'],
+  vtod:['vs today','спрямо днес','față de azi','a maihoz képest','oproti dnešku','t.o.v. vandaag','zu heute','par rapport à aujourd’hui'],
+  k50:['≤ 50 cm','≤ 50 см','≤ 50 cm','≤ 50 cm','≤ 50 cm','≤ 50 cm','≤ 50 cm','≤ 50 cm'],
+  k80:['≤ 80 cm','≤ 80 см','≤ 80 cm','≤ 80 cm','≤ 80 cm','≤ 80 cm','≤ 80 cm','≤ 80 cm'],
+  kok:['enough','достатъчно','suficient','elég','dosť','genoeg','genug','suffisant'],
+  kdp:['deep','дълбоко','adânc','mély','hlboko','diep','tief','profond'],
+  ukl:['{0} · {1} cm under the keel','{0} · {1} см под кила','{0} · {1} cm sub chilă','{0} · {1} cm a gerinc alatt','{0} · {1} cm pod kýlom','{0} · {1} cm onder de kiel','{0} · {1} cm unter dem Kiel','{0} · {1} cm sous la quille'],
+  nosec:['No critical section on this stretch','Няма критичен участък на този преход','Niciun sector critic pe acest tronson','Nincs kritikus szakasz ezen a szakaszon','Na tomto úseku nie je kritické miesto','Geen kritiek traject op dit stuk','Kein kritischer Abschnitt auf dieser Strecke','Aucun secteur critique sur ce tronçon'],
+  nolv:['No water levels yet — Settings → water levels','Още няма нива — Настройки → водни нива','Încă nu sunt niveluri — Setări → niveluri','Még nincs vízszint — Beállítások → vízszintek','Zatiaľ bez hladín — Nastavenia → hladiny','Nog geen waterstanden — Instellingen → waterstanden','Noch keine Pegel — Einstellungen → Pegel','Pas encore de niveaux — Réglages → niveaux'],
+  tt2:['The river in the next days','Реката в следващите дни','Fluviul în zilele următoare','A folyó a következő napokban','Rieka v nasledujúcich dňoch','De rivier de komende dagen','Der Fluss in den nächsten Tagen','Le fleuve les prochains jours'],
+  td2:['When no wave is coming the button says “River ahead”. ▶ plays the next days on the route map. “Change”: the river is blue where the water rises against today, amber to red where it falls, grey stripes where there is no forecast, pale where the days are only estimated. “Under the keel”: every critical section on the stretch in the colours of Critical sections, with the tightest one named — so you see on which day a shallow turns red.','Когато не идва вълна, бутонът пише „Реката напред“. ▶ пуска следващите дни по картата на маршрута. „Промяна“: реката е синя, където водата се качва спрямо днес, оранжева до червена, където спада, сиви райета, където няма прогноза, и бледа там, където дните са само оценка. „Под кила“: всеки критичен участък на прехода в цветовете от „Критични участъци“, с името на най-тесния — виждаш кой ден плиткото става червено.','Când nu vine nicio undă, butonul arată „Fluviul înainte”. ▶ redă zilele următoare pe harta rutei. „Schimbare”: fluviul e albastru unde apa crește față de azi, portocaliu spre roșu unde scade, dungi gri fără prognoză, pal unde zilele sunt doar estimate. „Sub chilă”: fiecare sector critic de pe tronson în culorile din Sectoare critice, cu cel mai strâmt numit.','Ha nem jön árhullám, a gomb felirata „A folyó előre”. A ▶ lejátssza a következő napokat az útvonaltérképen. „Változás”: kék, ahol a víz a maihoz képest emelkedik, sárgától pirosig, ahol csökken, szürke csíkos, ahol nincs előrejelzés, halvány, ahol csak becslés. „Gerinc alatt”: a szakasz minden kritikus helye a Kritikus szakaszok színeiben, a legszűkebb névvel.','Keď neprichádza vlna, tlačidlo ukazuje „Rieka dopredu“. ▶ prehrá nasledujúce dni na mape trasy. „Zmena“: modrá, kde voda oproti dnešku stúpa, oranžová až červená, kde klesá, sivé pruhy bez predpovede, bledé, kde sú dni len odhad. „Pod kýlom“: každé kritické miesto na úseku vo farbách Kritických úsekov, s menom najužšieho.','Als er geen golf komt, staat op de knop “Rivier vooruit”. ▶ speelt de komende dagen af op de routekaart. “Verandering”: blauw waar het water t.o.v. vandaag stijgt, oranje tot rood waar het daalt, grijze strepen zonder verwachting, bleek waar het alleen een schatting is. “Onder de kiel”: elk kritiek traject in de kleuren van Kritieke trajecten, met het krapste bij naam.','Kommt keine Welle, steht auf dem Knopf „Fluss voraus“. ▶ spielt die nächsten Tage auf der Routenkarte ab. „Änderung“: blau, wo das Wasser gegenüber heute steigt, orange bis rot, wo es fällt, graue Streifen ohne Vorhersage, blass, wo es nur geschätzt ist. „Unter dem Kiel“: jeder kritische Abschnitt der Strecke in den Farben der Kritischen Abschnitte, der engste mit Namen.','Quand aucune vague n’arrive, le bouton affiche « Le fleuve devant ». ▶ joue les prochains jours sur la carte du trajet. « Variation » : bleu où l’eau monte par rapport à aujourd’hui, orange à rouge où elle baisse, rayures grises sans prévision, pâle où ce n’est qu’une estimation. « Sous la quille » : chaque secteur critique du tronçon aux couleurs des Secteurs critiques, le plus serré nommé.'],
   bt:['Wave','Вълна','Undă','Árhullám','Vlna','Golf','Welle','Vague'],
   bn:['No wave','Няма вълна','Fără undă','Nincs árhullám','Bez vlny','Geen golf','Keine Welle','Pas de vague'],
   cm:['cm','см','cm','cm','cm','cm','cm','cm'],
@@ -21325,7 +21349,7 @@ svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);tr
  function xy(Gm,km){if(Gm.f)return Gm.f(km);const {RR,pts}=Gm;if(km>RR[0])return {x:pts[0][0],y:pts[0][1],side:-1};if(km<RR[RR.length-1])return {x:pts[pts.length-1][0],y:pts[pts.length-1][1],side:1};
   for(let j=0;j<RR.length-1;j++){const a=RR[j],b=RR[j+1];if(km<=a&&km>=b){const k=a===b?0:(a-km)/(a-b);return {x:pts[j][0]+(pts[j+1][0]-pts[j][0])*k,y:pts[j][1]+(pts[j+1][1]-pts[j][1])*k,side:0}}}return {x:pts[0][0],y:pts[0][1],side:-1}}
  const tint=v=>v==null||Math.abs(v)<2?'rgba(255,255,255,0)':v>0?`rgba(59,140,255,${Math.min(.95,.3+Math.abs(v)/40).toFixed(2)})`:`rgba(245,185,66,${Math.min(.85,.25+Math.abs(v)/40).toFixed(2)})`;
- let GM=null,PT=null;
+ let GM=null,PT=null,RM='wave',RMF=0;   /* RCH: wave · ch · uk */
  function stops(t){const {G}=model();if(!GM)return '';const L=[];G.forEach(g=>{const p=xy(GM,g.km);if(p.side)return;L.push([p.x/GM.W,tint(d24(g,t))])});L.sort((a,b)=>a[0]-b[0]);if(!L.length)return '<stop offset="0" stop-color="rgba(0,0,0,0)"/>';/* only where there are gauges: fades out just beyond the first and the last */const z='rgba(0,0,0,0)',a=Math.max(0,L[0][0]-.035),b=Math.min(1,L[L.length-1][0]+.035);return `<stop offset="${a.toFixed(4)}" stop-color="${z}"/>`+L.map(q=>`<stop offset="${q[0].toFixed(4)}" stop-color="${q[1]}"/>`).join('')+`<stop offset="${b.toFixed(4)}" stop-color="${z}"/>`}
  function crestSvg(t){const c=crestAt(t);if(!c||!GM)return '';const p=xy(GM,c.km),A=Math.round(c.A),lab=`〰 +${A} cm${c.est?' *':''}`;
   if(p.side){const x=p.side<0?p.x-6:p.x+6,an=p.side<0?'end':'start';return `<g class=wvedge transform="translate(${x.toFixed(1)},${(p.y-30).toFixed(1)})"><text text-anchor="${an}" font-size="11" font-weight="800" fill="#9fd0ff">${p.side<0?'◀ ':''}${lab} · ${E(nearG(c.km).n)}${p.side>0?' ▶':''}</text></g>`}
@@ -21355,7 +21379,7 @@ svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);tr
  function nrm(P,i){const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;let nx=dy/L,ny=-dx/L;if(ny>0){nx=-nx;ny=-ny}return [nx,ny]}
  function pill(x,y,txt,col){const ww=Math.max(80,txt.length*6.5+22);x=Math.max(ww/2+6,Math.min(GM.W-ww/2-6,x));y=Math.max((GM.PT||0)+4,Math.min(GM.H-50,y));
   return `<g transform="translate(${fx2(x)},${fx2(y)})" data-act=wvopen style="cursor:pointer"><rect x="${fx2(-ww/2)}" y="-13" width="${fx2(ww)}" height="25" rx="12.5" fill="${col}" stroke="#fff" stroke-width="1.6"/><text text-anchor="middle" y="4.5" font-size="12" font-weight="800" fill="#fff">${E(txt)}</text></g>`}
- function layer2(t){const P=GM.P;if(!P||P.length<2)return '';const c=crestAt(t),m=model();
+ function layer2(t){const P=GM.P;if(!P||P.length<2)return '';if(RM!=='wave')return layer3(t);const c=crestAt(t),m=model();
   let h=`<defs><linearGradient id=wvsw x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".5" stop-color="#7cc4ff" stop-opacity=".8"/><stop offset="1" stop-color="#3b8cff" stop-opacity=".3"/></linearGradient></defs>`;
   if(WP)h+=`<use href="#${GM.pid}" fill="none" stroke="#9cc8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"/>`;
   const kA=P[0][2],kB=P[P.length-1][2],hi=Math.max(kA,kB),lo=Math.min(kA,kB),upE=kA>=kB?P[0]:P[P.length-1],dnE=kA>=kB?P[P.length-1]:P[0];
@@ -21377,26 +21401,71 @@ svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);tr
    if(sm&&sm.river_km<=hi&&sm.river_km>=lo){const q=GM.f(sm.river_km);h+=`<circle cx="${fx2(q.x)}" cy="${fx2(q.y)}" r="12" fill="none" stroke="#f5b942" stroke-width="2.6" stroke-dasharray="4 3" style="pointer-events:none"/>`+pill(q.x,q.y+30,`${w('wmeet')} · ${dayL(off(sm.day))}`,'#c98a12')}
    const sk=shipKm(t);if(sk!=null&&sk<=hi&&sk>=lo){const q=GM.f(sk);h+=`<g transform="translate(${fx2(q.x)},${fx2(q.y-15)})" style="pointer-events:none"><path d="M-15 0h30l-5 10h-20z" fill="#f5b942" stroke="#fff" stroke-width="1.4"/><rect x="-8" y="-8" width="16" height="8" rx="2" fill="#fff"/></g>`}}
   return h}
+ /* ===== RCH (18.12.2026) — the river in the next days ===== */
+ /* the level of a gauge at time t; beyond its last forecast the last value is held and marked as estimate */
+ function gv(g,t){const ts=g.ts;if(t<ts[0])return null;const z=ts[ts.length-1];if(t>z)return {v:g.L[z],est:true};const v=val(g,t);return v==null?null:{v,est:false}}
+ const mix=(a,b,f)=>a.map((x,i)=>Math.round(x+(b[i]-x)*f));
+ function chCol(d){const a=Math.abs(d);if(a<5)return [214,226,240,.75];if(d>0){const f=Math.min(1,(a-5)/45);return [...mix([120,180,255],[30,100,255],f),.85]}const f=Math.min(1,(a-5)/35);return [...mix([245,185,66],[255,80,70],f),.9]}
+ function ukCol(u){const c=shipCfg();return u<c.uk?[255,93,82]:u<c.uka?[245,185,66]:u<c.uka+50?[62,207,142]:u<c.uka+100?[56,214,240]:[59,140,255]}
+ const rgba=(c,o)=>`rgba(${c[0]},${c[1]},${c[2]},${(o==null?(c[3]==null?1:c[3]):o).toFixed(2)})`;
+ /* the coloured river: consecutive points with the same colour become one line */
+ function strokes(P,colAt,wd){let h='',run=[],key=null,rk=null;const flush=()=>{if(run.length>1)h+=key==='na'?`<polyline points="${run.join(' ')}" fill="none" stroke="url(#wvna)" stroke-width="${wd}" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`:`<polyline points="${run.join(' ')}" fill="none" stroke="${key}" stroke-width="${wd}" stroke-linecap="round" stroke-linejoin="round"/>`};
+  for(let i=0;i<P.length;i++){const k=colAt(P[i][2]);const pt=fx2(P[i][0])+','+fx2(P[i][1]);if(k!==key){const last=run[run.length-1];flush();run=last?[last]:[];key=k}run.push(pt)}flush();return h}
+ function legend(items){let x=8;const y=(GM.PT||0)+16;let h=`<g class=wvleg style="pointer-events:none" font-size="10.5" font-weight="700">`;
+  items.forEach(([c,t])=>{const tw=String(t).length*6.4+30;h+=`<rect x="${x}" y="${y-7}" width="14" height="8" rx="4" fill="${c}"/><text x="${x+18}" y="${y+1}" fill="var(--mut)">${E(t)}</text>`;x+=tw});
+  const bg=`<rect x="2" y="${y-14}" width="${x-4}" height="21" rx="10.5" fill="var(--glass2,rgba(10,22,40,.6))" opacity=".92"/>`;return bg+h+'</g>'}
+ function layer3(t){const P=GM.P;const m=model(),G=m.G.slice().sort((x,y)=>y.km-x.km);
+  const kA=P[0][2],kB=P[P.length-1][2],hi=Math.max(kA,kB),lo=Math.min(kA,kB);
+  let h=`<defs><pattern id=wvna width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="rgba(150,160,175,.35)"/><rect width="3" height="6" fill="rgba(150,160,175,.85)"/></pattern></defs>`;
+  if(RM==='ch'){
+   const V=G.map(g=>{const a=gv(g,t),b=g.L[0];return a&&b!=null?{km:g.km,d:a.v-b,est:a.est,n:g.n}:{km:g.km,d:null,n:g.n}});
+   if(!V.length){h+=`<use href="#${GM.pid}" fill="none" stroke="url(#wvna)" stroke-width="6" stroke-linecap="round" opacity=".7" style="pointer-events:none"/>`+pill(GM.W/2,(GM.PT||0)+40,w('nolv'),'#6b7b93');return h+legend([['url(#wvna)',w('lnf')]])}
+   const at=k=>{if(k>V[0].km+25||k<V[V.length-1].km-25)return null;if(k>=V[0].km)return V[0];if(k<=V[V.length-1].km)return V[V.length-1];
+    for(let i=0;i<V.length-1;i++){const a=V[i],b=V[i+1];if(k<=a.km&&k>=b.km){if(a.d==null||b.d==null)return {d:null};const f=a.km===b.km?0:(a.km-k)/(a.km-b.km);return {d:a.d+(b.d-a.d)*f,est:a.est||b.est}}}return null};
+   h+=`<g style="pointer-events:none">`+strokes(P,k=>{const q=at(k);if(!q||q.d==null)return 'na';const c=chCol(Math.round(q.d/3)*3);return rgba(c,q.est?c[3]*.45:c[3])},6)+'</g>';
+   let best=null;V.forEach(q=>{if(q.d==null||q.km>hi+.5||q.km<lo-.5)return;if(!best||Math.abs(q.d)>Math.abs(best.d))best=q});
+   if(best&&Math.abs(best.d)>=5&&Math.abs(t)>.05){const p2=GM.f(best.km),d=Math.round(best.d),up=p2.y-46>(GM.PT||0)+30;
+    h+=`<circle cx="${fx2(p2.x)}" cy="${fx2(p2.y)}" r="5" fill="#fff" stroke="${d>0?'#1f6fff':'#e0533f'}" stroke-width="2.4" style="pointer-events:none"/>`+pill(p2.x,up?p2.y-34:p2.y+34,`${d>0?'▲ +':'▼ −'}${Math.abs(d)} cm · ${best.n}${best.est?' *':''}`,d>0?'#1f6fff':'#d2553f')}
+   h+=legend([[rgba(chCol(25)),w('lup')],[rgba(chCol(-25)),w('ldn')],[rgba(chCol(0)),w('lsm')],['url(#wvna)',w('lnf')],['rgba(160,190,230,.45)',w('lest')]]);
+  }else{
+   const c=shipCfg();let A=[];try{A=(window.CRX&&CRX.secs()||[]).filter(x=>!x.riv&&x.days&&x.days.length)}catch(e){}
+   const d0=Math.max(0,Math.round(t));
+   h+=`<use href="#${GM.pid}" fill="none" stroke="rgba(150,175,205,.35)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"/>`;
+   let worst=null;
+   A.forEach(x=>{const a=Math.max(x.a,x.b),b=Math.min(x.a,x.b);if(a<lo-.3||b>hi+.3)return;const est=d0>=x.days.length,dv=x.days[Math.min(d0,x.days.length-1)]||[],mv=dv.filter(v=>v!=null);if(!mv.length)return;
+    const u=Math.round(Math.min(...mv)*10-c.dr),col=ukCol(u),ka=a-b<.6?(a+b)/2+.35:a,kb=a-b<.6?(a+b)/2-.35:b;const pts=P.filter(q=>q[2]<=ka&&q[2]>=kb).map(q=>fx2(q[0])+','+fx2(q[1]));
+    if(pts.length<2){const q=GM.f((a+b)/2);pts.splice(0,pts.length,fx2(q.x-.5)+','+fx2(q.y),fx2(q.x+.5)+','+fx2(q.y))}
+    h+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" opacity="${est?.35:.85}" style="pointer-events:none"/><polyline points="${pts.join(' ')}" fill="none" stroke="${rgba(col,est?.45:1)}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" style="pointer-events:none"/>`;
+    if(!worst||u<worst.u)worst={u,n:x.n,km:(a+b)/2,est}});
+   if(worst){const p2=GM.f(worst.km),up=p2.y-46>(GM.PT||0)+30;h+=pill(p2.x,up?p2.y-34:p2.y+34,w('ukl',worst.n,(worst.u>=0?'+':'')+worst.u)+(worst.est?' *':''),rgba(ukCol(worst.u),1).replace(/rgba\((\d+),(\d+),(\d+),[\d.]+\)/,(m0,r1,g1,b1)=>`rgb(${Math.round(r1*.78)},${Math.round(g1*.78)},${Math.round(b1*.78)})`))}
+   else h+=pill(GM.W/2,(GM.PT||0)+44,w('nosec'),'#6b7b93');
+   h+=legend([[rgba(ukCol(c.uk-1)),w('k50')],[rgba(ukCol(c.uka-1)),w('k80')],[rgba(ukCol(c.uka+10)),w('kok')],[rgba(ukCol(c.uka+200)),w('kdp')],['rgba(160,190,230,.45)',w('lest')]]);
+  }
+  if(WP){const sk=shipKm(t);if(sk!=null&&sk<=hi&&sk>=lo){const q=GM.f(sk);h+=`<g transform="translate(${fx2(q.x)},${fx2(q.y-15)})" style="pointer-events:none"><path d="M-15 0h30l-5 10h-20z" fill="#f5b942" stroke="#fff" stroke-width="1.4"/><rect x="-8" y="-8" width="16" height="8" rx="2" fill="#fff"/></g>`}}
+  return h}
+
  function syncStrip(){const sEl=document.querySelector('#p-dash .wvday');if(!sEl)return;const t=PT==null?0:PT,c=sEl.querySelector('.wvcur');if(c)c.style.left=((t-T0)/(T1-T0)*100).toFixed(2)+'%';
   sEl.querySelectorAll('[data-wvd]').forEach(i=>i.classList.toggle('on',Math.round(t)===+i.dataset.wvd));const b=sEl.querySelector('[data-wvz=pp]');if(b){b.textContent=PLAY?'❚❚':'▶';b.title=PLAY?w('wpa'):w('play')}
+  sEl.querySelectorAll('[data-wvm]').forEach(b=>b.classList.toggle('on',b.dataset.wvm===RM));
   const l=sEl.querySelector('.wvdl');if(l)l.textContent=Math.abs(t)<.05?w('today'):dayL(t)}
  function halt(){PLAY=false;if(raf){cancelAnimationFrame(raf);clearTimeout(raf);raf=0}}
  function run(from){halt();PT=from;PLAY=true;
   if(calmM()){const tick=()=>{if(!PLAY)return;paintAt(PT,true);if(PT>=T1-1e-6){PLAY=false;raf=0;syncStrip();return}PT=Math.min(T1,Math.floor(PT+1e-6)+1);raf=setTimeout(tick,1200)};tick();return}
   let last=performance.now();const step=now=>{if(!PLAY)return;PT=Math.min(T1,PT+(now-last)/1600);last=now;if(now-lastF>=33||PT>=T1){lastF=now;paintAt(PT,true)}if(PT>=T1){PLAY=false;raf=0;syncStrip();return}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
  function play(){if(!GM||!GM.P)return playOld();
-  if(!WP){WP=true;PT=-2;try{window.RRIV&&RRIV.zoom&&RRIV.zoom.reset&&RRIV.zoom.reset()}catch(e){}try{window.RRIV&&RRIV.repaint?RRIV.repaint():render()}catch(e){}run(-2);return}
+  if(!WP){if(!RMF){RM=(()=>{try{return summary().wave}catch(e){return false}})()?'wave':'ch'}RMF=0;const t0=RM==='wave'?-2:0;WP=true;PT=t0;try{window.RRIV&&RRIV.zoom&&RRIV.zoom.reset&&RRIV.zoom.reset()}catch(e){}try{window.RRIV&&RRIV.repaint?RRIV.repaint():render()}catch(e){}run(t0);return}
   if(PLAY){halt();syncStrip();return}
-  run(PT!=null&&PT<T1-.01?PT:-2)}
- function closeW(){halt();WP=false;PT=null;try{window.RRIV&&RRIV.repaint?RRIV.repaint():render()}catch(e){}try{window.RRIV&&RRIV.zoom&&RRIV.zoom.resume&&RRIV.zoom.resume()}catch(e){}}
+  run(PT!=null&&PT<T1-.01?PT:(RM==='wave'?-2:0))}
+ function closeW(){halt();WP=false;PT=null;RM='wave';try{window.RRIV&&RRIV.repaint?RRIV.repaint():render()}catch(e){}try{window.RRIV&&RRIV.zoom&&RRIV.zoom.resume&&RRIV.zoom.resume()}catch(e){}}
  function strip(){if(!WP)return '';let h='';for(let t=T0;t<=T1;t++){const q=dayP(t);h+=`<i data-wvd="${t}" style="left:${((t-T0)/(T1-T0)*100).toFixed(2)}%"><small>${E(q.wd)}</small><b>${q.d}</b></i>`}
-  const t=PT==null?0:PT;return `<div class=wvday><b data-wvz=pp title="${E(PLAY?w('wpa'):w('play'))}">${PLAY?'❚❚':'▶'}</b><span class=wvdl>${E(Math.abs(t)<.05?w('today'):dayL(t))}</span><div class=wvdt>${h}<em class=wvcur style="left:${((t-T0)/(T1-T0)*100).toFixed(2)}%"></em></div><b data-wvz=x title="${E(w('close'))}">✕</b></div>`}
+  const t=PT==null?0:PT;return `<div class=wvday><b data-wvz=pp title="${E(PLAY?w('wpa'):w('play'))}">${PLAY?'❚❚':'▶'}</b><span class=wvdl>${E(Math.abs(t)<.05?w('today'):dayL(t))}</span><div class=wvdt>${h}<em class=wvcur style="left:${((t-T0)/(T1-T0)*100).toFixed(2)}%"></em></div><span class=wvmd>${['wave','ch','uk'].map(m=>`<b data-wvm=${m} class="${RM===m?'on':''}">${E(w({wave:'mwv',ch:'mch',uk:'muk'}[m]))}</b>`).join('')}</span><b data-wvz=x title="${E(w('close'))}">✕</b></div>`}
  let drag=false,dq=0;
  const setFrom=e=>{const d=document.querySelector('#p-dash .wvdt');if(!d)return;const r=d.getBoundingClientRect();PT=T0+(T1-T0)*Math.max(0,Math.min(1,(e.clientX-r.left)/(r.width||1)));if(!dq)dq=requestAnimationFrame(()=>{dq=0;paintAt(PT,false)})};
  document.addEventListener('pointerdown',e=>{const d=e.target.closest&&e.target.closest('#p-dash .wvdt');if(!d)return;e.preventDefault();halt();drag=true;setFrom(e)},true);
  document.addEventListener('pointermove',e=>{if(drag)setFrom(e)},true);
  document.addEventListener('pointerup',()=>{if(drag){drag=false;syncStrip()}},true);
- window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#p-dash [data-wvz],#p-dash [data-wvd]');if(!b)return;e.stopPropagation();
+ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#p-dash [data-wvz],#p-dash [data-wvd],#p-dash [data-wvm]');if(!b)return;e.stopPropagation();
+  if(b.dataset.wvm){RM=b.dataset.wvm;if(PT==null)PT=0;paintAt(PT,false);return}
   if(b.dataset.wvd!=null){halt();PT=+b.dataset.wvd;paintAt(PT,false);return}if(b.dataset.wvz==='pp')play();else closeW()},true);
  addEventListener('keydown',e=>{if(WP&&e.key==='Escape'&&!document.getElementById('wvb')&&!document.querySelector('#ov.show')&&!(window.avSide&&avSide.isOpen()))closeW()});
  /* ---------- the board ---------- */
@@ -21415,12 +21484,13 @@ svg.rrv:has(> #wvg.on) > :not(#wvg):not(defs){opacity:.22;filter:grayscale(1);tr
   try{if(!document.body.classList.contains('lite'))el.firstChild.animate([{opacity:0,transform:'translateY(10px) scale(.98)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.3,1.2,.5,1)'})}catch(e){}}
  function closeBoard(){const el=document.getElementById('wvb');if(el)el.remove()}
  addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('wvb'))closeBoard()});
- try{const a0=act;act=function(a){if(a==='wvplay'){play();return}if(a==='wvopen'){openBoard();return}return a0.apply(this,arguments)}}catch(e){}
+ try{const a0=act;act=function(a){if(a==='wvriv'){if(WP){RM='ch';paintAt(PT==null?0:PT,false)}else{RM='ch';RMF=1;play()}return}if(a==='wvplay'){play();return}if(a==='wvopen'){openBoard();return}return a0.apply(this,arguments)}}catch(e){}
  /* the language follows the app */
  function hdrBtn(){try{if(!on())return '';const s=summary();const h=s.crest_now?s.crest_now.height_cm:s.arrivals&&s.arrivals.length?s.arrivals[0].height_cm:null;
-  return `<button class="zbtn wvpbtn" data-act=wvplay title="${E(w('play'))}"><svg viewBox="0 0 16 16"><path d="M5 3.5l8 4.5-8 4.5z"/></svg></button><button class="zbtn wvbtn" data-act=wvopen title="${E(w('open'))}"><svg viewBox="0 0 16 16"><path d="M1.5 10c2-3 3.5-3 5 0s3 3 5 0 2.5-3 3 -1"/></svg><span data-nolang>${h!=null?E(w('bt'))+' +'+h+' '+E(w('cm')):E(w('bn'))}</span></button>`}catch(e){return ''}}
+  return `<button class="zbtn wvpbtn" data-act=wvplay title="${E(w('play'))}"><svg viewBox="0 0 16 16"><path d="M5 3.5l8 4.5-8 4.5z"/></svg></button><button class="zbtn wvbtn" data-act=wvopen title="${E(w('open'))}"><svg viewBox="0 0 16 16"><path d="M1.5 10c2-3 3.5-3 5 0s3 3 5 0 2.5-3 3 -1"/></svg><span data-nolang>${h!=null?E(w('bt'))+' +'+h+' '+E(w('cm')):E(w('riv'))}</span></button>`.replace(h!=null?'@@':'data-act=wvopen title="'+E(w('open'))+'"','data-act=wvriv title="'+E(w('tt2'))+'"')}catch(e){return ''}}
  window.WAVE={isOpen:()=>WP,rlayer:g=>{try{if(!on())return '';GM=g;return `<g id=wvg class="${WP?'on':''}">${g.P?layer2(PT==null?0:PT):layer(PT==null?0:PT,PT!=null)}</g>`}catch(e){console.warn('wave rriv',e);return ''}},strip:()=>{try{return on()?strip():''}catch(e){return ''}},span:()=>{try{if(!WP||!on())return null;const k=[];for(let t=T0;t<=T1;t+=.25){const c=crestAt(t);if(c)k.push(c.km)}return k.length?[Math.max(...k),Math.min(...k)]:null}catch(e){return null}},close:()=>closeW(),btn:hdrBtn,summary,model:()=>model(),crestAt,open:openBoard,play,tool:()=>summary(),_src:f=>{SRC=f||gaugesLive;CACHE=null}};
  try{const x={v:'dash',s:'#p-dash .wvbtn',pre:()=>{}};Object.defineProperty(x,'t',{get:()=>w('tt'),enumerable:true});Object.defineProperty(x,'d',{get:()=>w('td'),enumerable:true});const A=TOUR.all(),at=A.findIndex(z=>z.end);A.splice(at>=0?at:A.length,0,x)}catch(e){}
+ try{const x={v:'dash',s:'#p-dash .wvbtn'};Object.defineProperty(x,'t',{get:()=>w('tt2'),enumerable:true});Object.defineProperty(x,'d',{get:()=>w('td2'),enumerable:true});const A=TOUR.all(),at=A.findIndex(z=>z.end);A.splice(at>=0?at:A.length,0,x)}catch(e){}
 })();
 </script>
 <style id=bycss>
