@@ -22078,13 +22078,18 @@ body.lite .crx .crflow{animation:none}@media (prefers-reduced-motion:reduce){.cr
    let wl=avg(Q,i,x=>x.wl,2),wr=avg(Q,i,x=>x.wr,2),fl=avg(Q,i,x=>x.fl,2),fr=avg(Q,i,x=>x.fr,2);
    fl=Math.min(fl,wl-8);fr=Math.max(fr,wr+8);if(fl-fr<30){const c=(fl+fr)/2;fl=c+15;fr=c-15}
    return {...o,nx,ny,wl,wr,fl,fr}});
+  let STK=0;{const P0=(o,t)=>[o.p[0]+o.nx*t,o.p[1]+o.ny*t],G=pts.map(o=>P0(o,o.wl)).concat(pts.slice().reverse().map(o=>P0(o,o.wr))),n=G.length;
+   const cr=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]),X2=(a,b,c,d)=>cr(a,b,c)*cr(a,b,d)<0&&cr(c,d,a)*cr(c,d,b)<0;
+   let bad=pts.some(o=>o.wl<=o.fl||o.wr>=o.fr);for(let i=0;i<n&&!bad;i++)for(let j=i+2;j<n;j++){if(i===0&&j===n-1)continue;if(X2(G[i],G[(i+1)%n],G[j],G[(j+1)%n])){bad=true;break}}
+   if(bad){const md=A=>{const v=A.slice().sort((x,y)=>x-y);return v[v.length>>1]};const Wm=Math.max(120,Math.min(900,md(pts.map(o=>o.wl-o.wr)))),Fm=Math.max(30,Math.min(Wm-40,md(pts.map(o=>o.fl-o.fr))));
+    pts=pts.map(o=>({...o,wl:Wm/2,wr:-Wm/2,fl:Fm/2,fr:-Fm/2}));STK=Wm}}
   const P=(o,t)=>[o.p[0]+o.nx*t,o.p[1]+o.ny*t];const all=[];pts.forEach(o=>{all.push(P(o,o.wl),P(o,o.wr))});
   let x0=Math.min(...all.map(p=>p[0])),x1=Math.max(...all.map(p=>p[0])),y0=Math.min(...all.map(p=>p[1])),y1=Math.max(...all.map(p=>p[1]));const BW=820,BH=330,pad=250;
   let w2=x1-x0+2*pad,h2=y1-y0+2*pad;const ar=BW/BH;if(w2/h2<ar){const nw=h2*ar;x0-=(nw-w2)/2;w2=nw}else{const nh=w2/ar;y0-=(nh-h2)/2;h2=nh}x0-=pad;y0-=pad;const k=w2/BW,q=n=>(n*k).toFixed(1);
   const lt=document.documentElement.dataset.theme==='light',f2=p=>p[0].toFixed(0)+' '+p[1].toFixed(0);
   let s=`<svg viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${w2.toFixed(0)} ${h2.toFixed(0)}"><defs><filter id="crgl"><feGaussianBlur stdDeviation="${q(7)}"/></filter></defs>`;
   const crv=A=>{let d='';for(let i=0;i<A.length;i++){if(!i){d+=f2(A[0]);continue}const m=[(A[i-1][0]+A[i][0])/2,(A[i-1][1]+A[i][1])/2];d+=`Q${f2(A[i-1])} ${f2(m)}`}return d+'L'+f2(A[A.length-1])};
-  s+=`<path d="M${crv(pts.map(o=>P(o,o.wl)))}L${crv(pts.slice().reverse().map(o=>P(o,o.wr)))}Z" fill="${lt?'#b9d3ee':'#0f2a4a'}" stroke="${lt?'#7aa6d6':'#2a5d8f'}" stroke-width="${q(1.2)}"/>`;
+  s+=STK?`<path d="M${crv(pts.map(o=>o.p))}" fill="none" stroke="${lt?'#7aa6d6':'#2a5d8f'}" stroke-width="${(STK+2*1.2*k).toFixed(0)}" stroke-linejoin="round"/><path d="M${crv(pts.map(o=>o.p))}" fill="none" stroke="${lt?'#b9d3ee':'#0f2a4a'}" stroke-width="${STK.toFixed(0)}" stroke-linejoin="round"/>`:`<path d="M${crv(pts.map(o=>P(o,o.wl)))}L${crv(pts.slice().reverse().map(o=>P(o,o.wr)))}Z" fill="${lt?'#b9d3ee':'#0f2a4a'}" stroke="${lt?'#7aa6d6':'#2a5d8f'}" stroke-width="${q(1.2)}"/>`;
   const idx=pts.map((o,i)=>i).filter(i=>K[i]<=ka+.05&&K[i]>=kb-.05),at=(j,f)=>{const o=pts[j];return P(o,o.fl+(o.fr-o.fl)*f)},line=f=>idx.map(j=>f2(at(j,f))).join('L');
   if(idx.length>1)s+=laneSVG(at,idx,lanes3(v),T,q,line,old);
   (pt1?[sc.a]:[sc.a,sc.b]).forEach(kk=>{const o=pts.reduce((b,o2,i)=>Math.abs(K[i]-kk)<Math.abs(K[b.i]-kk)?{i,o:o2}:b,{i:0,o:pts[0]}).o;s+=`<line x1="${f2(P(o,o.wl+120)).replace(' ','" y1="')}" x2="${f2(P(o,o.wr-120)).replace(' ','" y2="')}" stroke="var(--tx)" stroke-opacity=".35" stroke-width="${q(1.2)}" stroke-dasharray="${q(5)} ${q(5)}"/>`});
