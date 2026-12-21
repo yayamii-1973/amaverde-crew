@@ -22071,6 +22071,8 @@ body.lite .crx .crflow{animation:none}@media (prefers-reduced-motion:reduce){.cr
   /* smooth: the normals turn gently (no crossing banks at a bend), banks and fairway without spikes (side arms, harbours) */
   const med=(A,i,f)=>{const v=A.slice(Math.max(0,i-3),i+4).map(f).sort((x,y)=>x-y);return v[v.length>>1]};
   const avg=(A,i,f,n)=>{let t=0,c=0;for(let j=Math.max(0,i-n);j<=Math.min(A.length-1,i+n);j++){t+=f(A[j]);c++}return t/c};
+  /* GEO3: side waters make a bank jump far out for ~1 km — the bank-to-fairway distance is held to its median over ±1.5 km */
+  ['l','r'].forEach(sd=>{const D=pts.map(o=>sd==='l'?o.wl-o.fl:o.fr-o.wr);const Gs=D.slice().sort((x,y)=>x-y),G=Gs[Gs.length>>1];const D2=D.map((d,i)=>{const w=D.slice(Math.max(0,i-15),i+16).sort((x,y)=>x-y),m=Math.min(w[w.length>>1],G*1.4);return d>Math.max(m*1.8,m+120)?m:d});pts.forEach((o,i)=>{if(sd==='l')o.wl=o.fl+D2[i];else o.wr=o.fr-D2[i]})});
   let Q=pts.map((o,i)=>({...o,wl:med(pts,i,x=>x.wl),wr:med(pts,i,x=>x.wr),fl:med(pts,i,x=>x.fl),fr:med(pts,i,x=>x.fr)}));
   pts=Q.map((o,i)=>{let nx=avg(Q,i,x=>x.nx,3),ny=avg(Q,i,x=>x.ny,3);const L=Math.hypot(nx,ny)||1;nx/=L;ny/=L;
    let wl=avg(Q,i,x=>x.wl,2),wr=avg(Q,i,x=>x.wr,2),fl=avg(Q,i,x=>x.fl,2),fr=avg(Q,i,x=>x.fr,2);
