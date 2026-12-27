@@ -2810,8 +2810,8 @@ body.lite #mob.mxui .mxsky .q-cl,body.lite #mob.mxui .mxsky .q-rnl,body.lite #mo
 /* ===== M4 — phone version 4: island, avatar, ladder dock (31.10.2026) ===== */
 #mob.mxui.m4 .mxnav,#mob.mxui.m4 .mxrail,#mob.mxui.m4 .mxai,#mob.mxui.m4 .q-ik{display:none!important}
 body.mxon #jl{display:none!important}
-#mob.mxui.m4 .mxscr{padding-top:calc(52px + env(safe-area-inset-top,0px));padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
-#mob.mxui.m4.q-inner .mxscr{padding-top:calc(54px + env(safe-area-inset-top,0px));padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+#mob.mxui.m4 .mxscr{padding-top:calc(52px + max(env(safe-area-inset-top,0px),var(--sat,0px)));padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+#mob.mxui.m4.q-inner .mxscr{padding-top:calc(54px + max(env(safe-area-inset-top,0px),var(--sat,0px)));padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 #mob.mxui.m4 .m4scr{overflow-y:auto;display:block;overscroll-behavior:contain;scrollbar-width:none}
 #mob.mxui.m4 .m4scr::-webkit-scrollbar{display:none}
 #mob.mxui.m4 .m4scr>*+*{margin-top:8px}
@@ -2942,7 +2942,7 @@ html.m4rec #capl .cpr{opacity:0!important}
 #mob.mxui .m4wrap{position:absolute;inset:0}
 #mob.mxui .m4top{position:absolute;left:0;right:0;top:0;height:46%}
 #mob.mxui .m4sheet{position:absolute;left:0;right:0;bottom:0;top:40%;background:var(--bg);border-radius:26px 26px 0 0;border-top:1px solid var(--cardB);display:flex;flex-direction:column;box-shadow:0 -10px 30px rgba(0,0,0,.25);z-index:3}
-#mob.mxui .m4sheet.m4up{top:calc(48px + env(safe-area-inset-top,0px))}
+#mob.mxui .m4sheet.m4up{top:calc(48px + max(env(safe-area-inset-top,0px),var(--sat,0px)))}
 #mob.mxui .m4grab{padding:9px 0 6px;touch-action:none;cursor:grab;flex:none}#mob.mxui .m4grab i{display:block;width:38px;height:4px;border-radius:2px;background:var(--handle);margin:auto}
 #mob.mxui .m4in{flex:1;min-height:0;overflow-y:auto;padding:4px 14px calc(96px + env(safe-area-inset-bottom,0px));scrollbar-width:none}
 #mob.mxui .m4in2{flex:1;min-height:0;position:relative}
@@ -2972,7 +2972,7 @@ html.m4rec #capl .cpr{opacity:0!important}
 #mob.mxui .m4cv .m4cl1{stroke:currentColor;stroke-width:5;fill:none;opacity:.7}#mob.mxui .m4cv .m4cl2{stroke:currentColor;stroke-width:2.2;fill:none}#mob.mxui .m4cv .m4cl3{stroke:currentColor;stroke-width:1.8;fill:none;stroke-dasharray:3 4;opacity:.7}
 #mob.mxui .m4cv .m4cdt{fill:#fff;stroke:currentColor;stroke-width:2.5}
 /* river */
-#mob.mxui .m4float{position:absolute;left:12px;right:12px;top:calc(50px + env(safe-area-inset-top,0px));z-index:6}
+#mob.mxui .m4float{position:absolute;left:12px;right:12px;top:calc(50px + max(env(safe-area-inset-top,0px),var(--sat,0px)));z-index:6}
 #mob.mxui .m4seg{display:flex;gap:6px}
 #mob.mxui .m4seg button{flex:1;min-width:0;height:34px;border-radius:17px;font-size:11.5px;font-weight:700;color:var(--tx);background:var(--glass);border:1px solid var(--cardB);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
 #mob.mxui .m4seg button.m4on{background:var(--layOn);color:var(--cy);border-color:color-mix(in srgb,var(--cy) 45%,transparent)}
@@ -3078,13 +3078,13 @@ html.m4rec #capl .cpr{opacity:0!important}
 #mob.mxui .m4tall{display:flex;align-items:center;gap:8px;width:100%;padding:11px 14px;font-weight:700;background:var(--sheet)}#mob.mxui .m4tall b{margin-left:auto;color:var(--co)}
 /* ===== v4.2 ===== */
 /* windows that open full screen keep their header below the island */
-#mob.mxui.m4 .mxfs-h{padding-top:calc(46px + env(safe-area-inset-top,0px))}
+#mob.mxui.m4 .mxfs-h{padding-top:calc(46px + max(env(safe-area-inset-top,0px),var(--sat,0px)))}
 /* map previews: the light map, a tap opens the big one */
 #mob.mxui .m4mbtn{display:block;padding:0;overflow:hidden;text-align:left}
 #mob.mxui .m4mbtn .mxmap{position:absolute;inset:0;pointer-events:none}
 #mob.mxui .m4cbub{cursor:pointer}
 /* the big river map inside River → Map */
-#mob.mxui .m4bigw{position:absolute;left:0;right:0;bottom:0;top:calc(50px + env(safe-area-inset-top,0px))}
+#mob.mxui .m4bigw{position:absolute;left:0;right:0;bottom:0;top:calc(50px + max(env(safe-area-inset-top,0px),var(--sat,0px)))}
 #mob.mxui .m4bigw .mxmap{position:absolute;inset:0}
 #mob.mxui .m4hmv{width:44px;height:40px;border-radius:20px;display:grid!important;place-items:center}
 /* schedule */
@@ -3095,7 +3095,7 @@ html.m4rec #capl .cpr{opacity:0!important}
 #mob.mxui .m4wx .mxsky{position:absolute;inset:0}
 #mob.mxui .m4wx .m4wbig{color:#fff}
 #mob.mxui .m4wx.m4skl .m4wbig{color:#0f1a20;text-shadow:0 1px 8px rgba(255,255,255,.4)}
-#mob.mxui .m4fcb{position:absolute;right:12px;top:calc(50px + env(safe-area-inset-top,0px));z-index:6;height:34px;padding:0 12px;border-radius:17px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--tx);background:var(--sheet);-webkit-backdrop-filter:none;backdrop-filter:none}
+#mob.mxui .m4fcb{position:absolute;right:12px;top:calc(50px + max(env(safe-area-inset-top,0px),var(--sat,0px)));z-index:6;height:34px;padding:0 12px;border-radius:17px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--tx);background:var(--sheet);-webkit-backdrop-filter:none;backdrop-filter:none}
 #mob.mxui .m4wx .m4fcb{position:sticky;float:right;top:0;margin:-4px 0 0}
 /* capsules in the island: live words, then a drop into the ball */
 #mob.mxui .m4pn[data-p=rec] .m4row{bottom:auto;height:36px}
@@ -3109,7 +3109,7 @@ html.m4rec #capl .cpr{opacity:0!important}
 #mob.mxui .m4drop{position:absolute;top:22px;width:28px;height:12px;border-radius:6px;z-index:5;pointer-events:none}
 html.m4rec #capl .cpr,html.m4rec #capl .cph{display:none!important}
 #mob.mxui .m4isl{z-index:72}#mob.mxui .m4veil{z-index:66}#mob.mxui .m4bot{z-index:58}
-#mob.mxui .m4fcb:not(.m4wx .m4fcb){right:64px;top:calc(56px + env(safe-area-inset-top,0px))}
+#mob.mxui .m4fcb:not(.m4wx .m4fcb){right:64px;top:calc(56px + max(env(safe-area-inset-top,0px),var(--sat,0px)))}
 html.m4app:has(>body.mobile) #capl .cpr,html.m4app:has(>body.mobile) #capl .cph{display:none!important}
 /* "Use the full layout": the phone screen steps aside completely */
 body:not(.mobile) #mob{display:none!important}
@@ -3205,9 +3205,9 @@ body.lite .m4qa{animation:none}
    the river is either visible above it or blurred behind it ===== */
 #mob.mxui .m4sheet{left:10px;right:10px;bottom:calc(82px + env(safe-area-inset-bottom,0px));border-radius:28px;border:1px solid var(--cardB);box-shadow:0 16px 40px rgba(0,0,0,.38);overflow:hidden}
 :root[data-theme=light] #mob.mxui .m4sheet{box-shadow:0 16px 40px rgba(30,50,70,.18)}
-#mob.mxui .m4sheet.m4up{top:calc(54px + env(safe-area-inset-top,0px))}
+#mob.mxui .m4sheet.m4up{top:calc(54px + max(env(safe-area-inset-top,0px),var(--sat,0px)))}
 #mob.mxui .m4in{padding:4px 12px 14px}
-#mob.mxui.m4 .m4scr{inset:auto;left:10px;right:10px;top:calc(54px + env(safe-area-inset-top,0px));bottom:calc(82px + env(safe-area-inset-bottom,0px));padding:14px 12px;border-radius:28px;background:var(--bg);border:1px solid var(--cardB);box-shadow:0 16px 40px rgba(0,0,0,.38);z-index:2}
+#mob.mxui.m4 .m4scr{inset:auto;left:10px;right:10px;top:calc(54px + max(env(safe-area-inset-top,0px),var(--sat,0px)));bottom:calc(82px + env(safe-area-inset-bottom,0px));padding:14px 12px;border-radius:28px;background:var(--bg);border:1px solid var(--cardB);box-shadow:0 16px 40px rgba(0,0,0,.38);z-index:2}
 :root[data-theme=light] #mob.mxui.m4 .m4scr{box-shadow:0 16px 40px rgba(30,50,70,.18)}
 #mob.mxui.m4.q-inner .m4scr{max-width:720px;margin:0 auto}
 #mob.mxui .m4bgs{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(12px) saturate(1.15) brightness(.8);z-index:0;pointer-events:none}
@@ -3235,7 +3235,7 @@ body.lite #mob.mxui .m4crsi.m4cra{animation:none}
 @media (prefers-reduced-motion:reduce){#mob.mxui .m4crsi.m4cra{animation:none}}
 .m5lab>span,.m5xp>span{display:inline-block}.m5lab>span::first-letter,.m5xp>span::first-letter{text-transform:uppercase}
 /* ===== weather as an island (9.11.2026): the sky (or your own animation) is the island's background, the river is blurred behind ===== */
-#mob.mxui .m4wxisl{position:absolute;left:10px;right:10px;top:calc(54px + env(safe-area-inset-top,0px));bottom:calc(82px + env(safe-area-inset-bottom,0px));border-radius:28px;overflow:hidden;border:1px solid var(--cardB);box-shadow:0 16px 40px rgba(0,0,0,.38);z-index:2;isolation:isolate;background:var(--bg)}
+#mob.mxui .m4wxisl{position:absolute;left:10px;right:10px;top:calc(54px + max(env(safe-area-inset-top,0px),var(--sat,0px)));bottom:calc(82px + env(safe-area-inset-bottom,0px));border-radius:28px;overflow:hidden;border:1px solid var(--cardB);box-shadow:0 16px 40px rgba(0,0,0,.38);z-index:2;isolation:isolate;background:var(--bg)}
 :root[data-theme=light] #mob.mxui .m4wxisl{box-shadow:0 16px 40px rgba(30,50,70,.18)}
 #mob.mxui .m4wxisl .m4scr{inset:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important}
 #mob.mxui .m4wxisl .m4wxu{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s ease}
@@ -3447,7 +3447,7 @@ body.lite .rsstripw.rsun canvas{animation:none}
 :root[data-theme=light] .flq0{stroke:#7fb2e0}:root[data-theme=light] .flq1{stroke:#2f7fc4}
 
 
-#mob.mxui.m4 .mxfs.m4fsi{left:10px;top:calc(54px + env(safe-area-inset-top,0px));width:calc(100% - 20px);height:calc(100% - 68px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));border-radius:28px;border:1px solid var(--cardB)}
+#mob.mxui.m4 .mxfs.m4fsi{left:10px;top:calc(54px + max(env(safe-area-inset-top,0px),var(--sat,0px)));width:calc(100% - 20px);height:calc(100% - 68px - max(env(safe-area-inset-top,0px),var(--sat,0px)) - env(safe-area-inset-bottom,0px));border-radius:28px;border:1px solid var(--cardB)}
 #mob.mxui.m4 .mxfsh{transition:background .35s}
 #mob.mxui.m4.q-fsopen .mxfsh{background:rgba(4,10,14,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 :root[data-theme=light] #mob.mxui.m4.q-fsopen .mxfsh{background:rgba(255,255,255,.22)}
@@ -3463,7 +3463,7 @@ body.lite .rsstripw.rsun canvas{animation:none}
 
 #mob.mxui.m4 .mxfs.m4fsi{transition:transform .32s var(--spr),opacity .3s ease;will-change:transform,opacity}
 
-#mob.mxui .m4rivctl{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 78px);height:0;z-index:3;pointer-events:none}
+#mob.mxui .m4rivctl{position:absolute;left:0;right:0;top:calc(max(env(safe-area-inset-top,0px),var(--sat,0px)) + 78px);height:0;z-index:3;pointer-events:none}
 #mob.mxui .m4rivctl>*{pointer-events:auto}
 #mob.mxui .m4rivctl .mxlays.q-fixed{top:10px;left:12px;right:64px;flex-wrap:wrap}
 #mob.mxui .m4rivctl .mxcmp{position:absolute;right:12px;top:10px}
@@ -8236,7 +8236,7 @@ function startSeq(){
  em.removeEventListener('pointerdown',onD,true);removeEventListener('keydown',sk);
  S.startDone=1;em.classList.remove('stpre','stplay');em.querySelectorAll('[style*=visibility]').forEach(e=>e.style.visibility='')})()}
 
-function phBtn(){try{let off=false,small=innerWidth<720;try{off=localStorage.getItem('av_mobx')==='1'}catch(e){}try{small=small||(matchMedia('(pointer:coarse)').matches&&(Math.min(screen.width||9999,screen.height||9999)<720||!!window.AndroidBridge))}catch(e){}
+function phBtn(){try{let off=false,small=innerWidth<(window.MOBW||720);try{off=localStorage.getItem('av_mobx')==='1'}catch(e){}try{small=small||(matchMedia('(pointer:coarse)').matches&&(Math.min(screen.width||9999,screen.height||9999)<720||!!window.AndroidBridge))}catch(e){}
  let b=document.getElementById('phback');const show=off&&small&&M.ok;
  if(!show){if(b)b.remove();return}
  if(!b){b=document.createElement('button');b.id='phback';b.textContent='📱 Phone layout';b.onclick=()=>{try{localStorage.removeItem('av_mobx')}catch(e){}b.remove();S.mob=null;mobCheck();try{fit()}catch(e){}render();toast('Phone layout',2000)};document.body.appendChild(b)}}catch(e){}}
@@ -8253,7 +8253,7 @@ function applySkin(){try{document.documentElement.dataset.skin=S.skin==='tiles'?
 try{S.skin=localStorage.getItem('av_skin')||'classic'}catch(e){S.skin='classic'}applySkin();
 function applyTheme(){if(S.tmode=='auto')S.theme=sunTheme();document.documentElement.dataset.theme=S.theme;try{localStorage.setItem('av_theme',S.theme);localStorage.setItem('av_tmode',S.tmode)}catch(e){}}
 function themeTick(){if(S.tmode!=='auto')return;const t=sunTheme();if(t!==S.theme){applyTheme();render()}}
-function fit(){let ph=innerWidth<720;try{ph=ph||(matchMedia('(pointer:coarse)').matches&&(Math.min(screen.width||9999,screen.height||9999)<720||!!window.AndroidBridge))}catch(e){}try{if(ph&&M.ok&&localStorage.getItem('av_mobx')==='1')ph=false}catch(e){}const SC=ph?1:Math.min(innerWidth/1600,innerHeight/720)*(S.zoom||1);S.SC=SC;const st=$('#st'),W=innerWidth/SC,H=innerHeight/SC;S.W=W;S.H=H;st.style.width=W+'px';st.style.height=H+'px';st.style.setProperty('--sh',H+'px');st.style.transform=`scale(${SC})`;st.style.left='0px';st.style.top='0px';const ar=$('#wiparm');if(ar){ar.style.left=W/2+'px';ar.style.top=(H+6)+'px'}}
+function fit(){let ph=innerWidth<(window.MOBW||720);try{ph=ph||(matchMedia('(pointer:coarse)').matches&&(Math.min(screen.width||9999,screen.height||9999)<720||!!window.AndroidBridge))}catch(e){}try{if(ph&&M.ok&&localStorage.getItem('av_mobx')==='1')ph=false}catch(e){}const SC=ph?1:Math.min(innerWidth/1600,innerHeight/720)*(S.zoom||1);S.SC=SC;const st=$('#st'),W=innerWidth/SC,H=innerHeight/SC;S.W=W;S.H=H;st.style.width=W+'px';st.style.height=H+'px';st.style.setProperty('--sh',H+'px');st.style.transform=`scale(${SC})`;st.style.left='0px';st.style.top='0px';const ar=$('#wiparm');if(ar){ar.style.left=W/2+'px';ar.style.top=(H+6)+'px'}}
 const PW=()=>Math.round(S.W-120-(S.sideW||0)-(S.rfW||0)+(S.rfL||0)),PH=()=>Math.round(S.H-106-(S.rfB||0));
 document.addEventListener('click',e=>{
  const t=e.target;let n;
@@ -10201,7 +10201,7 @@ function wlItems(){ // all gauges for the map and the list: PEGELONLINE (DE) + e
 
 /* ===== Phone layout: under 720 px (or a small touch screen) the dashboard becomes one column with bottom tabs ===== */
 function mobCheck(){if(!M.ok)return false;let off=false,coarse=false;try{off=localStorage.getItem('av_mobx')==='1'}catch(e){}try{coarse=matchMedia('(pointer:coarse)').matches&&(Math.min(screen.width||9999,screen.height||9999)<720||!!window.AndroidBridge)}catch(e){}
- const m=!off&&(innerWidth<720||coarse);if(m!==!!S.mob){S.mob=m;document.body.classList.toggle('mobile',m);try{const host=m?document.body:$('#st');['ov','lock'].forEach(i=>{const e=document.getElementById(i);if(e&&e.parentElement!==host)host.appendChild(e)})}catch(e){}}return S.mob}
+ const m=!off&&(innerWidth<(window.MOBW||720)||coarse);if(m!==!!S.mob){S.mob=m;document.body.classList.toggle('mobile',m);try{const host=m?document.body:$('#st');['ov','lock'].forEach(i=>{const e=document.getElementById(i);if(e&&e.parentElement!==host)host.appendChild(e)})}catch(e){}}return S.mob}
 const MOB_TABS=[['today','⚓','Today'],['sched','▦','Schedule'],['crew','☻','Crew'],['water','〰','Water'],['wx','☀','Weather']];
 function renderMob(){
  let el=$('#mob');if(!el){el=document.createElement('div');el.id='mob';document.body.appendChild(el);
@@ -17820,7 +17820,7 @@ const MX=(()=>{
    const over=t.offsetWidth?t.scrollWidth-av:0;col.classList.toggle('m4ovf',over>1);if(over>1&&mot('m4isl')){t.style.setProperty('--mq',(-over-6)+'px');t.style.setProperty('--mqd',Math.max(6,over/14+5)+'s');t.classList.add('m4mq')}else t.classList.remove('m4mq')})}
  function m4isl(st,o){o=o||{};if(!ISL)return;const sr=EL.getBoundingClientRect(),fr=ISL.getBoundingClientRect(),fl=fr.left-sr.left,fw=fr.width||300,fh=fr.height||36,frad=parseFloat(ISL.style.borderRadius)||18;
   ISL.getAnimations().forEach(a=>a.cancel());IS.st=st;ISL.dataset.st=st;const g=islGeom(st),p=islPlace(g);
-  Object.assign(ISL.style,{width:g.w+'px',height:g.h+'px',left:p.left+'px',borderRadius:g.r+'px',top:`calc(max(4px, env(safe-area-inset-top,0px)/2 - 18px) + ${M4P.camY||0}px)`});islLayout(p.cam,g.w);
+  Object.assign(ISL.style,{width:g.w+'px',height:g.h+'px',left:p.left+'px',borderRadius:g.r+'px',top:`calc(max(4px, max(env(safe-area-inset-top,0px),var(--sat,0px))/2 - 18px) + ${M4P.camY||0}px)`});islLayout(p.cam,g.w);
   ISL2.style.top=ISL.style.top;
   if(VEIL)VEIL.classList.toggle('m4on',st==='x'||st==='ai'||st==='caps'||st==='cap1'||pillOpen||menuOpen);
   if(st==='c'||st==='x')setTimeout(m4marq,o.instant?0:420);
@@ -18579,7 +18579,7 @@ window.MX=MX;
 })();
 /* foldables: the inner screen of a Galaxy Z Fold (and other touch screens up to 960 px on the short side) gets the phone layout with two panes */
 mobCheck=function(){if(!M.ok)return false;let off=false,coarse=false;try{off=localStorage.getItem('av_mobx')==='1'}catch(e){}try{coarse=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width||9999,screen.height||9999)<960&&Math.max(screen.width||9999,screen.height||9999)<1400}catch(e){}
- const m=!off&&(innerWidth<720||coarse);if(m!==!!S.mob){S.mob=m;document.body.classList.toggle('mobile',m);try{const host=m?document.body:$('#st');['ov','lock'].forEach(i=>{const e=document.getElementById(i);if(e&&e.parentElement!==host)host.appendChild(e)})}catch(e){}}return S.mob};
+ const m=!off&&(innerWidth<(window.MOBW||720)||coarse);if(m!==!!S.mob){S.mob=m;document.body.classList.toggle('mobile',m);try{const host=m?document.body:$('#st');['ov','lock'].forEach(i=>{const e=document.getElementById(i);if(e&&e.parentElement!==host)host.appendChild(e)})}catch(e){}}return S.mob};
 /* tour: the phone steps (skipped on the computer, where these screens are not shown) */
 try{const A=TOUR.all(),at=A.findIndex(x=>x.end),G=(t,o)=>()=>{try{MX.go(t,o)}catch(e){}};
  A.splice(at>=0?at:A.length,0,
@@ -23311,7 +23311,7 @@ body.sxon #p-dash .chip.mqon .mqi,body.av-busy #p-dash .chip.mqon .mqi{animation
  background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--tx);font-size:12.5px;font-weight:600;transition:border-color .15s}
 #top .bdx:hover{border-color:var(--blue)}
 #top .bdx .bdxk{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:800}
-#top .bdx.arr .bdxk{color:var(--tealtx,#2fe0c8)}#top .bdx.dep .bdxk{color:var(--blue)}
+#top .bdxf.arr .bdxk{color:var(--tealtx,#2fe0c8)}#top .bdxf.dep .bdxk{color:var(--blue)}
 #top .bdx .bdxp{font-weight:800;font-size:13.5px}
 #top .bdx>span{flex:none}
 /* the parts that fold away when a button next to the pill stretches */
@@ -23319,11 +23319,11 @@ body.sxon #p-dash .chip.mqon .mqi,body.av-busy #p-dash .chip.mqon .mqi{animation
 #top .bdx .bq>span{min-width:0;overflow:hidden;padding-left:0}
 #top .bdx .bq.off{grid-template-columns:0fr;opacity:0}
 #top .bdx .q-k b{margin-left:6px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
-#top .bdx.arr .q-k{color:var(--tealtx,#2fe0c8)}#top .bdx.dep .q-k{color:var(--blue)}
+#top .bdxf.arr .q-k{color:var(--tealtx,#2fe0c8)}#top .bdxf.dep .q-k{color:var(--blue)}
 #top .bdx .q-d,#top .bdx .q-l{color:var(--mut);font-weight:600}#top .bdx .q-t{font-variant-numeric:tabular-nums;font-weight:800}
 #top .bdx .q-n{color:var(--mut);font-weight:500}
 #top .bdx .bq:not(.q-k):not(.q-t)>span::before{content:"";display:inline-block;width:10px}#top .bdx .q-t>span::before{content:"";display:inline-block;width:5px}
-#top .bdx .bdxp{margin-left:10px}#top .bdx.clk .bdxk,#top .bdx.clk .bdxp,#top .bdx.clk .bq{display:none}#top .bdx.clk{padding-left:5px}
+#top .bdx .bdxp{margin-left:10px}#top .bdx.clk .bdxv{display:none}#top .bdx.clk{padding-left:5px}
 #top .bdx .bdxclk{display:flex;align-items:center;gap:1px;margin-left:12px;height:calc(var(--ctl-h,40px) - 10px);padding:0 9px;border-radius:var(--ctl-r,999px);background:var(--glass2);border:1px solid var(--line)}
 #top .bdx .bdxd{display:inline-block;width:9px;height:18px;overflow:hidden;position:relative}
 #top .bdx .bdxc{display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.22,1,.36,1)}
@@ -23331,6 +23331,12 @@ body.sxon #p-dash .chip.mqon .mqi,body.av-busy #p-dash .chip.mqon .mqi{animation
 #top .bdx .bdxs{font-weight:800;color:var(--mut);width:5px;text-align:center;font-size:13px}
 #top .bdx.clk .bdxclk{margin-left:0}
 #top .bdx .bdxz{font-size:9px;font-weight:700;color:var(--mut);margin-left:4px;letter-spacing:.03em}
+/* the two faces lie on each other in one window and roll */
+#top .bdx .bdxv{display:grid;overflow:hidden;height:100%;min-width:0}
+#top .bdxf{grid-area:1/1;display:flex;align-items:center;justify-content:center;height:100%;transform:translateY(100%);opacity:0;pointer-events:none;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .35s}
+#top .bdxf>span{flex:none}#top .bdxf>.bq{flex:0 1 auto}
+#top .bdxf.on{transform:none;opacity:1;pointer-events:auto}#top .bdxf.up{transform:translateY(-100%)}
+@media (prefers-reduced-motion:reduce){#top .bdxf{transition:none}}
 body.lite #top .bdx .bdxc,body.lite #top .bdx .bq{transition:none}
 @media (prefers-reduced-motion:reduce){#top .bdx .bdxc,#top .bdx .bq{transition:none}}
 /* the arrival chip is now in the top bar */
@@ -23338,7 +23344,8 @@ body.lite #top .bdx .bdxc,body.lite #top .bdx .bq{transition:none}
 </style>
 <script id=boardjs>
 /* ===== BOARD (10.12.2026) — a small departure board in the middle of the top bar, on every page:
-   the next Arrival / Departure of the ship (port, day, time, "in 3 h 20 min") and the ship's clock with drum digits.
+   the next Arrival / Departure of the ship (port, day, time, "in 3 h 20 min"); v4 27.12.2026: every few seconds it rolls over to the
+   arrival in the next port and back (it stands still while pointed at); and the ship's clock with drum digits.
    Ship time: the time zone of the stretch the ship is on (below Danube km 845 — Bulgaria / Romania — EET, above it CET),
    the times in the schedule are local port times. Click → the day in the calendar. The "Arrival …" chip leaves the Crew panel. ===== */
 (function(){
@@ -23347,7 +23354,7 @@ body.lite #top .bdx .bdxc,body.lite #top .bdx .bq{transition:none}
  const TX={Arrival:['Arrival','Пристигане','Sosire','Érkezés','Príchod','Aankomst','Ankunft','Arrivée'],Departure:['Departure','Заминаване','Plecare','Indulás','Odchod','Vertrek','Abfahrt','Départ'],
   in:['in','след','peste','','o','over','in','dans'],h:['h','ч','h','ó','h','u','Std','h'],m:['min','мин','min','p','min','min','Min','min'],now:['now','сега','acum','most','teraz','nu','jetzt','maintenant'],
   st:['ship time','време на кораба','ora navei','hajóidő','čas lode','scheepstijd','Schiffszeit','heure du bord'],then:['then','после','apoi','utána','potom','daarna','danach','puis']};
- const w=k=>{const r=TX[k];return r?(r[I8[lg()]]||r[0]):k};
+ const w=k=>{const r=TX[k];return r?(r[I8[lg()]]??r[0]):k};
  const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
  const tzOf=rkm=>rkm!=null&&+rkm>0&&+rkm<845?'Europe/Bucharest':'Europe/Vienna';
  function offMin(tz,ms){try{const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour12:false,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date(ms)),g=t=>+p.find(x=>x.type===t).value;
@@ -23367,36 +23374,49 @@ body.lite #top .bdx .bdxc,body.lite #top .bdx .bq{transition:none}
  let zC=null;function shipTz(){if(!zC||Date.now()-zC.t>15e3||zC.s!==M.sched)zC={t:Date.now(),s:M.sched,z:shipTz0()};return zC.z}
  function shipTz0(){try{const p=window.PASS&&PASS.at();if(p)return tzOf(p.k);let l=null;const t0=todayIdx(),now=Date.now();for(let i=Math.max(0,t0-3);i<=t0;i++)(M.days[i].ev||[]).forEach(e=>{if(!e.port||/passing/i.test(e.type+' '+e.port))return;const k=e.rkm!=null?e.rkm:portRkm(e.port),z=tzOf(k);if(!e.t||abs(e.d||M.days[i].d,e.t,z)<=now)l=z});if(l)return l;return tzOf(portRkm(M.days[t0].port))}catch(e){const N=next();return N?N[0].tz:'Europe/Vienna'}}
  const zn=z=>{const s=offMin(z,Date.now())>offMin(z,Date.UTC(new Date().getFullYear(),0,10));return (z==='Europe/Bucharest'?'EE':'CE')+(s?'ST':'T')};
- let el=null,lastSig='';
+ let el=null,lastSig='',face=0,over=false;
+ /* the two faces of the pill: what comes next, and the first arrival after it */
+ function faces(){const N=next();if(!N)return [];const a=N[0],t0=todayIdx();try{for(let i=a.i;i<Math.min(M.days.length,t0+21);i++)for(const e of M.days[i].ev||[]){if(!/^Arrival$/i.test(e.type||'')||!e.port||!e.t||e===a.e)continue;
+   const tz=tzOf(e.rkm!=null?e.rkm:portRkm(e.port)),at=abs(e.d||M.days[i].d,e.t,tz);if(at>a.at)return [a,{e,i,tz,at}]}}catch(x){}return [a]}
  /* a part that can fold away: its column goes from its own width to nothing */
  const q=(k,h)=>`<span class="bq q-${k}" data-nolang><span>${h}</span></span>`;
- function html(){const N=next();if(!N)return '';const a=N[0],e=a.e,arr=/arr/i.test(e.type),stz=shipTz(),b=N[1];
-  return `<div class="bdx ${arr?'arr':'dep'}" data-tbday="${a.i}" title="${E(e.port)} · ${E(e.type)} ${E(e.t)}${e.note?' · '+E(e.note):''}">
+ function faceH(a,n){const e=a.e,arr=/arr/i.test(e.type);
+  return `<span class="bdxf ${arr?'arr':'dep'}${n===face?' on':n<face?' up':''}" data-tbday="${a.i}" title="${E(e.port)} · ${E(w(arr?'Arrival':'Departure'))} ${E(e.t)}${e.note?' · '+E(e.note):''}"${n===face?'':' aria-hidden=true'}>
    <span class=bdxk>${arr?'⚓':'⛴'}</span>${q('k',`<b>${E(w(arr?'Arrival':'Departure'))}</b>`)}<span class=bdxp data-nolang>${E(e.port)}</span>
-   ${q('d',E(dayL(e.d||M.days[a.i].d)))}${q('t',E(e.t))}${q('l',E(left(a.at-Date.now())))}
-   ${b?q('n',`${E(w('then'))} ${E(w(/arr/i.test(b.e.type)?'Arrival':'Departure').toLowerCase())} ${E(b.e.t)}${b.e.port!==e.port?' '+E(b.e.port):''}`):''}
+   ${q('d',E(dayL(e.d||M.days[a.i].d)))}${q('t',E(e.t))}${q('l',E(left(a.at-Date.now())))}</span>`}
+ function html(F){const stz=shipTz();return `<div class=bdx><span class=bdxv>${F.map(faceH).join('')}</span>
    <span class=bdxclk title="${E(w('st'))} · ${zn(stz)}" data-tz="${stz}">${drum(hhmm(stz))}<small class=bdxz>${zn(stz)}</small></span></div>`}
+ /* what decides whether the pill is drawn anew; the clock and "in …" are changed in place */
+ const sigOf=F=>[lg(),shipTz(),...F.map(x=>[x.e.port,x.e.type,x.e.d||M.days[x.i].d,x.e.t,x.e.note,x.i].join('|'))].join('§');
  function mount(){const top=document.getElementById('top');if(!top)return;if(!M||!M.ok){if(el)el.remove();el=null;return}
-  if(!el||!el.isConnected){lastSig='';el=document.createElement('div');el.className='bdxw';top.appendChild(el);el.addEventListener('click',ev=>{const d=ev.target.closest('[data-tbday]');if(!d)return;try{{const k=+d.dataset.tbday;if(!M.days[k])return;S.li=k}S.mm=0;S.my=0;goView('cal')}catch(x){}})}
-  const h=html();if(h!==lastSig){lastSig=h;el.innerHTML=h}fit();setTimeout(fit,250);setTimeout(fit,1200)}
- /* the clock alone moves every 20 s: only the digit columns change (CSS transition) */
- function tick(){if(!el||!el.isConnected){mount();return}const c=el.querySelector('.bdxclk');if(!c||c.dataset.tz!==shipTz())return mount();const v=hhmm(c.dataset.tz),cols=c.querySelectorAll('.bdxc');let k=0;
-  [...v].forEach(ch=>{if(/\d/.test(ch)){const col=cols[k++];if(col)col.style.transform=`translateY(-${+ch}0%)`}});
-  const l=el.querySelector('.q-l>span'),N=next();if(l&&N){const t=left(N[0].at-Date.now());if(l.textContent!==t)l.textContent=t}if(N&&+el.querySelector('.bdx').dataset.bdxday!==N[0].i)mount()}
+  if(!el||!el.isConnected){lastSig='';over=false;el=document.createElement('div');el.className='bdxw';top.appendChild(el);
+   el.addEventListener('pointerover',()=>{over=true});el.addEventListener('pointerleave',()=>{over=false});
+   el.addEventListener('click',()=>{const d=el.querySelector('.bdxf.on');if(!d)return;try{{const k=+d.dataset.tbday;if(!M.days[k])return;S.li=k}S.mm=0;S.my=0;goView('cal')}catch(x){}})}
+  const F=faces();if(!F.length){el.innerHTML='';lastSig='';return}
+  const g=sigOf(F);if(g!==lastSig){lastSig=g;face=0;el.innerHTML=html(F)}else live(F);fit();setTimeout(fit,250);setTimeout(fit,1200)}
+ function live(F){const c=el.querySelector('.bdxclk');if(!c)return;const cols=c.querySelectorAll('.bdxc');let k=0,ch2=false;
+  [...hhmm(c.dataset.tz)].forEach(ch=>{if(/\d/.test(ch)){const col=cols[k++];if(col)col.style.transform=`translateY(-${+ch}0%)`}});
+  el.querySelectorAll('.q-l>span').forEach((l,i)=>{const t=F[i]&&left(F[i].at-Date.now());if(t&&l.textContent!==t){if(l.textContent.length!==t.length)ch2=true;l.textContent=t}});if(ch2)refit()}
+ function tick(){if(!el||!el.isConnected)return mount();const F=faces();if(!F.length||sigOf(F)!==lastSig)mount();else live(F)}
+ /* the roll: the old line goes up, the new one comes from below; only transforms move */
+ function roll(){if(document.hidden||over||!el||!el.isConnected)return;const f=[...el.querySelectorAll('.bdxf')];if(f.length<2)return;
+  const a=f[face],b=f[face=(face+1)%f.length];b.style.transition='none';b.classList.remove('up');void b.offsetWidth;b.style.transition='';
+  a.classList.remove('on');a.classList.add('up');a.setAttribute('aria-hidden','true');b.classList.add('on');b.removeAttribute('aria-hidden')}
+ setInterval(()=>{try{roll()}catch(e){}},6000);
  /* keep it out of the way of the buttons (27.12.2026: also while they stretch). The buttons are watched, so this runs in the same
     frame they grow in: the pill never gets wider than the free space, and its parts fold away one after another when space is short */
- const DROP=['n','l','k','d','t'];let lv=0;
+ const DROP=['l','k','d','t'];let lv=0;
  function fit(){const top=document.getElementById('top'),b=el&&el.querySelector('.bdx');if(!top||!b)return;b.classList.remove('clk');
   const T=top.getBoundingClientRect(),SC=T.width/Math.max(1,top.offsetWidth),mid=T.left+T.width/2;let L=T.left,R=T.right;
   const see=q=>{if(q.width<5||q.height<5)return;if((q.left+q.right)/2<mid)L=Math.max(L,q.right);else R=Math.min(R,q.left)};
   [...top.children].forEach(c=>{if(c===el)return;if(c.offsetHeight>5&&c.offsetWidth>5)see(c.getBoundingClientRect());c.querySelectorAll('.btn,.vp').forEach(x=>{if(!x.closest('.shdd,.lgdd'))see(x.getBoundingClientRect())})});
   const avail=(R-L)/SC-20;el.style.left=(((L+R)/2-T.left)/SC)+'px';
-  /* the width each part asks for, whether it is folded or not (12 = its gap) */
-  const W={};let full=0;b.querySelectorAll('.bq').forEach(x=>{const k=x.className.match(/q-(\w)/)[1],v=x.firstElementChild.scrollWidth;W[k]=v;full+=v});
-  const base=[...b.children].filter(x=>!x.classList.contains('bq')).reduce((a,x)=>a+x.offsetWidth+parseFloat(getComputedStyle(x).marginLeft||0),0)+21;
-  let need=base+full,n=0;const back=lv; /* folds at once, opens again only with a little room to spare */
-  while(n<DROP.length&&need+(n<back?8:0)>avail){need-=W[DROP[n]]||0;n++}
-  if(n!==lv||b.dataset.lv!==String(n)){lv=n;b.dataset.lv=n;DROP.forEach((k,i)=>{const x=b.querySelector('.q-'+k);if(x)x.classList.toggle('off',i<n)})}
+  /* the width each part asks for, whether it is folded or not; the wider face counts, so the pill keeps its width while it rolls */
+  const mw=x=>x.offsetWidth+parseFloat(getComputedStyle(x).marginLeft||0),base=mw(b.querySelector('.bdxclk'))+21,FW=[...b.querySelectorAll('.bdxf')].map(f=>{const W={};let fix=0;[...f.children].forEach(x=>{if(x.classList.contains('bq'))W[x.className.match(/q-(\w)/)[1]]=x.firstElementChild.scrollWidth;else fix+=mw(x)});return {W,fix}});
+  const needAt=n=>base+Math.max(...FW.map(f=>f.fix+DROP.slice(n).reduce((z,k)=>z+(f.W[k]||0),0)));
+  let n=0,need=needAt(0);const back=lv; /* folds at once, opens again only with a little room to spare */
+  while(n<DROP.length&&need+(n<back?8:0)>avail)need=needAt(++n);
+  if(n!==lv||b.dataset.lv!==String(n)){lv=n;b.dataset.lv=n;DROP.forEach((k,i)=>{b.querySelectorAll('.q-'+k).forEach(x=>x.classList.toggle('off',i<n))})}
   const none=need>avail+1;b.classList.toggle('clk',none);b.style.maxWidth=Math.max(0,avail).toFixed(1)+'px';el.style.visibility=none&&avail<86?'hidden':''}
  try{const _rt=renderTop;renderTop=function(){const r=_rt.apply(this,arguments);try{mount()}catch(e){console.warn('board',e)}return r}}catch(e){}
  let fq=0;const refit=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;try{fit()}catch(e){}})};
@@ -23407,14 +23427,14 @@ body.lite #top .bdx .bdxc,body.lite #top .bdx .bq{transition:none}
  watch();
  setInterval(tick,20000);/* PERF 10.12: no timed re-measure (stutter on Water levels) → only on change */try{document.fonts&&document.fonts.ready.then(refit)}catch(e){}addEventListener('resize',()=>{try{fit()}catch(e){}});setTimeout(mount,600);
  window.BOARD={mount,next,shipTz,hhmm,tzOf,offMin,abs,fit:()=>fit()};
- try{const T={en:['Next port on every page','In the middle of the top bar: the next arrival or departure of the ship — port, day, time and how long until then — and the ship\'s clock with turning drum digits (ship time: EET below Danube km 845, CET above). Click it for that day in the calendar. The Crew panel keeps its space for the crew.'],
-   ro:['Următorul port pe fiecare pagină','În mijlocul barei de sus: următoarea sosire sau plecare a navei — port, zi, oră și cât mai e — și ceasul navei cu cifre pe tambur. Clic: acea zi în calendar.'],
-   hu:['A következő kikötő minden oldalon','A felső sáv közepén: a hajó következő érkezése vagy indulása — kikötő, nap, idő, mennyi van hátra — és a hajó órája forgó számjegyekkel. Kattintás: az a nap a naptárban.'],
-   sk:['Ďalší prístav na každej stránke','V strede hornej lišty: ďalší príchod alebo odchod lode — prístav, deň, čas a koľko zostáva — a hodiny lode s otočnými číslicami. Klik: ten deň v kalendári.'],
-   nl:['Volgende haven op elke pagina','Midden in de bovenbalk: de volgende aankomst of vertrek van het schip — haven, dag, tijd en hoe lang nog — en de scheepsklok met draaiende cijfers. Klik: die dag in de kalender.'],
-   de:['Nächster Hafen auf jeder Seite','In der Mitte der oberen Leiste: die nächste Ankunft oder Abfahrt des Schiffs — Hafen, Tag, Uhrzeit und wie lange noch — und die Schiffsuhr mit Walzenziffern. Klick: dieser Tag im Kalender.'],
-   fr:['Prochain port sur chaque page','Au milieu de la barre du haut : la prochaine arrivée ou départ du bateau — port, jour, heure et le temps restant — et l’horloge du bord à chiffres tournants. Clic : ce jour dans le calendrier.'],
-   bg:['Следващото пристанище на всяка страница','В средата на горната лента: следващото пристигане или заминаване на кораба — пристанище, ден, час и колко остава — и часовникът на кораба с превъртащи се цифри (време на кораба: източноевропейско под км 845 на Дунав, централноевропейско над него). Клик — този ден в календара. Панелът за екипажа остава за екипажа.']};
+ try{const T={en:['Next port on every page','In the middle of the top bar: the next arrival or departure of the ship — port, day, time and how long until then — and the ship\'s clock with turning drum digits (ship time: EET below Danube km 845, CET above). Every few seconds it rolls over to the arrival in the next port and back; point at it and it waits. Click it for that day in the calendar. The Crew panel keeps its space for the crew.'],
+   ro:['Următorul port pe fiecare pagină','În mijlocul barei de sus: următoarea sosire sau plecare a navei — port, zi, oră și cât mai e — și ceasul navei cu cifre pe tambur. La câteva secunde se rotește spre sosirea în portul următor și înapoi. Clic: acea zi în calendar.'],
+   hu:['A következő kikötő minden oldalon','A felső sáv közepén: a hajó következő érkezése vagy indulása — kikötő, nap, idő, mennyi van hátra — és a hajó órája forgó számjegyekkel. Néhány másodpercenként átgördül a következő kikötőbe érkezésre, majd vissza. Kattintás: az a nap a naptárban.'],
+   sk:['Ďalší prístav na každej stránke','V strede hornej lišty: ďalší príchod alebo odchod lode — prístav, deň, čas a koľko zostáva — a hodiny lode s otočnými číslicami. Každých pár sekúnd sa pretočí na príchod do ďalšieho prístavu a späť. Klik: ten deň v kalendári.'],
+   nl:['Volgende haven op elke pagina','Midden in de bovenbalk: de volgende aankomst of vertrek van het schip — haven, dag, tijd en hoe lang nog — en de scheepsklok met draaiende cijfers. Om de paar seconden rolt het door naar de aankomst in de volgende haven en terug. Klik: die dag in de kalender.'],
+   de:['Nächster Hafen auf jeder Seite','In der Mitte der oberen Leiste: die nächste Ankunft oder Abfahrt des Schiffs — Hafen, Tag, Uhrzeit und wie lange noch — und die Schiffsuhr mit Walzenziffern. Alle paar Sekunden rollt es zur Ankunft im nächsten Hafen weiter und zurück. Klick: dieser Tag im Kalender.'],
+   fr:['Prochain port sur chaque page','Au milieu de la barre du haut : la prochaine arrivée ou départ du bateau — port, jour, heure et le temps restant — et l’horloge du bord à chiffres tournants. Toutes les quelques secondes, il défile vers l’arrivée au port suivant, puis revient. Clic : ce jour dans le calendrier.'],
+   bg:['Следващото пристанище на всяка страница','В средата на горната лента: следващото пристигане или заминаване на кораба — пристанище, ден, час и колко остава — и часовникът на кораба с превъртащи се цифри (време на кораба: източноевропейско под км 845 на Дунав, централноевропейско над него). На няколко секунди се превърта към пристигането в следващото пристанище и обратно; посочиш ли го, изчаква. Клик — този ден в календара. Панелът за екипажа остава за екипажа.']};
   const t=k=>(T[lg()]||T.en)[k];const x={v:'dash',s:'#top .bdx',pre:()=>{}};Object.defineProperty(x,'t',{get:()=>t(0),enumerable:true});Object.defineProperty(x,'d',{get:()=>t(1),enumerable:true});const A=TOUR.all(),at=A.findIndex(z=>z.end);A.splice(at>=0?at:A.length,0,x)}catch(e){}
 })();
 </script>
@@ -24415,35 +24435,6 @@ if(r.width*r.height>innerWidth*innerHeight*.02)g.style.background='none';if(!cal
  window.HID={start,stop,places,steps:ST,isOn:()=>!!L,_st:()=>({paused,cur:cur&&cur.k})};
 })();
 </script>
-<style id=macwincss>
-/* MACWIN (26.12.2026): readable sign-in card; the Mac window: logo below the traffic lights, the empty top bar moves the window */
-/* without the live blur the sign-in card must be solid */
-body:not(.glass-live) .lkc{background:linear-gradient(150deg,#1d304d,#101d33);border-color:rgba(255,255,255,.2)}
-:root[data-theme=light] body:not(.glass-live) .lkc{background:linear-gradient(150deg,#fff,#eef3f9);border-color:rgba(14,40,80,.14)}
-body:not(.glass-live) #lock{background:rgba(3,8,16,.66)}
-:root[data-theme=light] body:not(.glass-live) #lock{background:rgba(196,210,228,.72)}
-body.macwin.rf-on #rflogo{top:var(--mwt,30px)!important;left:0!important;width:76px;justify-content:center}
-body.macwin.rf-on #rflogo i{width:var(--mws,32px);height:var(--mws,32px);border-radius:calc(var(--mws,32px)*.3)}
-body.macwin.rf-on #rflogo i svg{width:62%;height:62%}
-body.macwin.mw-nologo #rflogo{display:none!important}
-#mwdrag{display:none;position:fixed;left:0;right:0;top:0;height:9px;z-index:99990}
-body.macapp #mwdrag{display:block}
-body.macapp:not(:has(#ov.show,#lock.show)) :is(#mwdrag,#top){-webkit-app-region:drag;app-region:drag}
-body.macapp:has(#lock.show) #mwdrag{-webkit-app-region:drag;app-region:drag}
-body.macapp #top :not(.sp1,.tact){-webkit-app-region:no-drag;app-region:no-drag}
-</style>
-<script id=macwinjs>
-/* ===== MACWIN (26.12.2026) — only inside the Mac app (Electron): keeps the logo clear of the red, yellow and green buttons ===== */
-(()=>{
- if(!/Electron\//.test(navigator.userAgent)||!/Mac/.test(navigator.platform||navigator.userAgent))return;
- const B=document.body,d=document.createElement('div');d.id='mwdrag';B.prepend(d);B.classList.add('macapp');
- function place(){const full=innerHeight>=screen.height-1&&innerWidth>=screen.width-1;B.classList.toggle('macwin',!full);if(full){B.classList.remove('mw-nologo');return}
-  /* the buttons end 26 points below the top of the window; the first icon of the side bar starts at 66 of the page's own units */
-  const z=innerWidth/(outerWidth||innerWidth),top=26*z/(S.SC||1)+4,size=Math.min(34,63-top);B.classList.toggle('mw-nologo',size<18);B.style.setProperty('--mwt',top.toFixed(1)+'px');B.style.setProperty('--mws',size.toFixed(1)+'px')}
- try{const f0=fit;fit=function(){const r=f0.apply(this,arguments);try{place()}catch(e){}return r}}catch(e){}
- addEventListener('resize',()=>setTimeout(place,60));place();
-})();
-</script>
 <style id=shipgocss>
 /* SHIPGO — the river rises over the page while another ship is opened (26.12.2026). Only transform/opacity move, so it stays smooth while the plan is read. */
 #shipgo{--a:#17375f;--b:#0b1d38;--w1:#1d4a78;--w2:#163a63;--w3:#0f2b4d;--hull:#e9f0f8;--hl:#0d2140;--win:#ffd98a;--tx1:#fff;--tx2:#9fc0e2;--orb:rgba(214,230,255,.95);--halo:rgba(150,190,255,.28);
@@ -24725,6 +24716,123 @@ body #rxp .rxr .mqc>.rxmi.go{animation:rxMq var(--mqt,7s) var(--mqo,0ms) ease-in
  window.RXMQ={scan};
 })();
 </script>
+<style id=macwincss>
+/* MACWIN (26.12.2026): readable sign-in card; the Mac window: logo below the traffic lights, the empty top bar moves the window */
+/* without the live blur the sign-in card must be solid */
+body:not(.glass-live) .lkc{background:linear-gradient(150deg,#1d304d,#101d33);border-color:rgba(255,255,255,.2)}
+:root[data-theme=light] body:not(.glass-live) .lkc{background:linear-gradient(150deg,#fff,#eef3f9);border-color:rgba(14,40,80,.14)}
+body:not(.glass-live) #lock{background:rgba(3,8,16,.66)}
+:root[data-theme=light] body:not(.glass-live) #lock{background:rgba(196,210,228,.72)}
+body.macwin.rf-on #rflogo{top:var(--mwt,30px)!important;left:0!important;width:76px;justify-content:center}
+body.macwin.rf-on #rflogo i{width:var(--mws,32px);height:var(--mws,32px);border-radius:calc(var(--mws,32px)*.3)}
+body.macwin.rf-on #rflogo i svg{width:62%;height:62%}
+body.macwin.mw-nologo #rflogo{display:none!important}
+#mwdrag{display:none;position:fixed;left:0;right:0;top:0;height:9px;z-index:99990}
+body.macapp #mwdrag{display:block}
+body.macapp:not(:has(#ov.show,#lock.show)) :is(#mwdrag,#top){-webkit-app-region:drag;app-region:drag}
+body.macapp:has(#lock.show) #mwdrag{-webkit-app-region:drag;app-region:drag}
+body.macapp #top :not(.sp1,.tact){-webkit-app-region:no-drag;app-region:no-drag}
+</style>
+<script id=macwinjs>
+/* ===== MACWIN (26.12.2026) — only inside the Mac app (Electron): keeps the logo clear of the red, yellow and green buttons ===== */
+(()=>{
+ if(!/Electron\//.test(navigator.userAgent)||!/Mac/.test(navigator.platform||navigator.userAgent))return;
+ const B=document.body,d=document.createElement('div');d.id='mwdrag';B.prepend(d);B.classList.add('macapp');
+ function place(){const full=window.MWFULL!=null?window.MWFULL:innerHeight>=screen.height-1&&innerWidth>=screen.width-1;B.classList.toggle('macwin',!full);if(full){B.classList.remove('mw-nologo');return}
+  /* the buttons end 26 points below the top of the window; the first icon of the side bar starts at 66 of the page's own units */
+  const z=innerWidth/(outerWidth||innerWidth),top=26*z/(S.SC||1)+4,size=Math.min(34,63-top);B.classList.toggle('mw-nologo',size<18);B.style.setProperty('--mwt',top.toFixed(1)+'px');B.style.setProperty('--mws',size.toFixed(1)+'px')}
+ try{const f0=fit;fit=function(){const r=f0.apply(this,arguments);try{place()}catch(e){}return r}}catch(e){}
+ addEventListener('resize',()=>setTimeout(place,60));place();
+})();
+</script>
+<style id=winbtncss>
+/* WINBTN (27.12.2026): own window buttons in the Mac app (a glass drop that opens into a pill) and a soft change to the phone view in a narrow window */
+#wbtn{--off:#8494ad;--sp:cubic-bezier(.3,1.35,.45,1);--d:34px;--cx:36px;--cy:31px;--ol:4px;position:fixed;left:calc(var(--cx) - var(--d)/2);top:calc(var(--cy) - var(--d)/2);width:var(--d);height:var(--d);z-index:2147483000;display:none;-webkit-app-region:no-drag;app-region:no-drag;transition:left .42s var(--sp),width .42s var(--sp)}
+body.macwin.ownbtn #wbtn{display:block}body.macwin.ownbtn #rflogo{display:none!important}
+#wbtn .wbgl{position:absolute;inset:0;border-radius:calc(var(--d)/2);background:linear-gradient(150deg,#3b8cff,#2dd4bf);box-shadow:0 2px 8px rgba(5,15,35,.28),inset 0 1px 1.5px rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.18);overflow:hidden}
+#wbtn .wbgl:before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .3s;background:linear-gradient(180deg,#3a4f74,#22365a 48%,#334868);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+:root[data-theme=light] #wbtn .wbgl:before{background:linear-gradient(180deg,#fbfcfe,#d3d8df 48%,#f7f9fb);box-shadow:inset 0 0 0 1px #fff}
+#wbtn .wbwv{position:absolute;left:50%;top:50%;width:calc(var(--d)*.56);height:calc(var(--d)*.56);inset:auto;margin:0;transform:translate(-50%,-66%);opacity:1;scale:1;stroke:#fff;stroke-width:2.5;filter:none;transition:opacity .2s,scale .3s;left:50%;top:50%;pointer-events:none}
+#wbtn .wbglow{position:absolute;left:8%;right:8%;top:62%;height:20px;filter:blur(8px);opacity:0;background:linear-gradient(90deg,#ff3b3b,#ffc21a 50%,#22d45a);transition:opacity .35s;border-radius:50%;pointer-events:none}
+#wbtn button{all:unset;position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;cursor:default;pointer-events:none;transform:translate(calc(var(--i)*var(--d)*.2),calc(var(--d)*.25));transition:transform .42s var(--sp)}
+#wbtn i{position:absolute;inset:0;border-radius:50%;background:var(--c);transform:scale(calc(var(--k1,.23)));transition:transform .42s var(--sp),background .25s,filter .15s;box-shadow:inset 0 0 0 .9px rgba(255,255,255,.26),inset 0 -2px 4px rgba(0,0,0,.1)}
+#wbtn button svg{position:absolute;left:22%;top:22%;width:56%;height:56%;fill:none;stroke:var(--k);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;scale:.4;transition:opacity .2s,scale .42s var(--sp);filter:drop-shadow(0 .8px 0 rgba(255,255,255,.35))}
+#wbtn .wbwv{fill:none;stroke-linecap:round}
+#wbtn.on{left:var(--ol);width:84px}#wbtn.on .wbgl:before{opacity:1}#wbtn.on .wbglow{opacity:.5}#wbtn.on .wbwv{opacity:0;scale:.5}
+#wbtn.on button{pointer-events:auto;transform:translate(calc(var(--i)*25px),0)}#wbtn.on i{transform:none}#wbtn.on button svg{opacity:1;scale:1}
+#wbtn.on button:hover i{filter:brightness(1.1) saturate(1.1)}#wbtn.on button:active i{transform:scale(.88)}#wbtn button:focus-visible i{box-shadow:0 0 0 2px #3b8cff}
+#wbtn.blur:not(.on) .wbgl{filter:saturate(.45) brightness(.9)}#wbtn.blur:not(.on) i{background:#dfe7f2}
+/* the ship pill leaves room for the open pill */
+body.macwin.ownbtn #top{padding-left:var(--wbpad,0px)!important}
+/* phone view: everything starts under the buttons, the empty strip moves the window */
+body.macwin.mobile{--sat:34px}
+body.macwin.mobile #mwdrag{height:34px}
+body.macwin.mobile #mob.mxui .m4isl{top:38px!important}
+body.macapp.mobile #mob.mxui.q-inner .q-two{padding-top:42px}
+body.macapp.mobile:not(.macwin) #mob.mxui.q-inner .q-two>.q-col{margin-top:20px}
+body.macwin.mobile #mob.mxui.q-inner .q-two>.q-col{margin-top:40px}
+#wbcov{position:fixed;inset:0;z-index:2147482000;display:grid;place-items:center;opacity:0;pointer-events:none;background:linear-gradient(160deg,#17375f,#0b1d38)}
+:root[data-theme=light] #wbcov{background:linear-gradient(160deg,#e9f1fa,#cfdded)}
+#wbcov i{width:64px;height:64px;border-radius:19px;background:linear-gradient(150deg,#3b8cff,#2dd4bf);display:grid;place-items:center}#wbcov svg{width:38px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){#wbtn *{transition-duration:.01s!important}}
+/* sign-in screen: its language button is high up, so only the thin edge moves the window there */
+body.macwin.mobile:has(#lock.show) #mwdrag{height:9px}
+</style>
+<script id=winbtnjs>
+/* ===== WINBTN (27.12.2026) — only inside the Mac app. window.MOBW = the width under which the phone view is shown (720 elsewhere) ===== */
+(()=>{
+ const B=document.body;if(!B.classList.contains('macapp'))return;
+ const NB=860,NW=880; /* a small gap, so the view does not jump back and forth at the border */
+ window.MOBW=innerWidth<NB?NW:NB;
+ const LN=['en','bg','ro','hu','sk','nl','de','fr'],W={
+  close:['Close','Затвори','Închide','Bezárás','Zavrieť','Sluiten','Schließen','Fermer'],
+  min:['Minimise','Прибери в Dock','Minimizează','Kis méret','Minimalizovať','Minimaliseren','Minimieren','Réduire'],
+  full:['Full screen','Цял екран','Ecran complet','Teljes képernyő','Celá obrazovka','Volledig scherm','Vollbild','Plein écran'],
+  tt:['Window buttons and phone view','Бутоните на прозореца и мобилният изглед','Butoanele ferestrei și vizualizarea de telefon','Ablakgombok és telefonos nézet','Tlačidlá okna a mobilné zobrazenie','Vensterknoppen en telefoonweergave','Fensterknöpfe und Handyansicht','Boutons de fenêtre et vue téléphone'],
+  td:['Point at the logo in the corner and it opens into three buttons: close, minimise and full screen. Make the window narrow and the dashboard becomes the phone view; make it wide again and it returns.','Посочи логото в ъгъла и то се разтяга в три бутона: затваряне, прибиране и цял екран. Свий прозореца и таблото става мобилен изглед; разшири го и таблото се връща.','Indică sigla din colț și se deschide în trei butoane: închidere, minimizare și ecran complet. Îngustează fereastra și panoul devine vizualizare de telefon; lărgește-o și revine.','Mutass a sarokban lévő logóra, és három gombbá nyílik: bezárás, kis méret és teljes képernyő. Keskeny ablakban telefonos nézet jelenik meg, szélesben visszatér a műszerfal.','Ukáž na logo v rohu a roztiahne sa na tri tlačidlá: zavrieť, minimalizovať a celá obrazovka. V úzkom okne sa zobrazí mobilné zobrazenie, v širokom sa panel vráti.','Wijs het logo in de hoek aan en het opent in drie knoppen: sluiten, minimaliseren en volledig scherm. Maak het venster smal voor de telefoonweergave; maak het breed en het dashboard komt terug.','Zeige auf das Logo in der Ecke und es öffnet sich zu drei Knöpfen: Schließen, Minimieren und Vollbild. Im schmalen Fenster erscheint die Handyansicht, im breiten kehrt das Dashboard zurück.','Pointez le logo dans le coin : il s’ouvre en trois boutons, fermer, réduire et plein écran. Fenêtre étroite : vue téléphone ; élargissez-la et le tableau de bord revient.']};
+ const w=k=>{let i=0;try{i=Math.max(0,LN.indexOf(LG.cur()))}catch(e){}return W[k][i]};
+ /* ---- soft change between the full page and the phone view ---- */
+ let cov=null,busy=0;const calm=()=>B.classList.contains('noan-pages')||matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const off=()=>{try{return localStorage.getItem('av_mobx')==='1'}catch(e){return false}};
+ function flip(){busy=1;if(!calm()){if(!cov){cov=document.createElement('div');cov.id='wbcov';cov.innerHTML='<i><svg viewBox="0 0 24 24"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg></i>'}
+   cov.getAnimations().forEach(a=>a.cancel());cov.style.opacity=1;B.appendChild(cov)}
+  const swap=()=>{try{fit();render()}catch(e){console.warn('winbtn',e)}
+   if(!cov||!cov.isConnected){busy=0;return}
+   setTimeout(()=>{const a=cov.animate([{opacity:1},{opacity:0}],{duration:420,easing:'cubic-bezier(.4,0,.2,1)'});cov.style.opacity=0;a.onfinish=()=>{cov.remove();busy=0}},140)};
+  calm()?swap():requestAnimationFrame(()=>setTimeout(swap,30))}
+ /* capture: decided before the page's own resize work, so the full page is never seen squeezed */
+ addEventListener('resize',()=>{const m=innerWidth<window.MOBW,was=window.MOBW===NW;if(m===was)return;window.MOBW=m?NW:NB;try{if(M.ok&&!off())flip()}catch(e){}},true);
+ /* ---- the three buttons ---- */
+ const N=window.avNative;if(!N||!N.win)return;
+ const D=[['close','#ff3d3d','#8a0d0d',-1,'<path d="M6 6l12 12M18 6L6 18"/>'],['min','#ffc21a','#8a5a00',0,'<path d="M5 12h14"/>'],['full','#1fd158','#0b6b2a',1,'<path d="M14 10l6-6M15 4h5v5M10 14l-6 6M4 15v5h5"/>']];
+ const el=document.createElement('div');el.id='wbtn';el.setAttribute('data-nolang','');
+ el.innerHTML='<div class=wbglow></div><div class=wbgl></div><svg class=wbwv viewBox="0 0 24 24"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></svg>'+D.map(b=>`<button type=button data-w="${b[0]}" style="--c:${b[1]};--k:${b[2]};--i:${b[3]}"><i></i><svg viewBox="0 0 24 24">${b[4]}</svg></button>`).join('');
+ B.appendChild(el);let t=0,at=0;
+ const names=()=>el.querySelectorAll('button').forEach(b=>{b.title=w(b.dataset.w);b.setAttribute('aria-label',b.title)});
+ const on=v=>{clearTimeout(t);if(v){if(!el.classList.contains('on')){names();at=performance.now();el.classList.add('on')}}else t=setTimeout(()=>el.classList.remove('on'),260)};
+ el.addEventListener('pointerenter',()=>on(true));el.addEventListener('pointerleave',()=>on(false));
+ el.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))on(true)});el.addEventListener('focusout',()=>{if(!el.matches(':hover'))on(false)});
+ ['pointerdown','mousedown','pointerup','mouseup'].forEach(k=>el.addEventListener(k,e=>e.stopPropagation()));
+ /* a mouse click counts only once the pill has opened, so a quick click never hits the wrong button */
+ el.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b||(e.detail&&performance.now()-at<200))return;clearTimeout(t);el.classList.remove('on');N.win(b.dataset.w==='full'&&e.altKey?'zoom':b.dataset.w)});
+ addEventListener('blur',()=>{el.classList.add('blur');on(false)});addEventListener('focus',()=>el.classList.remove('blur'));el.classList.toggle('blur',!document.hasFocus());
+ names();
+ /* the drop is the logo: on the axis of the side bar's buttons, on the line of the top bar's buttons (both are drawn in the page's own scaled units) */
+ function pad(){const sc=S.SC||1,st=el.style,T=document.getElementById('top');let cx=38*sc,cy=33*sc,d=Math.max(28,Math.min(40,38*sc));
+  if(S.mob){cx=24;cy=18;d=28}
+  else{const mid=e=>{const r=e&&e.getBoundingClientRect();return r&&r.width&&r.height?r:null},a=mid(document.querySelector('#rail>button')),b=mid(T);
+   if(a&&!B.matches('.rx-open,.rf-pin'))cx=a.left+a.width/2;if(b)cy=b.top+b.height/2;cx=Math.max(cx,d/2+3)}
+  const ol=Math.max(4,cx-42);st.setProperty('--cx',cx.toFixed(1)+'px');st.setProperty('--cy',cy.toFixed(1)+'px');st.setProperty('--d',d.toFixed(1)+'px');st.setProperty('--ol',ol.toFixed(1)+'px');st.setProperty('--k1',(d*.13/20).toFixed(3));
+  if(T&&!S.mob)B.style.setProperty('--wbpad',Math.max(0,(ol+90-T.offsetLeft*sc)/sc).toFixed(1)+'px')}
+ try{const f0=fit;fit=function(){const r=f0.apply(this,arguments);try{pad()}catch(e){}return r}}catch(e){}
+ addEventListener('resize',()=>setTimeout(pad,90));setInterval(pad,4000);setTimeout(pad,600);
+ /* full screen: Apple's own buttons with the menu bar; told by the app, because a screen with a notch gives less height than it has */
+ N.winOnFull&&N.winOnFull(f=>{window.MWFULL=f;B.classList.toggle('ownbtn',!f);try{fit()}catch(e){}pad()});
+ B.classList.add('ownbtn');N.winReady();
+ try{const x={v:'dash',s:'#wbtn'};Object.defineProperty(x,'t',{get:()=>w('tt'),enumerable:true});Object.defineProperty(x,'d',{get:()=>w('td'),enumerable:true});const A=TOUR.all(),i=A.findIndex(z=>z.end);A.splice(i>=0?i:A.length,0,x)}catch(e){}
+})();
+</script>
+<!--/winbtn-->
 <script id=webpub>/* published copy: no route flight (viadonau data) */
 try{const a=TOUR.all();for(let k=a.length-1;k>=0;k--){const x=a[k];if(/rflbtn/.test(x.s||'')||/^Route flight/.test(x.t||''))a.splice(k,1)}}catch(e){}
 </script>
