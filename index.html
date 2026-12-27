@@ -18798,7 +18798,7 @@ try{const A=TOUR.all();let at=-1;for(let k=0;k<A.length;k++)if(A[k]&&A[k].v==='m
 
 <script>
 (function(){let q=0;const fit=()=>{q=0;document.querySelectorAll('.wlttl').forEach(e=>{const i=e.firstElementChild;if(!i)return;const d=i.scrollWidth-e.clientWidth;
-  const still=document.body.classList.contains('lite')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   e.classList.toggle('mq',d>2&&!still);e.classList.toggle('mqs',d>2&&still);if(d>2){e.style.setProperty('--mqx',(-d-4)+'px');e.style.setProperty('--mqd',Math.max(4,Math.min(12,d/12+3))+'s')}})};
  const ask=()=>{if(!q)q=setTimeout(()=>requestAnimationFrame(fit),300)};addEventListener('resize',ask);
  new MutationObserver(ask).observe(document.body,{childList:true,subtree:true});setTimeout(ask,500)})();
@@ -19754,7 +19754,7 @@ body.lite #rxp .rxr *,body.noan-pages #rxp .rxr *,body.lite #rxp .rxs,body.noan-
    case 'crew':{const n=onCount(i),N=M.cfg.normal;return `<i class="${n<N?'amb':''}">${nb(n+' / '+N)}</i> <span>on board</span>`}
    case 'sch':{const nx=nextChange(i);return nx>0?`↻ <span data-nolang>${esc(fmtL(nx))} · ${nx-i} d</span>`:''}
    case 'alerts':{const a=totalAlerts();return a?`<i class=rxbd>${nb(a)}</i>`:'<i class=ok>✓</i>'}
-   case 'wl':{const e=document.querySelector('#p-dash .tdc,#p-dash .tdr');const t=e?e.textContent.replace(/^\s*\S+\s+/,'').trim():'';return t&&/cm/.test(t)?`<span data-nolang>${esc(t)}</span>`:''}
+   case 'wl':{const e=document.querySelector('#p-dash .tdc,#p-dash .tdr');const t=e?[...e.children].map(x=>x.textContent.trim()).filter(Boolean).join(' · ').replace(/^\s*\S+\s+/,'').trim():'';return t&&/cm/.test(t)?`<span data-nolang>${esc(t)}</span>`:''}
    case 'wmap':{const x=WXP.hr(port||d.port,i,new Date().getHours());return x&&x.t!=null?`<span data-nolang>${Math.round(x.t)}° ${WXE(x.code)}</span>`:''}
   }}catch(e){}return ''}
  /* ---- the wide menu ---- */
@@ -23273,7 +23273,7 @@ body.sxon #p-dash .chip.mqon .mqi,body.av-busy #p-dash .chip.mqon .mqi{animation
    the chip is as wide as the panel allows, and when its text is longer it slides slowly to the end, waits, and slides back.
    Hover stops it. Animations off / lite / reduced motion → the text is cut with "…" instead. Only a transform moves. ===== */
 (function(){
- const still=()=>{try{return document.body.classList.contains('lite')||matchMedia('(prefers-reduced-motion: reduce)').matches||(window.AN&&AN.on&&AN.on('pages')===false)}catch(e){return false}};
+ const still=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches||(window.AN&&AN.on&&AN.on('pages')===false)}catch(e){return false}};
  function fit(c){if(c.dataset.mq==='1'){const i=c.querySelector('.mqi');if(!i)return;c.classList.remove('mqon');c.style.removeProperty('--mqd');}
   else{if(c.scrollWidth<=c.clientWidth+1)return;c.dataset.mq='1';c.innerHTML=`<span class=mqw><span class=mqi>${c.innerHTML}</span></span>`}
   const w=c.querySelector('.mqw'),i=c.querySelector('.mqi');if(!w||!i)return;const d=i.scrollWidth-w.clientWidth;
@@ -24678,6 +24678,38 @@ body.macapp #top :not(.sp1,.tact){-webkit-app-region:no-drag;app-region:no-drag}
  try{const x={v:'dash',s:'#top .sunsw'};lazy(x,'t',()=>w('tt'));lazy(x,'d',()=>w('td'));const A=TOUR.all(),i=A.findIndex(z=>z.end);A.splice(i>=0?i:A.length,0,x)}catch(e){}
  try{mount()}catch(e){}
  window.SUNSW={go,flip,get t(){return t},get o(){return o},get busy(){return !!J||t!==(goal==='light'?1:0)}};
+})();
+</script>
+<style id=rxmqcss>
+/* RXMQ — long texts in the opened side menu glide to their end and back */
+#rxp .rxr.mqr{gap:7px}
+#rxp .rxr .mqc{min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4px,#000 calc(100% - 8px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4px,#000 calc(100% - 8px),transparent 100%)}
+#rxp .rxr .rxh.mqc{display:block;flex:1 1 0;margin-left:0}
+#rxp .rxr .rxl.mqc{flex:1 1 0}
+#rxp .rxr .rxmi{display:inline-flex;gap:4px;align-items:center;white-space:nowrap;padding:0 8px 0 4px;vertical-align:top;width:max-content}
+body #rxp .rxr .mqc>.rxmi.go{animation:rxMq var(--mqt,7s) var(--mqo,0ms) ease-in-out infinite both!important}
+@keyframes rxMq{0%,16%{transform:translateX(0)}50%,66%{transform:translateX(var(--mqd,0))}96%,100%{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){body #rxp .rxr .mqc>.rxmi.go{animation:none!important}}
+</style>
+<script id=rxmqjs>
+/* ===== RXMQ (27.12.2026) — the opened side menu: a hint (e.g. "138 cm ↗ · ⛴ 23:00 Departure") or a page name that is longer than its row
+   glides slowly to the end, waits and comes back. Only a transform moves, only while the menu is open. It also runs in lighter detail (short text, no blur);
+   with the system's "reduce motion" it stands still and the whole text is in the tooltip. A redraw of the menu does not start it again from the beginning. ===== */
+(function(){
+ let t0=0,q=0;
+ function wrap(e){const i=document.createElement('span');i.className='rxmi';while(e.firstChild)i.appendChild(e.firstChild);e.appendChild(i);e.classList.add('mqc');return i}
+ function run(e,i){const d=i.offsetWidth-e.clientWidth;if(d<=1)return;const T=Math.round(Math.max(5,Math.min(20,4+d/22))*1000);
+  i.style.setProperty('--mqd',-d+'px');i.style.setProperty('--mqt',T+'ms');i.style.setProperty('--mqo',-((performance.now()-t0)%T)+'ms');i.classList.add('go')}
+ function fit(r){const l=r.querySelector('.rxl'),h=r.querySelector('.rxh');if(!l||!h||r.querySelector('.rxmi'))return;
+  const c=r.querySelector('.rxc'),pr=parseFloat(getComputedStyle(r).paddingRight)||0,end=r.clientWidth-pr-(c?c.offsetWidth+9:0);
+  if(h.firstChild&&h.scrollWidth>h.clientWidth+1){r.title=l.textContent+' · '+h.textContent;r.classList.add('mqr');run(h,wrap(h))}
+  else if(!h.firstChild&&l.offsetLeft+l.offsetWidth>end+1){r.title=l.textContent;r.classList.add('mqr');run(l,wrap(l))}}
+ function scan(){q=0;const p=document.getElementById('rxp');if(!p||!p.classList.contains('in'))return;p.querySelectorAll('.rxr').forEach(r=>{try{fit(r)}catch(e){}})}
+ const go=()=>{if(!q)q=requestAnimationFrame(scan)};
+ let P=null;const mo=new MutationObserver(R=>{for(const r of R){if(r.type==='attributes'){if(r.target!==P)continue;const on=P.classList.contains('in');if(on&&!/\bin\b/.test(r.oldValue||''))t0=performance.now();if(on)go()}else if(r.target===P)go();else if(r.target.closest&&!r.target.closest('.mqc'))go()}});
+ function hook(){const p=document.getElementById('rxp');if(!p||p===P)return;P=p;mo.disconnect();t0=performance.now();mo.observe(p,{childList:true,subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});go()}
+ new MutationObserver(hook).observe(document.body,{childList:true,attributes:true,attributeFilter:['class'],subtree:false});hook();
+ window.RXMQ={scan};
 })();
 </script>
 <script id=webpub>/* published copy: no route flight (viadonau data) */
