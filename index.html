@@ -19701,15 +19701,17 @@ body.lite #rxp{background:#122238}
 #rxp .rxr.on .rxh,#rxp .rxr.on .rxh b,#rxp .rxr.on .rxc{color:#fff}
 #rxp .rxr.on .rxh{opacity:.9}
 /* sub-items */
-#rxp .rxs{position:absolute;left:30px;right:14px;height:26px;display:flex;align-items:center;gap:10px;padding:0 10px;border-radius:10px;cursor:pointer;color:var(--mut);font:600 12px/1 system-ui,-apple-system,sans-serif;transition:top .28s cubic-bezier(.22,1,.36,1),opacity .16s,background .15s}
-#rxp .rxs.dn{animation:rxDn .3s var(--d,0ms) cubic-bezier(.22,1,.36,1) both}
-#rxp .rxs.up{animation:rxUp .3s var(--d,0ms) cubic-bezier(.22,1,.36,1) both}
-#rxp .rxs.gone{opacity:0;pointer-events:none}
+#rxp .rxs{position:absolute;left:30px;right:14px;height:26px;display:flex;align-items:center;gap:10px;padding:0 10px;border-radius:10px;cursor:pointer;color:var(--mut);font:600 12px/1 system-ui,-apple-system,sans-serif;transition:background .15s}
 @keyframes rxDn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
 @keyframes rxUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 #rxp .rxs i{width:5px;height:5px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(59,140,255,.18)}
 #rxp .rxs:hover{background:color-mix(in srgb,var(--tx) 9%,transparent);color:var(--tx)}
 #rxp .rxs::before{content:'';position:absolute;left:-12px;top:-4px;bottom:-4px;width:1px;background:rgba(111,180,255,.25)}
+/* RXSUB: the box that holds the sub-items (same time and curve as the rows' top) */
+#rxp .rxbx{position:absolute;left:0;right:0;overflow:hidden;pointer-events:none;opacity:0;transition:top .28s cubic-bezier(.22,1,.36,1),height .28s cubic-bezier(.22,1,.36,1),opacity .2s ease-out}
+#rxp .rxbx.on{opacity:1}
+#rxp .rxbx.on .rxs{pointer-events:auto}
+#rxp .rxbx .rxs span{white-space:nowrap}
 /* sliding pill in segmented switches */
 .seg.rxseg{position:relative}
 .seg .rxpill{position:absolute;z-index:0;pointer-events:none}
@@ -19785,14 +19787,24 @@ body.lite #rxp .rxr *,body.noan-pages #rxp .rxr *,body.lite #rxp .rxs,body.noan-
  function build(){const p=el();if(!p)return;const r=document.getElementById('rail');IT=items();const L0=lay(IT);let h='';
   IT.forEach((x,n)=>{const sub=SUB[x.k];
    h+=`<div class="rxr${x.on?' on':''}${x.alarm?' alarm':''}" data-n="${n}" style="top:${L0.ys[n]}px;height:${x.h}px" ${x.go?`data-rxgo="${x.go}"`:''}${x.act?` data-rxact="${x.act}"`:''}><span class=rxi>${x.svg}</span><span class=rxl>${esc(x.name)}</span><span class=rxh>${hint(x.k)}</span>${sub?`<b class="rxc${openK===x.k?' o':''}" data-rxsub="${x.k}"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></b>`:''}</div>`});
-  L0.subs.forEach(s=>{h+=subHtml(s,false)});
+  if(openK&&L0.subs.length)h+=boxHtml(openK,L0);
   p.innerHTML=h;p.style.height=r.offsetHeight+'px';p.style.top=r.offsetTop+'px';p.style.left=r.offsetLeft+'px'}
- const subHtml=(s,an)=>`<div class="rxs${an?(s.up?' up':' dn'):''}" style="top:${s.y}px;--d:${(s.up?(2-s.j):s.j)*45}ms" data-rxs="${s.a}"><i></i><span>${esc(s.t)}</span></div>`;
- /* open / close a sub-list in place: the rows below glide down, the sub-items unfold one after another */
- function toggleSub(k){const p=el();if(!p)return;openK=openK===k?null:k;const L1=lay(IT);
+ /* RXSUB (27.12.2026): the sub-items live in a box between their row and the next one. Its two edges are those rows' edges and move on the same
+    curve, so while the list opens or closes the neighbouring row uncovers / covers the texts and they never cross. */
+ const boxR=(k,L)=>{const o=IT.findIndex(x=>x.k===k),up=IT[o].y>document.getElementById('rail').offsetHeight/2,b=L.ys[o]+IT[o].h,n=L.subs.length;
+  if(up){const t=o?L.ys[o-1]+IT[o-1].h:0,H=Math.max(0,L.ys[o]-t);return {up,t:L.ys[o]-(n?H:Math.min(H,4)),h:n?H:Math.min(H,4)}}
+  const e=o+1<IT.length?L.ys[o+1]:b+(n?n*30+8:4),H=Math.max(0,e-b);return {up,t:b,h:n?H:Math.min(H,8)}};
+ const subsHtml=(k,L)=>{const o=IT.findIndex(x=>x.k===k),y=L.ys[o],h=IT[o].h;return L.subs.map(s=>`<div class=rxs style="${s.up?`bottom:${y-s.y-26}px`:`top:${s.y-y-h}px`}" data-rxs="${s.a}"><i></i><span>${esc(s.t)}</span></div>`).join('')};
+ const boxHtml=(k,L)=>{const r=boxR(k,L);return `<div class="rxbx on" data-k="${k}" style="top:${r.t}px;height:${r.h}px">${subsHtml(k,L)}</div>`};
+ /* open / close a sub-list in place: the rows glide, the box between them follows */
+ function toggleSub(k){const p=el();if(!p)return;const L0=lay(IT);openK=openK===k?null:k;const L1=lay(IT);
+  let nb=openK?p.querySelector(`.rxbx[data-k="${openK}"]`):null;
+  if(openK&&!nb&&L1.subs.length){const r=boxR(openK,Object.assign({},L0,{subs:[]}));nb=document.createElement('div');nb.className='rxbx';nb.dataset.k=openK;nb.style.top=r.t+'px';nb.style.height=r.h+'px';p.appendChild(nb)}
+  if(nb){nb.innerHTML=subsHtml(openK,L1);void nb.offsetHeight}
   p.querySelectorAll('.rxr').forEach(rw=>{const n=+rw.dataset.n;rw.style.top=L1.ys[n]+'px';const c=rw.querySelector('.rxc');if(c)c.classList.toggle('o',IT[n].k===openK)});
-  p.querySelectorAll('.rxs').forEach(e=>{e.removeAttribute('data-rxs');e.classList.add('gone');setTimeout(()=>e.remove(),180)});
-  if(L1.subs.length){const t=document.createElement('div');t.innerHTML=L1.subs.map(s=>subHtml(s,true)).join('');[...t.children].forEach(c=>p.appendChild(c))}}
+  p.querySelectorAll('.rxbx').forEach(b=>{const on=b===nb,r=boxR(b.dataset.k,on?L1:Object.assign({},L1,{subs:[]}));b.classList.toggle('on',on);b.style.top=r.t+'px';b.style.height=r.h+'px';clearTimeout(b._t);
+   if(!on){b.querySelectorAll('[data-rxs]').forEach(e=>e.removeAttribute('data-rxs'));b._t=setTimeout(()=>b.remove(),300)}});
+  try{RF.follow()}catch(e){}}
  function open(){if(mode()!=='hover'||isOpen)return;if(S.layEdit)return;const p=el();if(!p)return;build();isOpen=true;
   p.classList.remove('out');void p.offsetWidth;p.classList.add('in','fresh');clearTimeout(p._fr);p._fr=setTimeout(()=>p.classList.remove('fresh'),500);document.body.classList.add('rx-open')}
  function close(now){if(now!==true&&window.RF&&RF.pinned())return;clearTimeout(tIn);if(!P||!isOpen){isOpen=false;return}isOpen=false;openK=null;document.body.classList.remove('rx-open');
@@ -20791,7 +20803,8 @@ body.rf-l #rfpin{top:auto;bottom:12px}
   if(isL()){const m=open?(pinned()?'pin':'sq'):'off';wasOpen=open;if(m!==lm)lpush(m,instant);else keepSq()}
   else if(open!==wasOpen){wasOpen=open;push(open?EW-CW:0,instant)}
   go(target(),instant)}
- window.RF={val,on,pinned,setPin,sync,flat,setBg,build:'lframe 11.12'};
+ let fo=0;function follow(){cancelAnimationFrame(fo);const t0=performance.now(),f=()=>{if(!on()||!(document.body.classList.contains('rx-open')||pinned()))return;go(target(),true);if(performance.now()-t0<340)fo=requestAnimationFrame(f)};f()}
+ window.RF={follow,val,on,pinned,setPin,sync,flat,setBg,build:'lframe 11.12'};
  /* the menu opening/closing is the body class rx-open (railx) */
  let lastO=null,lastS=null;new MutationObserver(()=>{const b=document.body,o=b.classList.contains('rx-open'),s=b.classList.contains('start');if(o===lastO&&s===lastS)return;lastO=o;lastS=s;sync()}).observe(document.body,{attributes:true,attributeFilter:['class']});
  new MutationObserver(()=>{if(document.body.classList.contains('rf-on'))go(target(),true)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
