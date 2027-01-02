@@ -4,7 +4,7 @@
      index.html downloaded (5 MB), stored at once, and the page shows "A new version of the app is ready → Reload".
    - crew data are never here: they stay in the browser's own storage on each device.
    - other addresses (weather, water levels, maps, relays) are not touched. */
-const SW_VERSION = 'sw-2026-12-10b';
+const SW_VERSION = 'sw-2027-01-02-3d';
 const CACHE = 'av-app';
 const SCOPE = self.registration.scope;
 const INDEX = new URL('index.html', SCOPE).href;
@@ -22,7 +22,7 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
-const isIndex = req => req.mode === 'navigate' || req.url.split(/[?#]/)[0] === INDEX || req.url.split(/[?#]/)[0] === SCOPE;
+const isIndex = req => (req.mode === 'navigate' && !req.url.startsWith(SCOPE + 'reka3d/')) || req.url.split(/[?#]/)[0] === INDEX || req.url.split(/[?#]/)[0] === SCOPE;
 
 async function indexResponse() {
   const c = await caches.open(CACHE);
